@@ -1,0 +1,17 @@
+# Python环境与缓存
+.venv/
+__pycache__/
+*.py[cod]
+
+# 本地编辑器配置
+.idea/
+.vscode/
+
+# 本地密钥文件
+.env
+.env.*
+!.env.example
+
+# 原始运行报告，后续单独整理展示样例
+reports/*.json
+results.json
