@@ -1,0 +1,206 @@
+{
+  "source_run_id": "20261128_154121_684695_a105767a",
+  "run_type": "offline_replay",
+  "total": 12,
+  "original_correct": 4,
+  "hybrid_correct": 7,
+  "abstained": 0,
+  "cases": [
+    {
+      "id": "fresh_004",
+      "model_answer": "晓舟",
+      "original_correct": false,
+      "hybrid_answer": "无法确定",
+      "hybrid_correct": false,
+      "error_type": null,
+      "answer": "无法确定",
+      "valid_order_count": 6,
+      "possible_answers": [
+        "晓舟",
+        "秋川"
+      ],
+      "normalized_basis": "从早到晚",
+      "direction_flipped": false
+    },
+    {
+      "id": "fresh_005",
+      "model_answer": "无法确定",
+      "original_correct": true,
+      "hybrid_answer": "无法确定",
+      "hybrid_correct": true,
+      "error_type": null,
+      "answer": "无法确定",
+      "valid_order_count": 2,
+      "possible_answers": [
+        "乙竹",
+        "甲松"
+      ],
+      "normalized_basis": "从高到低",
+      "direction_flipped": false
+    },
+    {
+      "id": "fresh_008",
+      "model_answer": "林三",
+      "original_correct": false,
+      "hybrid_answer": "无法确定",
+      "hybrid_correct": true,
+      "error_type": null,
+      "answer": "无法确定",
+      "valid_order_count": 20,
+      "possible_answers": [
+        "林三",
+        "林二"
+      ],
+      "normalized_basis": "从高到低",
+      "direction_flipped": true
+    },
+    {
+      "id": "fresh_003",
+      "model_answer": "银盒",
+      "original_correct": true,
+      "hybrid_answer": "银盒",
+      "hybrid_correct": true,
+      "error_type": null,
+      "answer": "银盒",
+      "valid_order_count": 20,
+      "possible_answers": [
+        "银盒"
+      ],
+      "normalized_basis": "从重到轻",
+      "direction_flipped": false
+    },
+    {
+      "id": "fresh_010",
+      "model_answer": "墨松",
+      "original_correct": false,
+      "hybrid_answer": "墨杉",
+      "hybrid_correct": false,
+      "error_type": null,
+      "answer": "墨杉",
+      "valid_order_count": 210,
+      "possible_answers": [
+        "墨杉"
+      ],
+      "normalized_basis": "从高到低",
+      "direction_flipped": true
+    },
+    {
+      "id": "fresh_006",
+      "model_answer": "橙匣",
+      "original_correct": false,
+      "hybrid_answer": "无法确定",
+      "hybrid_correct": true,
+      "error_type": null,
+      "answer": "无法确定",
+      "valid_order_count": 2,
+      "possible_answers": [
+        "橙匣",
+        "金匣"
+      ],
+      "normalized_basis": "从重到轻",
+      "direction_flipped": false
+    },
+    {
+      "id": "fresh_007",
+      "model_answer": "无法确定",
+      "original_correct": true,
+      "hybrid_answer": "无法确定",
+      "hybrid_correct": true,
+      "error_type": null,
+      "answer": "无法确定",
+      "valid_order_count": 20,
+      "possible_answers": [
+        "江川",
+        "泉禾",
+        "海宁",
+        "湖月",
+        "溪舟",
+        "雨岚"
+      ],
+      "normalized_basis": "从早到晚",
+      "direction_flipped": false
+    },
+    {
+      "id": "fresh_009",
+      "model_answer": "晓舟",
+      "original_correct": false,
+      "hybrid_answer": "条件矛盾",
+      "hybrid_correct": true,
+      "error_type": null,
+      "answer": "条件矛盾",
+      "valid_order_count": 0,
+      "possible_answers": [],
+      "normalized_basis": "从早到晚",
+      "direction_flipped": false
+    },
+    {
+      "id": "fresh_002",
+      "model_answer": "无法确定",
+      "original_correct": false,
+      "hybrid_answer": "无法确定",
+      "hybrid_correct": false,
+      "error_type": null,
+      "answer": "无法确定",
+      "valid_order_count": 68,
+      "possible_answers": [
+        "阿启",
+        "阿悠",
+        "阿晴",
+        "阿沐",
+        "阿澈",
+        "阿锦"
+      ],
+      "normalized_basis": "从高到低",
+      "direction_flipped": false
+    },
+    {
+      "id": "fresh_012",
+      "model_answer": "南箱",
+      "original_correct": false,
+      "hybrid_answer": "条件矛盾",
+      "hybrid_correct": true,
+      "error_type": null,
+      "answer": "条件矛盾",
+      "valid_order_count": 0,
+      "possible_answers": [],
+      "normalized_basis": "从重到轻",
+      "direction_flipped": true
+    },
+    {
+      "id": "fresh_001",
+      "model_answer": "远舟",
+      "original_correct": true,
+      "hybrid_answer": "无法确定",
+      "hybrid_correct": false,
+      "error_type": null,
+      "answer": "无法确定",
+      "valid_order_count": 40,
+      "possible_answers": [
+        "北岚",
+        "星野",
+        "白川",
+        "青禾"
+      ],
+      "normalized_basis": "从早到晚",
+      "direction_flipped": false
+    },
+    {
+      "id": "fresh_011",
+      "model_answer": "无法确定",
+      "original_correct": false,
+      "hybrid_answer": "无法确定",
+      "hybrid_correct": false,
+      "error_type": null,
+      "answer": "无法确定",
+      "valid_order_count": 136,
+      "possible_answers": [
+        "七号包",
+        "三号包",
+        "四号包"
+      ],
+      "normalized_basis": "从重到轻",
+      "direction_flipped": false
+    }
+  ],
+  "limitation": "复用原模型结构化输出的离线回放；查询解析只支持合成题固定语法，未发起新调用，不是通用自然语言端到端成绩。错误关系仍可导致错误答案。"
+}

@@ -218,3 +218,29 @@ python main.py --split test --thinking enabled --max-tokens 4096 --html-report
 [完整协议、缺失处理和多种分母](experiments/prompting_control_protocol_20261128.md) · [原始报告](experiments/prompting_v1_20261128.json) · [分析](experiments/prompting_analysis_20261128.json)
 
 新增prompting_protocol.py固定提示词及最终字段评分，build_prompting_control.py生成计划，analyze_prompting_control.py执行分组与匹配分析，render_prompting_comparison.py生成可筛选页面。此前纯文本成绩不被新规则覆盖。
+
+
+## 冻结提示词后的新题验证
+
+新增12道此前未用于本项目调参的合成题，每题7个对象；到达先后、高矮、轻重场景各4题，唯一答案、条件不足、条件矛盾各4题。三组提示词不变，每题每组1次，36次请求均成功。
+
+| 配置 | 最终字段正确 |
+|---|---:|
+| 关闭推理直接JSON | 3/12（25.00%） |
+| 关闭推理结构化JSON | 4/12（33.33%） |
+| 开启推理直接JSON | 11/12（91.67%） |
+
+结果没有支持将旧题上86.36%的结构化表现直接推广到这批新题。开启组也保留了1个矛盾识别错例。12题、每题一次，仅提供小样本证据。
+
+补充离线回放：把已保存的模型关系交给Python求解，查询仅用题面固定语法解析，正确7/12（原模型最终答案4/12）。没有使用标准答案来求解，也没有追加模型调用；此结果是同数据开发诊断，不能当作通用混合系统或独立测试集成绩。
+
+[方案、首次结果和限制](experiments/fresh_validation_protocol_20261128.md) · [原始报告](experiments/fresh_v1_20261128.json) · [关系诊断](experiments/fresh_structure_diagnostics_20261128.json) · [离线回放](experiments/fresh_hybrid_replay_20261128.json)
+
+新增build_fresh_validation.py、test_fresh_validation.py及replay_hybrid_solver.py。题库生成先固定手工答案、枚举核验，并按约束传递闭包和查询做重命名同构检查；这不保证训练数据去污染或跨任务泛化。
+
+```bash
+python main.py --split fresh --thinking per-trial --max-tokens 4096 --check-only
+python replay_hybrid_solver.py experiments/fresh_v1_20261128.json --output reports/fresh_hybrid_replay.json
+```
+
+上述两条命令均不调用模型。真实复现新题三组实验需去掉--check-only，将产生36次请求。

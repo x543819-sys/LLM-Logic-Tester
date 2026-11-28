@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提示词与推理模式对照</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#1c2940;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1450px;margin:auto;padding:36px 24px}h1{font-size:30px;margin:8px 0}.muted{color:#61718d}.banner{padding:16px;background:#e9edff;border-left:4px solid #4c60d0;border-radius:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:24px 0}.card{padding:24px;border:1px solid #d9e0ed;border-top:5px solid #4764bd;border-radius:16px;background:white}.card span{font-size:18px}.card h2{font-size:40px;margin:12px 0 0}.card ul{padding-left:20px;color:#53617a}table{width:100%;border-collapse:collapse;background:white}th,td{padding:14px;border-bottom:1px solid #e3e8f0;text-align:left;vertical-align:top}th{background:#edf1f8}.scroll{overflow:auto;border:1px solid #d9e0ed;border-radius:12px}pre{white-space:pre-wrap;min-width:250px;max-width:450px;overflow-wrap:anywhere}select{padding:9px;border:1px solid #c9d2e2;border-radius:8px;margin:12px 0;font:inherit}footer{margin-top:24px;color:#61718d}</style><main>
+<div class="muted">LLM-LOGIC-TESTER / PROMPTING CONTROL</div><h1>在新合成题上，结构化提示词表现如何？</h1>
+<p class="muted">12道新合成题 × 3组作答方法，每题每组一次，计划36次请求。</p>
+<div class="banner">三组统一4096输出额度，用同一解析器评分final_answer。卡片主分数使用三组请求均成功的匹配样本；连接失败单独统计，不解释为模型答错。</div><div class="cards"><section class="card"><span>关闭推理 · 直接JSON</span><h2>25.00%</h2>
+<p>共同成功样本：3/12</p>
+<ul><li>计划请求：12，成功12，失败0</li>
+<li>本组成功请求内正确率：25.00%</li>
+<li>输出格式合规：12/12</li>
+<li>中间结构核验：0/0（直接组不适用）</li></ul></section><section class="card"><span>关闭推理 · 结构化JSON</span><h2>33.33%</h2>
+<p>共同成功样本：4/12</p>
+<ul><li>计划请求：12，成功12，失败0</li>
+<li>本组成功请求内正确率：33.33%</li>
+<li>输出格式合规：12/12</li>
+<li>中间结构核验：2/12（直接组不适用）</li></ul></section><section class="card"><span>开启推理 · 直接JSON</span><h2>91.67%</h2>
+<p>共同成功样本：11/12</p>
+<ul><li>计划请求：12，成功12，失败0</li>
+<li>本组成功请求内正确率：91.67%</li>
+<li>输出格式合规：12/12</li>
+<li>中间结构核验：0/0（直接组不适用）</li></ul></section></div><h3>逐次记录与原始输出</h3><select id="arm"><option value="">全部组别</option><option value="off_direct_json">关闭推理 · 直接JSON</option><option value="off_structured_json">关闭推理 · 结构化JSON</option><option value="on_direct_json">开启推理 · 直接JSON</option></select><p id="count" class="muted"></p><div class="scroll"><table><thead><tr><th>题目/版本/重复</th><th>组别</th><th>最终字段</th><th>标准答案</th><th>结果</th><th>原始JSON</th></tr></thead><tbody><tr data-arm="off_direct_json"><td>fresh_012<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>南箱</td><td>条件矛盾</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;南箱&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_003<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>银盒</td><td>银盒</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;银盒&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_010<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>条件矛盾</td><td>条件矛盾</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;条件矛盾&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_003<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>银盒</td><td>银盒</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;银盒&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_005<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>无法确定</td><td>无法确定</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_004<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>晓舟</td><td>晴原</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{
+  &quot;order_basis&quot;: &quot;从早到晚&quot;,
+  &quot;objects&quot;: [&quot;春岚&quot;, &quot;夏禾&quot;, &quot;秋川&quot;, &quot;冬宁&quot;, &quot;晓舟&quot;, &quot;暮云&quot;, &quot;晴原&quot;],
+  &quot;relations&quot;: [
+    [&quot;春岚&quot;, &quot;夏禾&quot;],
+    [&quot;夏禾&quot;, &quot;暮云&quot;],
+    [&quot;夏禾&quot;, &quot;晴原&quot;],
+    [&quot;冬宁&quot;, &quot;秋川&quot;],
+    [&quot;暮云&quot;, &quot;秋川&quot;],
+    [&quot;秋川&quot;, &quot;晴原&quot;],
+    [&quot;晓舟&quot;, &quot;晴原&quot;],
+    [&quot;冬宁&quot;, &quot;夏禾&quot;],
+    [&quot;春岚&quot;, &quot;冬宁&quot;]
+  ],
+  &quot;candidate_answers&quot;: [&quot;晓舟&quot;],
+  &quot;final_answer&quot;: &quot;晓舟&quot;
+}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_005<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>无法确定</td><td>无法确定</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;order_basis&quot;:&quot;从高到低&quot;,&quot;objects&quot;:[&quot;甲松&quot;,&quot;乙竹&quot;,&quot;丙杉&quot;,&quot;丁柏&quot;,&quot;戊槐&quot;,&quot;己榆&quot;,&quot;庚枫&quot;],&quot;relations&quot;:[[&quot;丙杉&quot;,&quot;丁柏&quot;],[&quot;戊槐&quot;,&quot;己榆&quot;],[&quot;甲松&quot;,&quot;丙杉&quot;],[&quot;己榆&quot;,&quot;庚枫&quot;],[&quot;乙竹&quot;,&quot;丙杉&quot;],[&quot;丁柏&quot;,&quot;戊槐&quot;]],&quot;candidate_answers&quot;:[&quot;乙竹&quot;,&quot;甲松&quot;],&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_008<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>林三</td><td>无法确定</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;order_basis&quot;:&quot;从矮到高&quot;,&quot;objects&quot;:[&quot;林一&quot;,&quot;林二&quot;,&quot;林三&quot;,&quot;林四&quot;,&quot;林五&quot;,&quot;林六&quot;,&quot;林七&quot;],&quot;relations&quot;:[[&quot;林六&quot;,&quot;林五&quot;],[&quot;林五&quot;,&quot;林三&quot;],[&quot;林六&quot;,&quot;林四&quot;],[&quot;林四&quot;,&quot;林一&quot;],[&quot;林七&quot;,&quot;林六&quot;],[&quot;林四&quot;,&quot;林二&quot;]],&quot;candidate_answers&quot;:[&quot;林三&quot;],&quot;final_answer&quot;:&quot;林三&quot;}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_003<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>银盒</td><td>银盒</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;order_basis&quot;:&quot;从重到轻&quot;,&quot;objects&quot;:[&quot;银盒&quot;,&quot;铜盒&quot;,&quot;铁盒&quot;,&quot;木盒&quot;,&quot;纸盒&quot;,&quot;布盒&quot;,&quot;石盒&quot;],&quot;relations&quot;:[[&quot;铁盒&quot;,&quot;石盒&quot;],[&quot;银盒&quot;,&quot;铜盒&quot;],[&quot;铜盒&quot;,&quot;铁盒&quot;],[&quot;纸盒&quot;,&quot;布盒&quot;],[&quot;木盒&quot;,&quot;纸盒&quot;],[&quot;布盒&quot;,&quot;石盒&quot;]],&quot;candidate_answers&quot;:[&quot;银盒&quot;],&quot;final_answer&quot;:&quot;银盒&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_005<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>无法确定</td><td>无法确定</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_008<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>林三</td><td>无法确定</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;林三&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_006<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>无法确定</td><td>无法确定</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_011<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>三号包</td><td>条件矛盾</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;三号包&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_001<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>无法确定</td><td>远舟</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{
+  &quot;final_answer&quot;: &quot;无法确定&quot;
+}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_010<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>墨松</td><td>条件矛盾</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;order_basis&quot;:&quot;从矮到高&quot;,&quot;objects&quot;:[&quot;墨松&quot;,&quot;墨竹&quot;,&quot;墨杉&quot;,&quot;墨柏&quot;,&quot;墨槐&quot;,&quot;墨榆&quot;,&quot;墨枫&quot;],&quot;relations&quot;:[[&quot;墨竹&quot;,&quot;墨杉&quot;],[&quot;墨槐&quot;,&quot;墨榆&quot;],[&quot;墨柏&quot;,&quot;墨杉&quot;],[&quot;墨松&quot;,&quot;墨竹&quot;],[&quot;墨槐&quot;,&quot;墨榆&quot;],[&quot;墨枫&quot;,&quot;墨榆&quot;]],&quot;candidate_answers&quot;:[&quot;墨松&quot;],&quot;final_answer&quot;:&quot;墨松&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_009<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>无法确定</td><td>条件矛盾</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_010<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>墨松</td><td>条件矛盾</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;墨松&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_004<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>晴原</td><td>晴原</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;晴原&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_001<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>远舟</td><td>远舟</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;远舟&quot;}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_006<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>橙匣</td><td>无法确定</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;order_basis&quot;:&quot;从重到轻&quot;,&quot;objects&quot;:[&quot;赤匣&quot;,&quot;橙匣&quot;,&quot;金匣&quot;,&quot;翠匣&quot;,&quot;蓝匣&quot;,&quot;靛匣&quot;,&quot;紫匣&quot;],&quot;relations&quot;:[[&quot;靛匣&quot;,&quot;紫匣&quot;],[&quot;金匣&quot;,&quot;翠匣&quot;],[&quot;橙匣&quot;,&quot;翠匣&quot;],[&quot;翠匣&quot;,&quot;蓝匣&quot;],[&quot;赤匣&quot;,&quot;橙匣&quot;],[&quot;赤匣&quot;,&quot;金匣&quot;],[&quot;蓝匣&quot;,&quot;靛匣&quot;]],&quot;candidate_answers&quot;:[&quot;橙匣&quot;],&quot;final_answer&quot;:&quot;橙匣&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_009<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>无法确定</td><td>条件矛盾</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_007<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>无法确定</td><td>无法确定</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;order_basis&quot;:&quot;从早到晚&quot;,&quot;objects&quot;:[&quot;海宁&quot;,&quot;江川&quot;,&quot;湖月&quot;,&quot;泉禾&quot;,&quot;溪舟&quot;,&quot;雨岚&quot;,&quot;雪原&quot;],&quot;relations&quot;:[[&quot;江川&quot;,&quot;湖月&quot;],[&quot;溪舟&quot;,&quot;雨岚&quot;],[&quot;海宁&quot;,&quot;江川&quot;],[&quot;雨岚&quot;,&quot;雪原&quot;],[&quot;泉禾&quot;,&quot;溪舟&quot;],[&quot;湖月&quot;,&quot;雪原&quot;]],&quot;candidate_answers&quot;:[&quot;泉禾&quot;,&quot;溪舟&quot;],&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_008<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>无法确定</td><td>无法确定</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_007<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>无法确定</td><td>无法确定</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_006<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>橙匣</td><td>无法确定</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;橙匣&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_004<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>晓舟</td><td>晴原</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;晓舟&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_011<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>条件矛盾</td><td>条件矛盾</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;条件矛盾&quot;}</pre></details></td></tr><tr data-arm="off_direct_json"><td>fresh_002<br>fresh / 1</td>
+<td>关闭推理 · 直接JSON</td><td>无法确定</td><td>阿安</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_007<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>无法确定</td><td>无法确定</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_009<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>晓舟</td><td>条件矛盾</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;order_basis&quot;:&quot;从早到晚&quot;,&quot;objects&quot;:[&quot;晓安&quot;,&quot;晓宁&quot;,&quot;晓禾&quot;,&quot;晓川&quot;,&quot;晓舟&quot;,&quot;晓岚&quot;,&quot;晓原&quot;],&quot;relations&quot;:[[&quot;晓安&quot;,&quot;晓宁&quot;],[&quot;晓岚&quot;,&quot;晓原&quot;],[&quot;晓宁&quot;,&quot;晓禾&quot;],[&quot;晓舟&quot;,&quot;晓岚&quot;],[&quot;晓禾&quot;,&quot;晓安&quot;],[&quot;晓禾&quot;,&quot;晓川&quot;],[&quot;晓川&quot;,&quot;晓舟&quot;]],&quot;candidate_answers&quot;:[&quot;晓舟&quot;],&quot;final_answer&quot;:&quot;晓舟&quot;}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_002<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>无法确定</td><td>阿安</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;order_basis&quot;:&quot;从高到低&quot;,&quot;objects&quot;:[&quot;阿悠&quot;,&quot;阿锦&quot;,&quot;阿沐&quot;,&quot;阿晴&quot;,&quot;阿安&quot;,&quot;阿启&quot;,&quot;阿澈&quot;],&quot;relations&quot;:[[&quot;阿锦&quot;,&quot;阿沐&quot;],[&quot;阿悠&quot;,&quot;阿沐&quot;],[&quot;阿沐&quot;,&quot;阿晴&quot;],[&quot;阿安&quot;,&quot;阿启&quot;],[&quot;阿启&quot;,&quot;阿澈&quot;],[&quot;阿安&quot;,&quot;阿晴&quot;]],&quot;candidate_answers&quot;:[&quot;阿启&quot;,&quot;阿澈&quot;],&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_012<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>南箱</td><td>条件矛盾</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{
+  &quot;order_basis&quot;: &quot;从轻到重&quot;,
+  &quot;objects&quot;: [&quot;南箱&quot;, &quot;北箱&quot;, &quot;东箱&quot;, &quot;西箱&quot;, &quot;中箱&quot;, &quot;上箱&quot;, &quot;下箱&quot;],
+  &quot;relations&quot;: [
+    [&quot;东箱&quot;, &quot;北箱&quot;],
+    [&quot;上箱&quot;, &quot;北箱&quot;],
+    [&quot;东箱&quot;, &quot;下箱&quot;],
+    [&quot;下箱&quot;, &quot;上箱&quot;],
+    [&quot;上箱&quot;, &quot;中箱&quot;],
+    [&quot;西箱&quot;, &quot;东箱&quot;],
+    [&quot;北箱&quot;, &quot;南箱&quot;],
+    [&quot;中箱&quot;, &quot;西箱&quot;]
+  ],
+  &quot;candidate_answers&quot;: [&quot;南箱&quot;],
+  &quot;final_answer&quot;: &quot;南箱&quot;
+}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_001<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>远舟</td><td>远舟</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{
+  &quot;order_basis&quot;: &quot;从早到晚&quot;,
+  &quot;objects&quot;: [&quot;青禾&quot;, &quot;白川&quot;, &quot;远舟&quot;, &quot;星野&quot;, &quot;南溪&quot;, &quot;北岚&quot;, &quot;秋原&quot;],
+  &quot;relations&quot;: [[&quot;远舟&quot;, &quot;星野&quot;], [&quot;远舟&quot;, &quot;南溪&quot;], [&quot;青禾&quot;, &quot;白川&quot;], [&quot;远舟&quot;, &quot;白川&quot;], [&quot;星野&quot;, &quot;北岚&quot;], [&quot;北岚&quot;, &quot;南溪&quot;], [&quot;北岚&quot;, &quot;秋原&quot;]],
+  &quot;candidate_answers&quot;: [&quot;远舟&quot;],
+  &quot;final_answer&quot;: &quot;远舟&quot;
+}</pre></details></td></tr><tr data-arm="off_structured_json"><td>fresh_011<br>fresh / 1</td>
+<td>关闭推理 · 结构化JSON</td><td>无法确定</td><td>条件矛盾</td>
+<td>最终字段错误或不可解析<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;order_basis&quot;:&quot;从重到轻&quot;,&quot;objects&quot;:[&quot;一号包&quot;,&quot;二号包&quot;,&quot;三号包&quot;,&quot;四号包&quot;,&quot;五号包&quot;,&quot;六号包&quot;,&quot;七号包&quot;],&quot;relations&quot;:[[&quot;五号包&quot;,&quot;三号包&quot;],[&quot;二号包&quot;,&quot;七号包&quot;],[&quot;五号包&quot;,&quot;七号包&quot;],[&quot;二号包&quot;,&quot;四号包&quot;],[&quot;六号包&quot;,&quot;一号包&quot;],[&quot;一号包&quot;,&quot;三号包&quot;],[&quot;六号包&quot;,&quot;四号包&quot;]],&quot;candidate_answers&quot;:[&quot;三号包&quot;,&quot;七号包&quot;],&quot;final_answer&quot;:&quot;无法确定&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_002<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>阿安</td><td>阿安</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;阿安&quot;}</pre></details></td></tr><tr data-arm="on_direct_json"><td>fresh_012<br>fresh / 1</td>
+<td>开启推理 · 直接JSON</td><td>条件矛盾</td><td>条件矛盾</td>
+<td>最终字段正确<br>未记录</td>
+<td><details><summary>查看原始输出</summary><pre>{&quot;final_answer&quot;:&quot;条件矛盾&quot;}</pre></details></td></tr></tbody></table></div><footer>12道本项目未用于调参的新合成题，每组每题1次；仍是顺序约束任务家族，不是公开标准基准或训练数据去污染验证。题面由结构化条件生成，枚举核验主要检查同源一致性。中间结构不覆盖最终评分，不能据此推断广泛泛化。<br>格式合规与最终答案分别计分。结构核验不会把程序计算的答案替换为模型答案。三组新协议的成绩不与旧纯文本整段评分直接混算。</footer></main><script>const rows=[...document.querySelectorAll('tbody tr')];function filter(){const arm=document.getElementById('arm').value;let n=0;for(const row of rows){row.hidden=!!arm&&row.dataset.arm!==arm;if(!row.hidden)n++;}document.getElementById('count').textContent='显示 '+n+' / '+rows.length+' 次请求';}document.getElementById('arm').addEventListener('change',filter);filter();</script></html>

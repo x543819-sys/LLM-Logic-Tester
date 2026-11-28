@@ -1,0 +1,622 @@
+{
+  "run_id": "20261128_154121_684695_a105767a",
+  "request_config": {
+    "max_tokens": 4096,
+    "thinking": "per-trial",
+    "timeout": 60,
+    "max_retries": 0
+  },
+  "scoring_protocol": "json-comparison-v1",
+  "arms": {
+    "off_direct_json": {
+      "total": 12,
+      "success_count": 12,
+      "failed_count": 0,
+      "pending_count": 0,
+      "correct_count": 3,
+      "accuracy": 0.25,
+      "successful_accuracy": 0.25,
+      "normalized_checked_count": 12,
+      "normalized_correct_count": 3,
+      "normalized_accuracy": 0.25,
+      "format_checked_count": 12,
+      "format_valid_count": 12,
+      "format_valid_rate": 1.0,
+      "category_stats": {
+        "条件矛盾": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "accuracy": 0.0,
+          "successful_accuracy": 0.0,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 0,
+          "normalized_accuracy": 0.0,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "顺序推理": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 1,
+          "accuracy": 0.25,
+          "successful_accuracy": 0.25,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 1,
+          "normalized_accuracy": 0.25,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件不足": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 2,
+          "accuracy": 0.5,
+          "successful_accuracy": 0.5,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 2,
+          "normalized_accuracy": 0.5,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        }
+      },
+      "telemetry": {
+        "timed_requests": 12,
+        "mean_latency_ms": 1518.3948333333335,
+        "served_models": [
+          "deepseek-flash"
+        ],
+        "usage_observed_requests": 12,
+        "prompt_tokens": 2742,
+        "prompt_tokens_observed_requests": 12,
+        "completion_tokens": 89,
+        "completion_tokens_observed_requests": 12,
+        "total_tokens": 2831,
+        "total_tokens_observed_requests": 12,
+        "reasoning_tokens": null,
+        "reasoning_tokens_observed_requests": 0
+      },
+      "invalid_json_count": 0,
+      "intermediate_checked_count": 0,
+      "intermediate_valid_count": 0,
+      "truncated_count": 0,
+      "reasoning_observed_requests": 0,
+      "family_accuracy": {
+        "fresh_001": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_002": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_003": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_004": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_005": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_006": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_007": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_008": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_009": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_010": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_011": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_012": {
+          "correct": 0,
+          "total": 1
+        }
+      },
+      "complete_cells": 0,
+      "variable_cells": 0,
+      "category_accuracy": {
+        "条件矛盾": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "accuracy": 0.0,
+          "successful_accuracy": 0.0,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 0,
+          "normalized_accuracy": 0.0,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "顺序推理": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 1,
+          "accuracy": 0.25,
+          "successful_accuracy": 0.25,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 1,
+          "normalized_accuracy": 0.25,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件不足": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 2,
+          "accuracy": 0.5,
+          "successful_accuracy": 0.5,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 2,
+          "normalized_accuracy": 0.5,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        }
+      },
+      "domain_accuracy": {
+        "arrival": {
+          "correct": 1,
+          "total": 4
+        },
+        "height": {
+          "correct": 1,
+          "total": 4
+        },
+        "weight": {
+          "correct": 1,
+          "total": 4
+        }
+      }
+    },
+    "off_structured_json": {
+      "total": 12,
+      "success_count": 12,
+      "failed_count": 0,
+      "pending_count": 0,
+      "correct_count": 4,
+      "accuracy": 0.3333333333333333,
+      "successful_accuracy": 0.3333333333333333,
+      "normalized_checked_count": 12,
+      "normalized_correct_count": 4,
+      "normalized_accuracy": 0.3333333333333333,
+      "format_checked_count": 12,
+      "format_valid_count": 12,
+      "format_valid_rate": 1.0,
+      "category_stats": {
+        "顺序推理": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 2,
+          "accuracy": 0.5,
+          "successful_accuracy": 0.5,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 2,
+          "normalized_accuracy": 0.5,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件不足": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 2,
+          "accuracy": 0.5,
+          "successful_accuracy": 0.5,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 2,
+          "normalized_accuracy": 0.5,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件矛盾": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "accuracy": 0.0,
+          "successful_accuracy": 0.0,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 0,
+          "normalized_accuracy": 0.0,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        }
+      },
+      "telemetry": {
+        "timed_requests": 12,
+        "mean_latency_ms": 1928.2672499999999,
+        "served_models": [
+          "deepseek-flash"
+        ],
+        "usage_observed_requests": 12,
+        "prompt_tokens": 4134,
+        "prompt_tokens_observed_requests": 12,
+        "completion_tokens": 1340,
+        "completion_tokens_observed_requests": 12,
+        "total_tokens": 5474,
+        "total_tokens_observed_requests": 12,
+        "reasoning_tokens": null,
+        "reasoning_tokens_observed_requests": 0
+      },
+      "invalid_json_count": 0,
+      "intermediate_checked_count": 12,
+      "intermediate_valid_count": 2,
+      "truncated_count": 0,
+      "reasoning_observed_requests": 0,
+      "family_accuracy": {
+        "fresh_001": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_002": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_003": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_004": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_005": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_006": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_007": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_008": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_009": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_010": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_011": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_012": {
+          "correct": 0,
+          "total": 1
+        }
+      },
+      "complete_cells": 0,
+      "variable_cells": 0,
+      "category_accuracy": {
+        "顺序推理": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 2,
+          "accuracy": 0.5,
+          "successful_accuracy": 0.5,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 2,
+          "normalized_accuracy": 0.5,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件不足": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 2,
+          "accuracy": 0.5,
+          "successful_accuracy": 0.5,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 2,
+          "normalized_accuracy": 0.5,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件矛盾": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "accuracy": 0.0,
+          "successful_accuracy": 0.0,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 0,
+          "normalized_accuracy": 0.0,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        }
+      },
+      "domain_accuracy": {
+        "arrival": {
+          "correct": 2,
+          "total": 4
+        },
+        "height": {
+          "correct": 1,
+          "total": 4
+        },
+        "weight": {
+          "correct": 1,
+          "total": 4
+        }
+      }
+    },
+    "on_direct_json": {
+      "total": 12,
+      "success_count": 12,
+      "failed_count": 0,
+      "pending_count": 0,
+      "correct_count": 11,
+      "accuracy": 0.9166666666666666,
+      "successful_accuracy": 0.9166666666666666,
+      "normalized_checked_count": 12,
+      "normalized_correct_count": 11,
+      "normalized_accuracy": 0.9166666666666666,
+      "format_checked_count": 12,
+      "format_valid_count": 12,
+      "format_valid_rate": 1.0,
+      "category_stats": {
+        "顺序推理": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 4,
+          "accuracy": 1.0,
+          "successful_accuracy": 1.0,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 4,
+          "normalized_accuracy": 1.0,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件矛盾": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 3,
+          "accuracy": 0.75,
+          "successful_accuracy": 0.75,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 3,
+          "normalized_accuracy": 0.75,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件不足": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 4,
+          "accuracy": 1.0,
+          "successful_accuracy": 1.0,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 4,
+          "normalized_accuracy": 1.0,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        }
+      },
+      "telemetry": {
+        "timed_requests": 12,
+        "mean_latency_ms": 3565.9499166666665,
+        "served_models": [
+          "deepseek-flash"
+        ],
+        "usage_observed_requests": 12,
+        "prompt_tokens": 3042,
+        "prompt_tokens_observed_requests": 12,
+        "completion_tokens": 5592,
+        "completion_tokens_observed_requests": 12,
+        "total_tokens": 8634,
+        "total_tokens_observed_requests": 12,
+        "reasoning_tokens": 5496,
+        "reasoning_tokens_observed_requests": 12
+      },
+      "invalid_json_count": 0,
+      "intermediate_checked_count": 0,
+      "intermediate_valid_count": 0,
+      "truncated_count": 0,
+      "reasoning_observed_requests": 12,
+      "family_accuracy": {
+        "fresh_001": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_002": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_003": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_004": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_005": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_006": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_007": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_008": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_009": {
+          "correct": 0,
+          "total": 1
+        },
+        "fresh_010": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_011": {
+          "correct": 1,
+          "total": 1
+        },
+        "fresh_012": {
+          "correct": 1,
+          "total": 1
+        }
+      },
+      "complete_cells": 0,
+      "variable_cells": 0,
+      "category_accuracy": {
+        "顺序推理": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 4,
+          "accuracy": 1.0,
+          "successful_accuracy": 1.0,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 4,
+          "normalized_accuracy": 1.0,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件矛盾": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 3,
+          "accuracy": 0.75,
+          "successful_accuracy": 0.75,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 3,
+          "normalized_accuracy": 0.75,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        },
+        "条件不足": {
+          "total": 4,
+          "success_count": 4,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 4,
+          "accuracy": 1.0,
+          "successful_accuracy": 1.0,
+          "normalized_checked_count": 4,
+          "normalized_correct_count": 4,
+          "normalized_accuracy": 1.0,
+          "format_checked_count": 4,
+          "format_valid_count": 4,
+          "format_valid_rate": 1.0
+        }
+      },
+      "domain_accuracy": {
+        "arrival": {
+          "correct": 3,
+          "total": 4
+        },
+        "height": {
+          "correct": 4,
+          "total": 4
+        },
+        "weight": {
+          "correct": 4,
+          "total": 4
+        }
+      }
+    }
+  },
+  "dataset_split": "fresh",
+  "base_question_count": 12,
+  "planned_requests": 36,
+  "complete_matched_cases": 12,
+  "matched_scores": {
+    "off_direct_json": {
+      "correct": 3,
+      "total": 12,
+      "accuracy": 0.25
+    },
+    "off_structured_json": {
+      "correct": 4,
+      "total": 12,
+      "accuracy": 0.3333333333333333
+    },
+    "on_direct_json": {
+      "correct": 11,
+      "total": 12,
+      "accuracy": 0.9166666666666666
+    }
+  },
+  "limitation": "12道本项目未用于调参的新合成题，每组每题1次；仍是顺序约束任务家族，不是公开标准基准或训练数据去污染验证。题面由结构化条件生成，枚举核验主要检查同源一致性。中间结构不覆盖最终评分，不能据此推断广泛泛化。"
+}
