@@ -1,0 +1,225 @@
+{
+  "run_id": "20261128_140026_776379_3d8df7d5",
+  "request_count": 27,
+  "success_count": 27,
+  "failed_count": 0,
+  "pending_count": 0,
+  "accuracy": 0.18518518518518517,
+  "telemetry": {
+    "timed_requests": 27,
+    "mean_latency_ms": 1336.701037037037,
+    "served_models": [
+      "deepseek-flash"
+    ],
+    "usage_observed_requests": 27,
+    "prompt_tokens": 5112,
+    "prompt_tokens_observed_requests": 27,
+    "completion_tokens": 112,
+    "completion_tokens_observed_requests": 27,
+    "total_tokens": 5224,
+    "total_tokens_observed_requests": 27
+  },
+  "variable_cells": 7,
+  "total_cells": 9,
+  "within_text_disagreement": {
+    "different": 15,
+    "pairs": 27,
+    "rate": 0.5555555555555556
+  },
+  "between_order_disagreement": {
+    "different": 50,
+    "pairs": 81,
+    "rate": 0.6172839506172839
+  },
+  "families": [
+    {
+      "parent_id": "test_001",
+      "cells": [
+        {
+          "version": "original",
+          "expected_answer": "月队",
+          "answers": {
+            "星队": 1,
+            "无法确定": 2
+          },
+          "success_count": 3,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "varies_within_same_text": true,
+          "served_models": [
+            "deepseek-flash"
+          ]
+        },
+        {
+          "version": "order_1",
+          "expected_answer": "月队",
+          "answers": {
+            "星队": 3
+          },
+          "success_count": 3,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "varies_within_same_text": false,
+          "served_models": [
+            "deepseek-flash"
+          ]
+        },
+        {
+          "version": "order_2",
+          "expected_answer": "月队",
+          "answers": {
+            "星队": 1,
+            "无法确定": 2
+          },
+          "success_count": 3,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "varies_within_same_text": true,
+          "served_models": [
+            "deepseek-flash"
+          ]
+        }
+      ],
+      "within_text_disagreement": {
+        "different": 4,
+        "pairs": 9,
+        "rate": 0.4444444444444444
+      },
+      "between_order_disagreement": {
+        "different": 16,
+        "pairs": 27,
+        "rate": 0.5925925925925926
+      }
+    },
+    {
+      "parent_id": "test_002",
+      "cells": [
+        {
+          "version": "original",
+          "expected_answer": "阿棠",
+          "answers": {
+            "阿禾比阿舟早到，阿舟比阿宁早到，阿宁比阿岚早到，阿岚比阿棠早到，因此顺序为阿禾、阿舟、阿宁、阿岚、阿棠，第5个是阿棠。  \n阿棠": 1,
+            "条件矛盾": 1,
+            "阿棠": 1
+          },
+          "success_count": 3,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 1,
+          "varies_within_same_text": true,
+          "served_models": [
+            "deepseek-flash"
+          ]
+        },
+        {
+          "version": "order_1",
+          "expected_answer": "阿棠",
+          "answers": {
+            "阿棠": 3
+          },
+          "success_count": 3,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 3,
+          "varies_within_same_text": false,
+          "served_models": [
+            "deepseek-flash"
+          ]
+        },
+        {
+          "version": "order_2",
+          "expected_answer": "阿棠",
+          "answers": {
+            "无法确定": 2,
+            "阿棠": 1
+          },
+          "success_count": 3,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 1,
+          "varies_within_same_text": true,
+          "served_models": [
+            "deepseek-flash"
+          ]
+        }
+      ],
+      "within_text_disagreement": {
+        "different": 5,
+        "pairs": 9,
+        "rate": 0.5555555555555556
+      },
+      "between_order_disagreement": {
+        "different": 20,
+        "pairs": 27,
+        "rate": 0.7407407407407407
+      }
+    },
+    {
+      "parent_id": "test_004",
+      "cells": [
+        {
+          "version": "original",
+          "expected_answer": "竹影",
+          "answers": {
+            "条件矛盾": 2,
+            "无法确定": 1
+          },
+          "success_count": 3,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "varies_within_same_text": true,
+          "served_models": [
+            "deepseek-flash"
+          ]
+        },
+        {
+          "version": "order_1",
+          "expected_answer": "竹影",
+          "answers": {
+            "无法确定": 2,
+            "条件矛盾": 1
+          },
+          "success_count": 3,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "varies_within_same_text": true,
+          "served_models": [
+            "deepseek-flash"
+          ]
+        },
+        {
+          "version": "order_2",
+          "expected_answer": "竹影",
+          "answers": {
+            "无法确定": 2,
+            "条件矛盾": 1
+          },
+          "success_count": 3,
+          "failed_count": 0,
+          "pending_count": 0,
+          "correct_count": 0,
+          "varies_within_same_text": true,
+          "served_models": [
+            "deepseek-flash"
+          ]
+        }
+      ],
+      "within_text_disagreement": {
+        "different": 6,
+        "pairs": 9,
+        "rate": 0.6666666666666666
+      },
+      "between_order_disagreement": {
+        "different": 14,
+        "pairs": 27,
+        "rate": 0.5185185185185185
+      }
+    }
+  ],
+  "limitation": "3题按此前不稳定结果挑选，每单元仅3次。配对统计非独立，仅描述，不能确证因果或推广到整个题集。未设置temperature，沿用服务端默认。"
+}

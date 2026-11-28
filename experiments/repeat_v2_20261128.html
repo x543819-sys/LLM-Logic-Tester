@@ -1,0 +1,194 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM-Logic-Tester 评测报告</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#1c2940;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1440px;margin:auto;padding:40px 24px}h1{font-size:30px;margin:4px 0}h2{font-size:20px}.muted{color:#63718b;font-size:13px}.banner{border-left:4px solid #4662d9;padding:12px 18px;background:#e8edff;border-radius:8px;margin:20px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:24px 0}.card{background:white;border:1px solid #dde3ee;border-radius:14px;padding:20px}.card span{display:block;color:#63718b}.card strong{font-size:28px;display:block;margin-top:8px}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}input,select{padding:10px;border:1px solid #cbd3e2;border-radius:8px;background:white;font:inherit}input{min-width:260px;flex:1}.table{overflow:auto;background:white;border:1px solid #dde3ee;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:1050px}th,td{padding:14px;text-align:left;border-bottom:1px solid #e8edf4;vertical-align:top}th{background:#eef1f8;white-space:nowrap}td:nth-child(2){min-width:220px;max-width:400px}td:nth-child(3){max-width:250px;overflow-wrap:anywhere}summary{cursor:pointer;color:#3552c8}.tag{display:inline-block;padding:2px 8px;border-radius:6px;white-space:nowrap}.correct{background:#e0f4e9;color:#176a43}.wrong{background:#fff0df;color:#955614}.failed{background:#ffe4e5;color:#a43141}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:white;border:1px solid #dde3ee;border-radius:12px}footer{margin-top:24px;color:#63718b}
+</style><main><div class="muted">LLM-LOGIC-TESTER / EVALUATION</div><h1>逻辑推理评测报告</h1><p class="muted">题集：repeat · 运行编号：20261128_140026_776379_3d8df7d5</p><div class="banner">真实API报告。单次、小样本结果应结合题集范围解释。</div><section class="cards"><div class="card"><span>严格准确率</span><strong>18.52%</strong></div><div class="card"><span>规范化准确率</span><strong>18.52%</strong></div><div class="card"><span>输出格式合规率</span><strong>96.30%</strong></div><div class="card"><span>请求失败</span><strong>0</strong></div></section><p class="muted">严格匹配仍是主要成绩。规范化仅统一Unicode宽度、首尾空白及句末标点；不抽取解释中的答案。格式合规率只统计已检查的成功回答。历史未记录指标显示“未记录”，不补造耗时或Token用量。</p><h2>逐题结果</h2><div class="controls"><input id="search" placeholder="搜索编号、回答或题目"><select id="category"><option value="">全部类别</option><option value="顺序推理">顺序推理</option></select><select id="status"><option value="">全部结果</option><option value="correct">答对</option><option value="wrong">答错</option><option value="failed">请求失败</option></select></div><p id="count" class="muted"></p><div class="table"><table><thead><tr><th>题目</th><th>内容</th><th>模型回答</th><th>标准答案</th><th>严格结果</th><th>规范化正确</th><th>格式合规</th><th>耗时ms</th><th>错误类型</th></tr></thead><tbody><tr data-category="顺序推理" data-status="wrong">
+<td>test_004_original_repeat_2<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>条件矛盾</td>
+<td>竹影</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>1371.004</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_001_order_1_repeat_1<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>星队</td>
+<td>月队</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>464.66</td><td>无</td></tr><tr data-category="顺序推理" data-status="correct">
+<td>test_002_order_1_repeat_3<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>阿棠</td>
+<td>阿棠</td><td><span class="tag correct">答对</span></td>
+<td>是</td><td>是</td>
+<td>470.106</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_001_order_1_repeat_3<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>星队</td>
+<td>月队</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>782.483</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_004_order_1_repeat_2<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>竹影</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>536.775</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_004_original_repeat_3<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>条件矛盾</td>
+<td>竹影</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>376.472</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_002_original_repeat_3<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>阿禾比阿舟早到，阿舟比阿宁早到，阿宁比阿岚早到，阿岚比阿棠早到，因此顺序为阿禾、阿舟、阿宁、阿岚、阿棠，第5个是阿棠。  
+阿棠</td>
+<td>阿棠</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>否</td>
+<td>845.839</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_004_order_1_repeat_1<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>竹影</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>555.557</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_004_order_2_repeat_2<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>竹影</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>570.298</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_001_original_repeat_3<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>星队</td>
+<td>月队</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>477.487</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_001_order_2_repeat_2<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>星队</td>
+<td>月队</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>554.74</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_004_original_repeat_1<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>竹影</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>355.641</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_001_order_2_repeat_1<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>月队</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>353.726</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_001_original_repeat_2<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>月队</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>367.263</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_004_order_2_repeat_3<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>竹影</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>781.019</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_002_original_repeat_1<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>条件矛盾</td>
+<td>阿棠</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>578.583</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_002_order_2_repeat_3<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>阿棠</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>533.027</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_002_order_2_repeat_2<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>阿棠</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>596.012</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_001_order_2_repeat_3<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>月队</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>528.042</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_004_order_2_repeat_1<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>条件矛盾</td>
+<td>竹影</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>7062.182</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_001_original_repeat_1<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>无法确定</td>
+<td>月队</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>6199.82</td><td>无</td></tr><tr data-category="顺序推理" data-status="correct">
+<td>test_002_original_repeat_2<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>阿棠</td>
+<td>阿棠</td><td><span class="tag correct">答对</span></td>
+<td>是</td><td>是</td>
+<td>2395.348</td><td>无</td></tr><tr data-category="顺序推理" data-status="correct">
+<td>test_002_order_1_repeat_1<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>阿棠</td>
+<td>阿棠</td><td><span class="tag correct">答对</span></td>
+<td>是</td><td>是</td>
+<td>2076.44</td><td>无</td></tr><tr data-category="顺序推理" data-status="correct">
+<td>test_002_order_2_repeat_1<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>阿棠</td>
+<td>阿棠</td><td><span class="tag correct">答对</span></td>
+<td>是</td><td>是</td>
+<td>1182.545</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_001_order_1_repeat_2<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>星队</td>
+<td>月队</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>2001.4</td><td>无</td></tr><tr data-category="顺序推理" data-status="correct">
+<td>test_002_order_1_repeat_2<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>阿棠</td>
+<td>阿棠</td><td><span class="tag correct">答对</span></td>
+<td>是</td><td>是</td>
+<td>1936.006</td><td>无</td></tr><tr data-category="顺序推理" data-status="wrong">
+<td>test_004_order_1_repeat_3<br><span class="muted">顺序推理</span></td>
+<td><details><summary>展开题目</summary>参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。</details></td>
+<td>条件矛盾</td>
+<td>竹影</td><td><span class="tag wrong">答错</span></td>
+<td>否</td><td>是</td>
+<td>2138.453</td><td>无</td></tr></tbody></table></div><h2>实验配置与可用遥测</h2><pre>{
+  &quot;run_id&quot;: &quot;20261128_140026_776379_3d8df7d5&quot;,
+  &quot;model&quot;: &quot;deepseek-flash&quot;,
+  &quot;prompt_version&quot;: &quot;v2&quot;,
+  &quot;dataset_split&quot;: &quot;repeat&quot;,
+  &quot;dataset_sha256&quot;: &quot;5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb&quot;,
+  &quot;request_config&quot;: {
+    &quot;max_tokens&quot;: 256,
+    &quot;thinking&quot;: &quot;disabled&quot;,
+    &quot;timeout&quot;: 60,
+    &quot;max_retries&quot;: 0
+  },
+  &quot;telemetry&quot;: {
+    &quot;timed_requests&quot;: 27,
+    &quot;mean_latency_ms&quot;: 1336.701037037037,
+    &quot;served_models&quot;: [
+      &quot;deepseek-flash&quot;
+    ],
+    &quot;usage_observed_requests&quot;: 27,
+    &quot;prompt_tokens&quot;: 5112,
+    &quot;prompt_tokens_observed_requests&quot;: 27,
+    &quot;completion_tokens&quot;: 112,
+    &quot;completion_tokens_observed_requests&quot;: 27,
+    &quot;total_tokens&quot;: 5224,
+    &quot;total_tokens_observed_requests&quot;: 27
+  }
+}</pre><footer>生成于本地，无外部脚本或资源。条件结构化核验不等同于对模型内部推理过程的验证。</footer></main>
+<script>const rows=[...document.querySelectorAll('tbody tr')];function update(){const q=document.getElementById('search').value.toLowerCase();const c=document.getElementById('category').value;const s=document.getElementById('status').value;let n=0;for(const r of rows){const visible=(!c||r.dataset.category===c)&&(!s||r.dataset.status===s)&&r.textContent.toLowerCase().includes(q);r.hidden=!visible;if(visible)n++;}document.getElementById('count').textContent='显示 '+n+' / '+rows.length+' 条记录';}for(const id of ['search','category','status'])document.getElementById(id).addEventListener('input',update);update();</script></html>
