@@ -1,0 +1,637 @@
+{
+  "run_type": "mock",
+  "model": "mock",
+  "prompt_version": "extraction-only-v1",
+  "prompt": "你是排序条件提取助手。只提取题目明确给出的信息，不计算顺序、候选答案或最终答案。只输出一个标准JSON对象，禁止Markdown、解释、final_answer和candidate_answers字段。顶层恰有order_basis、objects、relations、query四个字段。objects为题目声明的全部对象名称数组，保持原名，不遗漏或重复。order_basis：到达时间用从早到晚，高度用从高到低，重量用从重到轻。relations为题目每一条直接条件的数组，不添加传递关系，不因发现矛盾而删改条件。每条关系恰有condition_index、before、after、evidence四个字段：condition_index为条件原文中从1开始的序号；before、after是按order_basis排在前、后的对象；evidence逐字复制对应条件，去掉分隔条件的分号和句号，不改写。注意反向比较：若原文是乙比甲晚到，则从早到晚的关系为before甲、after乙，evidence仍复制乙比甲晚到。query恰有target_position、target_pair、evidence三个字段。询问第几位时target_position为对应整数、target_pair为null；询问指定两者中谁更早到、更高或更重时target_position为null、target_pair为按题面顺序排列的两个对象数组。query.evidence逐字复制查询句，包含末尾问号，不包含后续作答规则。输出形状示例（仅展示结构，不是当前题目的答案）：{\"order_basis\":\"从早到晚\",\"objects\":[\"甲\",\"乙\"],\"relations\":[{\"condition_index\":1,\"before\":\"甲\",\"after\":\"乙\",\"evidence\":\"乙比甲晚到\"}],\"query\":{\"target_position\":1,\"target_pair\":null,\"evidence\":\"按从早到晚排列，排在第1位的对象是哪个？\"}}",
+  "scoring_protocol": "extraction-only-v1",
+  "prompt_templates": {
+    "extraction": "你是排序条件提取助手。只提取题目明确给出的信息，不计算顺序、候选答案或最终答案。只输出一个标准JSON对象，禁止Markdown、解释、final_answer和candidate_answers字段。顶层恰有order_basis、objects、relations、query四个字段。objects为题目声明的全部对象名称数组，保持原名，不遗漏或重复。order_basis：到达时间用从早到晚，高度用从高到低，重量用从重到轻。relations为题目每一条直接条件的数组，不添加传递关系，不因发现矛盾而删改条件。每条关系恰有condition_index、before、after、evidence四个字段：condition_index为条件原文中从1开始的序号；before、after是按order_basis排在前、后的对象；evidence逐字复制对应条件，去掉分隔条件的分号和句号，不改写。注意反向比较：若原文是乙比甲晚到，则从早到晚的关系为before甲、after乙，evidence仍复制乙比甲晚到。query恰有target_position、target_pair、evidence三个字段。询问第几位时target_position为对应整数、target_pair为null；询问指定两者中谁更早到、更高或更重时target_position为null、target_pair为按题面顺序排列的两个对象数组。query.evidence逐字复制查询句，包含末尾问号，不包含后续作答规则。输出形状示例（仅展示结构，不是当前题目的答案）：{\"order_basis\":\"从早到晚\",\"objects\":[\"甲\",\"乙\"],\"relations\":[{\"condition_index\":1,\"before\":\"甲\",\"after\":\"乙\",\"evidence\":\"乙比甲晚到\"}],\"query\":{\"target_position\":1,\"target_pair\":null,\"evidence\":\"按从早到晚排列，排在第1位的对象是哪个？\"}}",
+    "guard_version": "fixed-template-extraction-guard-v1"
+  },
+  "dataset_split": "extraction_demo",
+  "dataset_file": "extraction_demo.json",
+  "dataset_sha256": "344eeeac50eb110cb6b4637b40d563c2e9fa554ed529f767935820892507849f",
+  "dataset_check": {
+    "checked": 6,
+    "skipped": 0
+  },
+  "request_config": null,
+  "run_id": "20261128_181253_138200_458899b3",
+  "progress_file": "progress_20261128_181253_138200_458899b3.jsonl",
+  "total": 6,
+  "success_count": 5,
+  "failed_count": 1,
+  "pending_count": 0,
+  "correct_count": 2,
+  "accuracy": 0.3333333333333333,
+  "successful_accuracy": 0.4,
+  "normalized_checked_count": 0,
+  "normalized_correct_count": 0,
+  "normalized_accuracy": null,
+  "format_checked_count": 5,
+  "format_valid_count": 5,
+  "format_valid_rate": 1.0,
+  "category_stats": {
+    "顺序推理": {
+      "total": 5,
+      "success_count": 4,
+      "failed_count": 1,
+      "pending_count": 0,
+      "correct_count": 1,
+      "accuracy": 0.2,
+      "successful_accuracy": 0.25,
+      "normalized_checked_count": 0,
+      "normalized_correct_count": 0,
+      "normalized_accuracy": null,
+      "format_checked_count": 4,
+      "format_valid_count": 4,
+      "format_valid_rate": 1.0
+    },
+    "条件矛盾": {
+      "total": 1,
+      "success_count": 1,
+      "failed_count": 0,
+      "pending_count": 0,
+      "correct_count": 1,
+      "accuracy": 1.0,
+      "successful_accuracy": 1.0,
+      "normalized_checked_count": 0,
+      "normalized_correct_count": 0,
+      "normalized_accuracy": null,
+      "format_checked_count": 1,
+      "format_valid_count": 1,
+      "format_valid_rate": 1.0
+    }
+  },
+  "telemetry": {
+    "timed_requests": 6,
+    "mean_latency_ms": 0.7896666666666667,
+    "served_models": [],
+    "usage_observed_requests": 0,
+    "prompt_tokens": null,
+    "prompt_tokens_observed_requests": 0,
+    "completion_tokens": null,
+    "completion_tokens_observed_requests": 0,
+    "total_tokens": null,
+    "total_tokens_observed_requests": 0,
+    "reasoning_tokens": null,
+    "reasoning_tokens_observed_requests": 0
+  },
+  "results": [
+    {
+      "id": "demo_valid",
+      "category": "顺序推理",
+      "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "expected_answer": "乙",
+      "model_answer": "乙",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null,
+      "request_started_at": "2026-11-28T10:12:53.164467+00:00",
+      "raw_answer": "{\"order_basis\": \"从早到晚\", \"objects\": [\"甲\", \"乙\", \"丙\"], \"relations\": [{\"condition_index\": 1, \"before\": \"甲\", \"after\": \"乙\", \"evidence\": \"乙比甲晚到\"}, {\"condition_index\": 2, \"before\": \"乙\", \"after\": \"丙\", \"evidence\": \"丙比乙晚到\"}], \"query\": {\"target_position\": 2, \"target_pair\": null, \"evidence\": \"按从早到晚排列，排在第2位的对象是哪个？\"}}",
+      "format_valid": true,
+      "extraction": {
+        "protocol_version": "extraction-only-v1",
+        "status": "answered",
+        "answer": "乙",
+        "format_valid": true,
+        "objects_valid": true,
+        "relations_valid": true,
+        "evidence_valid": true,
+        "query_valid": true,
+        "issues": [],
+        "audit": {
+          "guard_version": "fixed-template-extraction-guard-v1",
+          "status": "validated",
+          "issues": [],
+          "source": {
+            "objects": [
+              "甲",
+              "乙",
+              "丙"
+            ],
+            "relations": [
+              [
+                "甲",
+                "乙"
+              ],
+              [
+                "乙",
+                "丙"
+              ]
+            ],
+            "order_basis": "从早到晚",
+            "dimension": "arrival",
+            "query": {
+              "target_position": 2,
+              "target_pair": null
+            },
+            "query_evidence": "按从早到晚排列，排在第2位的对象是哪个？",
+            "evidence": [
+              {
+                "condition_index": 1,
+                "text": "乙比甲晚到",
+                "normalized_relation": [
+                  "甲",
+                  "乙"
+                ]
+              },
+              {
+                "condition_index": 2,
+                "text": "丙比乙晚到",
+                "normalized_relation": [
+                  "乙",
+                  "丙"
+                ]
+              }
+            ],
+            "parsed_condition_count": 2
+          },
+          "model": {
+            "objects": [
+              "甲",
+              "乙",
+              "丙"
+            ],
+            "relations": [
+              [
+                "甲",
+                "乙"
+              ],
+              [
+                "乙",
+                "丙"
+              ]
+            ],
+            "order_basis": "从早到晚",
+            "original_order_basis": "从早到晚",
+            "direction_flipped": false
+          },
+          "missing_objects": [],
+          "extra_objects": [],
+          "missing_relations": [],
+          "extra_relations": []
+        },
+        "extracted_query": {
+          "target_position": 2,
+          "target_pair": null
+        },
+        "valid_order_count": 1,
+        "possible_answers": [
+          "乙"
+        ]
+      },
+      "scorer_version": "extraction-only-v1",
+      "latency_ms": 0.779
+    },
+    {
+      "id": "demo_missing_relation",
+      "category": "顺序推理",
+      "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "expected_answer": "乙",
+      "model_answer": null,
+      "is_correct": false,
+      "status": "success",
+      "error_type": null,
+      "request_started_at": "2026-11-28T10:12:53.184582+00:00",
+      "raw_answer": "{\"order_basis\": \"从早到晚\", \"objects\": [\"甲\", \"乙\", \"丙\"], \"relations\": [{\"condition_index\": 1, \"before\": \"甲\", \"after\": \"乙\", \"evidence\": \"乙比甲晚到\"}], \"query\": {\"target_position\": 2, \"target_pair\": null, \"evidence\": \"按从早到晚排列，排在第2位的对象是哪个？\"}}",
+      "format_valid": true,
+      "extraction": {
+        "protocol_version": "extraction-only-v1",
+        "status": "needs_review",
+        "answer": null,
+        "format_valid": true,
+        "objects_valid": true,
+        "relations_valid": false,
+        "evidence_valid": false,
+        "query_valid": true,
+        "issues": [
+          {
+            "code": "DirectRelationMismatch"
+          },
+          {
+            "code": "EvidenceMismatch"
+          }
+        ],
+        "audit": {
+          "guard_version": "fixed-template-extraction-guard-v1",
+          "status": "needs_review",
+          "issues": [
+            {
+              "code": "DirectRelationMismatch"
+            }
+          ],
+          "source": {
+            "objects": [
+              "甲",
+              "乙",
+              "丙"
+            ],
+            "relations": [
+              [
+                "甲",
+                "乙"
+              ],
+              [
+                "乙",
+                "丙"
+              ]
+            ],
+            "order_basis": "从早到晚",
+            "dimension": "arrival",
+            "query": {
+              "target_position": 2,
+              "target_pair": null
+            },
+            "query_evidence": "按从早到晚排列，排在第2位的对象是哪个？",
+            "evidence": [
+              {
+                "condition_index": 1,
+                "text": "乙比甲晚到",
+                "normalized_relation": [
+                  "甲",
+                  "乙"
+                ]
+              },
+              {
+                "condition_index": 2,
+                "text": "丙比乙晚到",
+                "normalized_relation": [
+                  "乙",
+                  "丙"
+                ]
+              }
+            ],
+            "parsed_condition_count": 2
+          },
+          "model": {
+            "objects": [
+              "甲",
+              "乙",
+              "丙"
+            ],
+            "relations": [
+              [
+                "甲",
+                "乙"
+              ]
+            ],
+            "order_basis": "从早到晚",
+            "original_order_basis": "从早到晚",
+            "direction_flipped": false
+          },
+          "missing_objects": [],
+          "extra_objects": [],
+          "missing_relations": [
+            [
+              "乙",
+              "丙"
+            ]
+          ],
+          "extra_relations": []
+        },
+        "extracted_query": {
+          "target_position": 2,
+          "target_pair": null
+        }
+      },
+      "scorer_version": "extraction-only-v1",
+      "latency_ms": 1.028
+    },
+    {
+      "id": "demo_wrong_query",
+      "category": "顺序推理",
+      "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "expected_answer": "乙",
+      "model_answer": null,
+      "is_correct": false,
+      "status": "success",
+      "error_type": null,
+      "request_started_at": "2026-11-28T10:12:53.200414+00:00",
+      "raw_answer": "{\"order_basis\": \"从早到晚\", \"objects\": [\"甲\", \"乙\", \"丙\"], \"relations\": [{\"condition_index\": 1, \"before\": \"甲\", \"after\": \"乙\", \"evidence\": \"乙比甲晚到\"}, {\"condition_index\": 2, \"before\": \"乙\", \"after\": \"丙\", \"evidence\": \"丙比乙晚到\"}], \"query\": {\"target_position\": 1, \"target_pair\": null, \"evidence\": \"按从早到晚排列，排在第2位的对象是哪个？\"}}",
+      "format_valid": true,
+      "extraction": {
+        "protocol_version": "extraction-only-v1",
+        "status": "needs_review",
+        "answer": null,
+        "format_valid": true,
+        "objects_valid": true,
+        "relations_valid": true,
+        "evidence_valid": true,
+        "query_valid": false,
+        "issues": [
+          {
+            "code": "QueryMismatch"
+          }
+        ],
+        "audit": {
+          "guard_version": "fixed-template-extraction-guard-v1",
+          "status": "validated",
+          "issues": [],
+          "source": {
+            "objects": [
+              "甲",
+              "乙",
+              "丙"
+            ],
+            "relations": [
+              [
+                "甲",
+                "乙"
+              ],
+              [
+                "乙",
+                "丙"
+              ]
+            ],
+            "order_basis": "从早到晚",
+            "dimension": "arrival",
+            "query": {
+              "target_position": 2,
+              "target_pair": null
+            },
+            "query_evidence": "按从早到晚排列，排在第2位的对象是哪个？",
+            "evidence": [
+              {
+                "condition_index": 1,
+                "text": "乙比甲晚到",
+                "normalized_relation": [
+                  "甲",
+                  "乙"
+                ]
+              },
+              {
+                "condition_index": 2,
+                "text": "丙比乙晚到",
+                "normalized_relation": [
+                  "乙",
+                  "丙"
+                ]
+              }
+            ],
+            "parsed_condition_count": 2
+          },
+          "model": {
+            "objects": [
+              "甲",
+              "乙",
+              "丙"
+            ],
+            "relations": [
+              [
+                "甲",
+                "乙"
+              ],
+              [
+                "乙",
+                "丙"
+              ]
+            ],
+            "order_basis": "从早到晚",
+            "original_order_basis": "从早到晚",
+            "direction_flipped": false
+          },
+          "missing_objects": [],
+          "extra_objects": [],
+          "missing_relations": [],
+          "extra_relations": []
+        },
+        "extracted_query": {
+          "target_position": 1,
+          "target_pair": null
+        }
+      },
+      "scorer_version": "extraction-only-v1",
+      "latency_ms": 0.921
+    },
+    {
+      "id": "demo_bad_evidence",
+      "category": "顺序推理",
+      "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "expected_answer": "乙",
+      "model_answer": null,
+      "is_correct": false,
+      "status": "success",
+      "error_type": null,
+      "request_started_at": "2026-11-28T10:12:53.221749+00:00",
+      "raw_answer": "{\"order_basis\": \"从早到晚\", \"objects\": [\"甲\", \"乙\", \"丙\"], \"relations\": [{\"condition_index\": 1, \"before\": \"甲\", \"after\": \"乙\", \"evidence\": \"甲比乙早到\"}, {\"condition_index\": 2, \"before\": \"乙\", \"after\": \"丙\", \"evidence\": \"丙比乙晚到\"}], \"query\": {\"target_position\": 2, \"target_pair\": null, \"evidence\": \"按从早到晚排列，排在第2位的对象是哪个？\"}}",
+      "format_valid": true,
+      "extraction": {
+        "protocol_version": "extraction-only-v1",
+        "status": "needs_review",
+        "answer": null,
+        "format_valid": true,
+        "objects_valid": true,
+        "relations_valid": true,
+        "evidence_valid": false,
+        "query_valid": true,
+        "issues": [
+          {
+            "code": "EvidenceMismatch"
+          }
+        ],
+        "audit": {
+          "guard_version": "fixed-template-extraction-guard-v1",
+          "status": "validated",
+          "issues": [],
+          "source": {
+            "objects": [
+              "甲",
+              "乙",
+              "丙"
+            ],
+            "relations": [
+              [
+                "甲",
+                "乙"
+              ],
+              [
+                "乙",
+                "丙"
+              ]
+            ],
+            "order_basis": "从早到晚",
+            "dimension": "arrival",
+            "query": {
+              "target_position": 2,
+              "target_pair": null
+            },
+            "query_evidence": "按从早到晚排列，排在第2位的对象是哪个？",
+            "evidence": [
+              {
+                "condition_index": 1,
+                "text": "乙比甲晚到",
+                "normalized_relation": [
+                  "甲",
+                  "乙"
+                ]
+              },
+              {
+                "condition_index": 2,
+                "text": "丙比乙晚到",
+                "normalized_relation": [
+                  "乙",
+                  "丙"
+                ]
+              }
+            ],
+            "parsed_condition_count": 2
+          },
+          "model": {
+            "objects": [
+              "甲",
+              "乙",
+              "丙"
+            ],
+            "relations": [
+              [
+                "甲",
+                "乙"
+              ],
+              [
+                "乙",
+                "丙"
+              ]
+            ],
+            "order_basis": "从早到晚",
+            "original_order_basis": "从早到晚",
+            "direction_flipped": false
+          },
+          "missing_objects": [],
+          "extra_objects": [],
+          "missing_relations": [],
+          "extra_relations": []
+        },
+        "extracted_query": {
+          "target_position": 2,
+          "target_pair": null
+        }
+      },
+      "scorer_version": "extraction-only-v1",
+      "latency_ms": 0.88
+    },
+    {
+      "id": "demo_conflict",
+      "category": "条件矛盾",
+      "question": "对象为青盒、白盒、红盒，它们的重量互不相同。条件：青盒比白盒重；白盒比青盒重。仅比较青盒和白盒，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "expected_answer": "条件矛盾",
+      "model_answer": "条件矛盾",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null,
+      "request_started_at": "2026-11-28T10:12:53.243977+00:00",
+      "raw_answer": "{\"order_basis\": \"从重到轻\", \"objects\": [\"青盒\", \"白盒\", \"红盒\"], \"relations\": [{\"condition_index\": 1, \"before\": \"青盒\", \"after\": \"白盒\", \"evidence\": \"青盒比白盒重\"}, {\"condition_index\": 2, \"before\": \"白盒\", \"after\": \"青盒\", \"evidence\": \"白盒比青盒重\"}], \"query\": {\"target_position\": null, \"target_pair\": [\"青盒\", \"白盒\"], \"evidence\": \"仅比较青盒和白盒，哪个更重？\"}}",
+      "format_valid": true,
+      "extraction": {
+        "protocol_version": "extraction-only-v1",
+        "status": "answered",
+        "answer": "条件矛盾",
+        "format_valid": true,
+        "objects_valid": true,
+        "relations_valid": true,
+        "evidence_valid": true,
+        "query_valid": true,
+        "issues": [],
+        "audit": {
+          "guard_version": "fixed-template-extraction-guard-v1",
+          "status": "validated",
+          "issues": [],
+          "source": {
+            "objects": [
+              "青盒",
+              "白盒",
+              "红盒"
+            ],
+            "relations": [
+              [
+                "青盒",
+                "白盒"
+              ],
+              [
+                "白盒",
+                "青盒"
+              ]
+            ],
+            "order_basis": "从重到轻",
+            "dimension": "weight",
+            "query": {
+              "target_position": null,
+              "target_pair": [
+                "青盒",
+                "白盒"
+              ]
+            },
+            "query_evidence": "仅比较青盒和白盒，哪个更重？",
+            "evidence": [
+              {
+                "condition_index": 1,
+                "text": "青盒比白盒重",
+                "normalized_relation": [
+                  "青盒",
+                  "白盒"
+                ]
+              },
+              {
+                "condition_index": 2,
+                "text": "白盒比青盒重",
+                "normalized_relation": [
+                  "白盒",
+                  "青盒"
+                ]
+              }
+            ],
+            "parsed_condition_count": 2
+          },
+          "model": {
+            "objects": [
+              "青盒",
+              "白盒",
+              "红盒"
+            ],
+            "relations": [
+              [
+                "青盒",
+                "白盒"
+              ],
+              [
+                "白盒",
+                "青盒"
+              ]
+            ],
+            "order_basis": "从重到轻",
+            "original_order_basis": "从重到轻",
+            "direction_flipped": false
+          },
+          "missing_objects": [],
+          "extra_objects": [],
+          "missing_relations": [],
+          "extra_relations": []
+        },
+        "extracted_query": {
+          "target_position": null,
+          "target_pair": [
+            "青盒",
+            "白盒"
+          ]
+        },
+        "valid_order_count": 0,
+        "possible_answers": []
+      },
+      "scorer_version": "extraction-only-v1",
+      "latency_ms": 1.095
+    },
+    {
+      "id": "demo_request_failed",
+      "category": "顺序推理",
+      "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "expected_answer": "乙",
+      "model_answer": null,
+      "is_correct": null,
+      "status": "failed",
+      "error_type": "SimulatedTimeout",
+      "request_started_at": "2026-11-28T10:12:53.265055+00:00",
+      "latency_ms": 0.035
+    }
+  ],
+  "completed": true
+}

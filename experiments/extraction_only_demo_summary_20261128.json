@@ -1,0 +1,48 @@
+{
+  "protocol_version": "extraction-only-v1",
+  "run_id": "20261128_181253_138200_458899b3",
+  "run_type": "mock",
+  "total": 6,
+  "request_success": 5,
+  "request_failed": 1,
+  "pending": 0,
+  "answered": 2,
+  "needs_review": 3,
+  "correct": 2,
+  "wrong_answered": 0,
+  "coverage": 0.3333333333333333,
+  "correct_over_all": 0.3333333333333333,
+  "accuracy_on_answered": 1.0,
+  "checks": {
+    "format_valid": {
+      "passed": 5,
+      "checked": 5,
+      "successful_requests": 5,
+      "pass_over_success": 1.0
+    },
+    "objects_valid": {
+      "passed": 5,
+      "checked": 5,
+      "successful_requests": 5,
+      "pass_over_success": 1.0
+    },
+    "relations_valid": {
+      "passed": 4,
+      "checked": 5,
+      "successful_requests": 5,
+      "pass_over_success": 0.8
+    },
+    "evidence_valid": {
+      "passed": 3,
+      "checked": 5,
+      "successful_requests": 5,
+      "pass_over_success": 0.6
+    },
+    "query_valid": {
+      "passed": 4,
+      "checked": 5,
+      "successful_requests": 5,
+      "pass_over_success": 0.8
+    }
+  }
+}

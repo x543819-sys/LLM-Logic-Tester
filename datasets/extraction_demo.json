@@ -1,0 +1,294 @@
+[
+  {
+    "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "乙",
+    "category": "顺序推理",
+    "verification": {
+      "people": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "constraints": [
+        [
+          "甲",
+          "乙"
+        ],
+        [
+          "乙",
+          "丙"
+        ]
+      ],
+      "target_position": 2,
+      "relation_description": "从早到晚"
+    },
+    "source": "人工构造的模拟演示，不是模型输出",
+    "demo_response": {
+      "order_basis": "从早到晚",
+      "objects": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "relations": [
+        {
+          "condition_index": 1,
+          "before": "甲",
+          "after": "乙",
+          "evidence": "乙比甲晚到"
+        },
+        {
+          "condition_index": 2,
+          "before": "乙",
+          "after": "丙",
+          "evidence": "丙比乙晚到"
+        }
+      ],
+      "query": {
+        "target_position": 2,
+        "target_pair": null,
+        "evidence": "按从早到晚排列，排在第2位的对象是哪个？"
+      }
+    },
+    "id": "demo_valid"
+  },
+  {
+    "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "乙",
+    "category": "顺序推理",
+    "verification": {
+      "people": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "constraints": [
+        [
+          "甲",
+          "乙"
+        ],
+        [
+          "乙",
+          "丙"
+        ]
+      ],
+      "target_position": 2,
+      "relation_description": "从早到晚"
+    },
+    "source": "人工构造的模拟演示，不是模型输出",
+    "demo_response": {
+      "order_basis": "从早到晚",
+      "objects": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "relations": [
+        {
+          "condition_index": 1,
+          "before": "甲",
+          "after": "乙",
+          "evidence": "乙比甲晚到"
+        }
+      ],
+      "query": {
+        "target_position": 2,
+        "target_pair": null,
+        "evidence": "按从早到晚排列，排在第2位的对象是哪个？"
+      }
+    },
+    "id": "demo_missing_relation"
+  },
+  {
+    "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "乙",
+    "category": "顺序推理",
+    "verification": {
+      "people": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "constraints": [
+        [
+          "甲",
+          "乙"
+        ],
+        [
+          "乙",
+          "丙"
+        ]
+      ],
+      "target_position": 2,
+      "relation_description": "从早到晚"
+    },
+    "source": "人工构造的模拟演示，不是模型输出",
+    "demo_response": {
+      "order_basis": "从早到晚",
+      "objects": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "relations": [
+        {
+          "condition_index": 1,
+          "before": "甲",
+          "after": "乙",
+          "evidence": "乙比甲晚到"
+        },
+        {
+          "condition_index": 2,
+          "before": "乙",
+          "after": "丙",
+          "evidence": "丙比乙晚到"
+        }
+      ],
+      "query": {
+        "target_position": 1,
+        "target_pair": null,
+        "evidence": "按从早到晚排列，排在第2位的对象是哪个？"
+      }
+    },
+    "id": "demo_wrong_query"
+  },
+  {
+    "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "乙",
+    "category": "顺序推理",
+    "verification": {
+      "people": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "constraints": [
+        [
+          "甲",
+          "乙"
+        ],
+        [
+          "乙",
+          "丙"
+        ]
+      ],
+      "target_position": 2,
+      "relation_description": "从早到晚"
+    },
+    "source": "人工构造的模拟演示，不是模型输出",
+    "demo_response": {
+      "order_basis": "从早到晚",
+      "objects": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "relations": [
+        {
+          "condition_index": 1,
+          "before": "甲",
+          "after": "乙",
+          "evidence": "甲比乙早到"
+        },
+        {
+          "condition_index": 2,
+          "before": "乙",
+          "after": "丙",
+          "evidence": "丙比乙晚到"
+        }
+      ],
+      "query": {
+        "target_position": 2,
+        "target_pair": null,
+        "evidence": "按从早到晚排列，排在第2位的对象是哪个？"
+      }
+    },
+    "id": "demo_bad_evidence"
+  },
+  {
+    "question": "对象为青盒、白盒、红盒，它们的重量互不相同。条件：青盒比白盒重；白盒比青盒重。仅比较青盒和白盒，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "verification": {
+      "people": [
+        "青盒",
+        "白盒",
+        "红盒"
+      ],
+      "constraints": [
+        [
+          "青盒",
+          "白盒"
+        ],
+        [
+          "白盒",
+          "青盒"
+        ]
+      ],
+      "target_pair": [
+        "青盒",
+        "白盒"
+      ],
+      "relation_description": "从重到轻"
+    },
+    "source": "人工构造的模拟演示，不是模型输出",
+    "demo_response": {
+      "order_basis": "从重到轻",
+      "objects": [
+        "青盒",
+        "白盒",
+        "红盒"
+      ],
+      "relations": [
+        {
+          "condition_index": 1,
+          "before": "青盒",
+          "after": "白盒",
+          "evidence": "青盒比白盒重"
+        },
+        {
+          "condition_index": 2,
+          "before": "白盒",
+          "after": "青盒",
+          "evidence": "白盒比青盒重"
+        }
+      ],
+      "query": {
+        "target_position": null,
+        "target_pair": [
+          "青盒",
+          "白盒"
+        ],
+        "evidence": "仅比较青盒和白盒，哪个更重？"
+      }
+    },
+    "id": "demo_conflict"
+  },
+  {
+    "question": "对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "乙",
+    "category": "顺序推理",
+    "verification": {
+      "people": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "constraints": [
+        [
+          "甲",
+          "乙"
+        ],
+        [
+          "乙",
+          "丙"
+        ]
+      ],
+      "target_position": 2,
+      "relation_description": "从早到晚"
+    },
+    "source": "人工构造的模拟演示，不是模型输出",
+    "id": "demo_request_failed",
+    "demo_error": "SimulatedTimeout"
+  }
+]

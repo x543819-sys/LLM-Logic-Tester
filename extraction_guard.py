@@ -59,7 +59,7 @@ def parse_source(question_text):
     else:
         raise UnsupportedInput('UnsupportedQuery')
     return dict(objects=people, relations=edges, order_basis=basis, dimension=dimension,
-                query=query, evidence=evidence, parsed_condition_count=len(edges))
+                query=query, query_evidence=query_text, evidence=evidence, parsed_condition_count=len(edges))
 
 
 def audit_extraction(raw_answer, question_text):

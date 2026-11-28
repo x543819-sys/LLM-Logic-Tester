@@ -1,0 +1,448 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM只提取条件：检查与求解</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1b2c42;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1500px;margin:auto;padding:32px 24px}h1{font-size:29px}header p{color:#526278}.banner{padding:16px;border-left:4px solid #4c63bc;background:#e8edfc}.cards{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.cards section{flex:1;min-width:150px;padding:20px;background:white;border:1px solid #d8e0ed;border-radius:12px}.cards span,.cards strong{display:block}.cards strong{font-size:29px}.flow{padding:16px;background:white;border:1px solid #d8e0ed;border-radius:10px}select{margin:18px 0;padding:10px;border:1px solid #c8d4e6;border-radius:7px}.scroll{overflow:auto;background:white;border:1px solid #d8e0ed;border-radius:10px}table{border-collapse:collapse;width:100%;min-width:1100px}td,th{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #e1e7f0}th{background:#edf1f8;white-space:nowrap}small{display:block;color:#68758b}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:500px;overflow:auto}details{min-width:220px;max-width:600px}summary{cursor:pointer;color:#3859aa}footer{color:#64728a;margin-top:22px}
+</style><main><header><p>LLM-LOGIC-TESTER / EXTRACTION ONLY</p><h1>模型提取条件，程序检查后求解</h1></header><div class="banner">固定模拟输出演示 · 无模型调用 · 所有通过/失败均为人为设计，不能当作模型成绩</div><div class="cards"><section><span>题目总数</span><strong>6</strong></section><section><span>自动回答</span><strong>2</strong></section><section><span>待复核</span><strong>3</strong></section><section><span>请求失败</span><strong>1</strong></section><section><span>答对 / 全部</span><strong>2 / 6</strong></section></div><div class="flow">题目 → 模型提取对象、关系、查询与原文 → 完整性检查 → 通过：Python求解 / 未通过：待复核</div><p>待复核、请求失败和待处理题均未计为答对。覆盖率使用全部题目作分母；检查统计使用成功请求作分母，未检查项保留未知。</p><p>自动回答覆盖率 2/6；自动回答中的错误 0；待处理 0。</p><ul><li>JSON格式：通过 5 / 成功请求 5；实际可检查 5</li><li>对象覆盖：通过 5 / 成功请求 5；实际可检查 5</li><li>直接关系：通过 4 / 成功请求 5；实际可检查 5</li><li>原文证据：通过 3 / 成功请求 5；实际可检查 5</li><li>查询：通过 4 / 成功请求 5；实际可检查 5</li></ul><label>筛选处理状态：<select id="status"><option value="">全部记录</option><option value="needs_review">待人工复核</option><option value="answered">程序已回答</option><option value="request_failed">请求失败</option></select></label><div class="scroll"><table><thead><tr><th>题目</th><th>处理状态</th><th>JSON格式</th><th>对象覆盖</th><th>直接关系</th><th>原文证据</th><th>查询</th><th>程序答案</th><th>评测答案</th><th>诊断与证据</th></tr></thead><tbody><tr data-status="answered"><td>demo_valid<small>顺序推理</small></td>
+<td>程序已回答</td><td>通过</td><td>通过</td><td>通过</td><td>通过</td><td>通过</td><td>乙<small>答对</small></td>
+<td>乙</td><td>检查通过
+<details><summary>题目与原始提取</summary><p>对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</p><pre>{&quot;order_basis&quot;: &quot;从早到晚&quot;, &quot;objects&quot;: [&quot;甲&quot;, &quot;乙&quot;, &quot;丙&quot;], &quot;relations&quot;: [{&quot;condition_index&quot;: 1, &quot;before&quot;: &quot;甲&quot;, &quot;after&quot;: &quot;乙&quot;, &quot;evidence&quot;: &quot;乙比甲晚到&quot;}, {&quot;condition_index&quot;: 2, &quot;before&quot;: &quot;乙&quot;, &quot;after&quot;: &quot;丙&quot;, &quot;evidence&quot;: &quot;丙比乙晚到&quot;}], &quot;query&quot;: {&quot;target_position&quot;: 2, &quot;target_pair&quot;: null, &quot;evidence&quot;: &quot;按从早到晚排列，排在第2位的对象是哪个？&quot;}}</pre></details>
+<details><summary>条件检查依据</summary><pre>{
+  &quot;issues&quot;: [],
+  &quot;extracted_query&quot;: {
+    &quot;target_position&quot;: 2,
+    &quot;target_pair&quot;: null
+  },
+  &quot;audit&quot;: {
+    &quot;guard_version&quot;: &quot;fixed-template-extraction-guard-v1&quot;,
+    &quot;status&quot;: &quot;validated&quot;,
+    &quot;issues&quot;: [],
+    &quot;source&quot;: {
+      &quot;objects&quot;: [
+        &quot;甲&quot;,
+        &quot;乙&quot;,
+        &quot;丙&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;甲&quot;,
+          &quot;乙&quot;
+        ],
+        [
+          &quot;乙&quot;,
+          &quot;丙&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;dimension&quot;: &quot;arrival&quot;,
+      &quot;query&quot;: {
+        &quot;target_position&quot;: 2,
+        &quot;target_pair&quot;: null
+      },
+      &quot;query_evidence&quot;: &quot;按从早到晚排列，排在第2位的对象是哪个？&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;condition_index&quot;: 1,
+          &quot;text&quot;: &quot;乙比甲晚到&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;甲&quot;,
+            &quot;乙&quot;
+          ]
+        },
+        {
+          &quot;condition_index&quot;: 2,
+          &quot;text&quot;: &quot;丙比乙晚到&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;乙&quot;,
+            &quot;丙&quot;
+          ]
+        }
+      ],
+      &quot;parsed_condition_count&quot;: 2
+    },
+    &quot;model&quot;: {
+      &quot;objects&quot;: [
+        &quot;甲&quot;,
+        &quot;乙&quot;,
+        &quot;丙&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;甲&quot;,
+          &quot;乙&quot;
+        ],
+        [
+          &quot;乙&quot;,
+          &quot;丙&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;original_order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;direction_flipped&quot;: false
+    },
+    &quot;missing_objects&quot;: [],
+    &quot;extra_objects&quot;: [],
+    &quot;missing_relations&quot;: [],
+    &quot;extra_relations&quot;: []
+  }
+}</pre></details></td></tr><tr data-status="needs_review"><td>demo_missing_relation<small>顺序推理</small></td>
+<td>待人工复核</td><td>通过</td><td>通过</td><td>未通过</td><td>未通过</td><td>通过</td><td>—<small>未自动作答</small></td>
+<td>乙</td><td>关系缺失、增加或方向错误；引用、条件编号或引用与关系的对应有误
+<details><summary>题目与原始提取</summary><p>对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</p><pre>{&quot;order_basis&quot;: &quot;从早到晚&quot;, &quot;objects&quot;: [&quot;甲&quot;, &quot;乙&quot;, &quot;丙&quot;], &quot;relations&quot;: [{&quot;condition_index&quot;: 1, &quot;before&quot;: &quot;甲&quot;, &quot;after&quot;: &quot;乙&quot;, &quot;evidence&quot;: &quot;乙比甲晚到&quot;}], &quot;query&quot;: {&quot;target_position&quot;: 2, &quot;target_pair&quot;: null, &quot;evidence&quot;: &quot;按从早到晚排列，排在第2位的对象是哪个？&quot;}}</pre></details>
+<details><summary>条件检查依据</summary><pre>{
+  &quot;issues&quot;: [
+    {
+      &quot;code&quot;: &quot;DirectRelationMismatch&quot;
+    },
+    {
+      &quot;code&quot;: &quot;EvidenceMismatch&quot;
+    }
+  ],
+  &quot;extracted_query&quot;: {
+    &quot;target_position&quot;: 2,
+    &quot;target_pair&quot;: null
+  },
+  &quot;audit&quot;: {
+    &quot;guard_version&quot;: &quot;fixed-template-extraction-guard-v1&quot;,
+    &quot;status&quot;: &quot;needs_review&quot;,
+    &quot;issues&quot;: [
+      {
+        &quot;code&quot;: &quot;DirectRelationMismatch&quot;
+      }
+    ],
+    &quot;source&quot;: {
+      &quot;objects&quot;: [
+        &quot;甲&quot;,
+        &quot;乙&quot;,
+        &quot;丙&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;甲&quot;,
+          &quot;乙&quot;
+        ],
+        [
+          &quot;乙&quot;,
+          &quot;丙&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;dimension&quot;: &quot;arrival&quot;,
+      &quot;query&quot;: {
+        &quot;target_position&quot;: 2,
+        &quot;target_pair&quot;: null
+      },
+      &quot;query_evidence&quot;: &quot;按从早到晚排列，排在第2位的对象是哪个？&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;condition_index&quot;: 1,
+          &quot;text&quot;: &quot;乙比甲晚到&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;甲&quot;,
+            &quot;乙&quot;
+          ]
+        },
+        {
+          &quot;condition_index&quot;: 2,
+          &quot;text&quot;: &quot;丙比乙晚到&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;乙&quot;,
+            &quot;丙&quot;
+          ]
+        }
+      ],
+      &quot;parsed_condition_count&quot;: 2
+    },
+    &quot;model&quot;: {
+      &quot;objects&quot;: [
+        &quot;甲&quot;,
+        &quot;乙&quot;,
+        &quot;丙&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;甲&quot;,
+          &quot;乙&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;original_order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;direction_flipped&quot;: false
+    },
+    &quot;missing_objects&quot;: [],
+    &quot;extra_objects&quot;: [],
+    &quot;missing_relations&quot;: [
+      [
+        &quot;乙&quot;,
+        &quot;丙&quot;
+      ]
+    ],
+    &quot;extra_relations&quot;: []
+  }
+}</pre></details></td></tr><tr data-status="needs_review"><td>demo_wrong_query<small>顺序推理</small></td>
+<td>待人工复核</td><td>通过</td><td>通过</td><td>通过</td><td>通过</td><td>未通过</td><td>—<small>未自动作答</small></td>
+<td>乙</td><td>查询提取与原题不一致
+<details><summary>题目与原始提取</summary><p>对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</p><pre>{&quot;order_basis&quot;: &quot;从早到晚&quot;, &quot;objects&quot;: [&quot;甲&quot;, &quot;乙&quot;, &quot;丙&quot;], &quot;relations&quot;: [{&quot;condition_index&quot;: 1, &quot;before&quot;: &quot;甲&quot;, &quot;after&quot;: &quot;乙&quot;, &quot;evidence&quot;: &quot;乙比甲晚到&quot;}, {&quot;condition_index&quot;: 2, &quot;before&quot;: &quot;乙&quot;, &quot;after&quot;: &quot;丙&quot;, &quot;evidence&quot;: &quot;丙比乙晚到&quot;}], &quot;query&quot;: {&quot;target_position&quot;: 1, &quot;target_pair&quot;: null, &quot;evidence&quot;: &quot;按从早到晚排列，排在第2位的对象是哪个？&quot;}}</pre></details>
+<details><summary>条件检查依据</summary><pre>{
+  &quot;issues&quot;: [
+    {
+      &quot;code&quot;: &quot;QueryMismatch&quot;
+    }
+  ],
+  &quot;extracted_query&quot;: {
+    &quot;target_position&quot;: 1,
+    &quot;target_pair&quot;: null
+  },
+  &quot;audit&quot;: {
+    &quot;guard_version&quot;: &quot;fixed-template-extraction-guard-v1&quot;,
+    &quot;status&quot;: &quot;validated&quot;,
+    &quot;issues&quot;: [],
+    &quot;source&quot;: {
+      &quot;objects&quot;: [
+        &quot;甲&quot;,
+        &quot;乙&quot;,
+        &quot;丙&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;甲&quot;,
+          &quot;乙&quot;
+        ],
+        [
+          &quot;乙&quot;,
+          &quot;丙&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;dimension&quot;: &quot;arrival&quot;,
+      &quot;query&quot;: {
+        &quot;target_position&quot;: 2,
+        &quot;target_pair&quot;: null
+      },
+      &quot;query_evidence&quot;: &quot;按从早到晚排列，排在第2位的对象是哪个？&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;condition_index&quot;: 1,
+          &quot;text&quot;: &quot;乙比甲晚到&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;甲&quot;,
+            &quot;乙&quot;
+          ]
+        },
+        {
+          &quot;condition_index&quot;: 2,
+          &quot;text&quot;: &quot;丙比乙晚到&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;乙&quot;,
+            &quot;丙&quot;
+          ]
+        }
+      ],
+      &quot;parsed_condition_count&quot;: 2
+    },
+    &quot;model&quot;: {
+      &quot;objects&quot;: [
+        &quot;甲&quot;,
+        &quot;乙&quot;,
+        &quot;丙&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;甲&quot;,
+          &quot;乙&quot;
+        ],
+        [
+          &quot;乙&quot;,
+          &quot;丙&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;original_order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;direction_flipped&quot;: false
+    },
+    &quot;missing_objects&quot;: [],
+    &quot;extra_objects&quot;: [],
+    &quot;missing_relations&quot;: [],
+    &quot;extra_relations&quot;: []
+  }
+}</pre></details></td></tr><tr data-status="needs_review"><td>demo_bad_evidence<small>顺序推理</small></td>
+<td>待人工复核</td><td>通过</td><td>通过</td><td>通过</td><td>未通过</td><td>通过</td><td>—<small>未自动作答</small></td>
+<td>乙</td><td>引用、条件编号或引用与关系的对应有误
+<details><summary>题目与原始提取</summary><p>对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</p><pre>{&quot;order_basis&quot;: &quot;从早到晚&quot;, &quot;objects&quot;: [&quot;甲&quot;, &quot;乙&quot;, &quot;丙&quot;], &quot;relations&quot;: [{&quot;condition_index&quot;: 1, &quot;before&quot;: &quot;甲&quot;, &quot;after&quot;: &quot;乙&quot;, &quot;evidence&quot;: &quot;甲比乙早到&quot;}, {&quot;condition_index&quot;: 2, &quot;before&quot;: &quot;乙&quot;, &quot;after&quot;: &quot;丙&quot;, &quot;evidence&quot;: &quot;丙比乙晚到&quot;}], &quot;query&quot;: {&quot;target_position&quot;: 2, &quot;target_pair&quot;: null, &quot;evidence&quot;: &quot;按从早到晚排列，排在第2位的对象是哪个？&quot;}}</pre></details>
+<details><summary>条件检查依据</summary><pre>{
+  &quot;issues&quot;: [
+    {
+      &quot;code&quot;: &quot;EvidenceMismatch&quot;
+    }
+  ],
+  &quot;extracted_query&quot;: {
+    &quot;target_position&quot;: 2,
+    &quot;target_pair&quot;: null
+  },
+  &quot;audit&quot;: {
+    &quot;guard_version&quot;: &quot;fixed-template-extraction-guard-v1&quot;,
+    &quot;status&quot;: &quot;validated&quot;,
+    &quot;issues&quot;: [],
+    &quot;source&quot;: {
+      &quot;objects&quot;: [
+        &quot;甲&quot;,
+        &quot;乙&quot;,
+        &quot;丙&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;甲&quot;,
+          &quot;乙&quot;
+        ],
+        [
+          &quot;乙&quot;,
+          &quot;丙&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;dimension&quot;: &quot;arrival&quot;,
+      &quot;query&quot;: {
+        &quot;target_position&quot;: 2,
+        &quot;target_pair&quot;: null
+      },
+      &quot;query_evidence&quot;: &quot;按从早到晚排列，排在第2位的对象是哪个？&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;condition_index&quot;: 1,
+          &quot;text&quot;: &quot;乙比甲晚到&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;甲&quot;,
+            &quot;乙&quot;
+          ]
+        },
+        {
+          &quot;condition_index&quot;: 2,
+          &quot;text&quot;: &quot;丙比乙晚到&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;乙&quot;,
+            &quot;丙&quot;
+          ]
+        }
+      ],
+      &quot;parsed_condition_count&quot;: 2
+    },
+    &quot;model&quot;: {
+      &quot;objects&quot;: [
+        &quot;甲&quot;,
+        &quot;乙&quot;,
+        &quot;丙&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;甲&quot;,
+          &quot;乙&quot;
+        ],
+        [
+          &quot;乙&quot;,
+          &quot;丙&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;original_order_basis&quot;: &quot;从早到晚&quot;,
+      &quot;direction_flipped&quot;: false
+    },
+    &quot;missing_objects&quot;: [],
+    &quot;extra_objects&quot;: [],
+    &quot;missing_relations&quot;: [],
+    &quot;extra_relations&quot;: []
+  }
+}</pre></details></td></tr><tr data-status="answered"><td>demo_conflict<small>条件矛盾</small></td>
+<td>程序已回答</td><td>通过</td><td>通过</td><td>通过</td><td>通过</td><td>通过</td><td>条件矛盾<small>答对</small></td>
+<td>条件矛盾</td><td>检查通过
+<details><summary>题目与原始提取</summary><p>对象为青盒、白盒、红盒，它们的重量互不相同。条件：青盒比白盒重；白盒比青盒重。仅比较青盒和白盒，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</p><pre>{&quot;order_basis&quot;: &quot;从重到轻&quot;, &quot;objects&quot;: [&quot;青盒&quot;, &quot;白盒&quot;, &quot;红盒&quot;], &quot;relations&quot;: [{&quot;condition_index&quot;: 1, &quot;before&quot;: &quot;青盒&quot;, &quot;after&quot;: &quot;白盒&quot;, &quot;evidence&quot;: &quot;青盒比白盒重&quot;}, {&quot;condition_index&quot;: 2, &quot;before&quot;: &quot;白盒&quot;, &quot;after&quot;: &quot;青盒&quot;, &quot;evidence&quot;: &quot;白盒比青盒重&quot;}], &quot;query&quot;: {&quot;target_position&quot;: null, &quot;target_pair&quot;: [&quot;青盒&quot;, &quot;白盒&quot;], &quot;evidence&quot;: &quot;仅比较青盒和白盒，哪个更重？&quot;}}</pre></details>
+<details><summary>条件检查依据</summary><pre>{
+  &quot;issues&quot;: [],
+  &quot;extracted_query&quot;: {
+    &quot;target_position&quot;: null,
+    &quot;target_pair&quot;: [
+      &quot;青盒&quot;,
+      &quot;白盒&quot;
+    ]
+  },
+  &quot;audit&quot;: {
+    &quot;guard_version&quot;: &quot;fixed-template-extraction-guard-v1&quot;,
+    &quot;status&quot;: &quot;validated&quot;,
+    &quot;issues&quot;: [],
+    &quot;source&quot;: {
+      &quot;objects&quot;: [
+        &quot;青盒&quot;,
+        &quot;白盒&quot;,
+        &quot;红盒&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;青盒&quot;,
+          &quot;白盒&quot;
+        ],
+        [
+          &quot;白盒&quot;,
+          &quot;青盒&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从重到轻&quot;,
+      &quot;dimension&quot;: &quot;weight&quot;,
+      &quot;query&quot;: {
+        &quot;target_position&quot;: null,
+        &quot;target_pair&quot;: [
+          &quot;青盒&quot;,
+          &quot;白盒&quot;
+        ]
+      },
+      &quot;query_evidence&quot;: &quot;仅比较青盒和白盒，哪个更重？&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;condition_index&quot;: 1,
+          &quot;text&quot;: &quot;青盒比白盒重&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;青盒&quot;,
+            &quot;白盒&quot;
+          ]
+        },
+        {
+          &quot;condition_index&quot;: 2,
+          &quot;text&quot;: &quot;白盒比青盒重&quot;,
+          &quot;normalized_relation&quot;: [
+            &quot;白盒&quot;,
+            &quot;青盒&quot;
+          ]
+        }
+      ],
+      &quot;parsed_condition_count&quot;: 2
+    },
+    &quot;model&quot;: {
+      &quot;objects&quot;: [
+        &quot;青盒&quot;,
+        &quot;白盒&quot;,
+        &quot;红盒&quot;
+      ],
+      &quot;relations&quot;: [
+        [
+          &quot;青盒&quot;,
+          &quot;白盒&quot;
+        ],
+        [
+          &quot;白盒&quot;,
+          &quot;青盒&quot;
+        ]
+      ],
+      &quot;order_basis&quot;: &quot;从重到轻&quot;,
+      &quot;original_order_basis&quot;: &quot;从重到轻&quot;,
+      &quot;direction_flipped&quot;: false
+    },
+    &quot;missing_objects&quot;: [],
+    &quot;extra_objects&quot;: [],
+    &quot;missing_relations&quot;: [],
+    &quot;extra_relations&quot;: []
+  }
+}</pre></details></td></tr><tr data-status="request_failed"><td>demo_request_failed<small>顺序推理</small></td>
+<td>请求失败</td><td>未检查</td><td>未检查</td><td>未检查</td><td>未检查</td><td>未检查</td><td>—<small>未自动作答</small></td>
+<td>乙</td><td>SimulatedTimeout
+<details><summary>题目与原始提取</summary><p>对象为甲、乙、丙，它们的到达时间互不相同。条件：乙比甲晚到；丙比乙晚到。按从早到晚排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</p><pre>—</pre></details>
+<details><summary>条件检查依据</summary><pre>{
+  &quot;issues&quot;: null,
+  &quot;extracted_query&quot;: null,
+  &quot;audit&quot;: null
+}</pre></details></td></tr></tbody></table></div><footer>当前语义检查只支持明确限定的题式；不支持的表达进入待复核。固定题式也可以直接由程序求解，本报告用于审计模型提取，不证明大模型的必要性或新提示词的真实效果。客户端耗时含本地检查与求解；模拟耗时不代表模型延迟。</footer></main><script>document.getElementById("status").addEventListener("change",function(){for(const row of document.querySelectorAll("tbody tr")){row.hidden=!!this.value&&row.dataset.status!==this.value;}});</script></html>

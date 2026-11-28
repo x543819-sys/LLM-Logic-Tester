@@ -13,6 +13,7 @@
 - 对配置了结构化条件的题目，枚举合法顺序以核验标准答案。
 - 支持仅检查题库、不调用模型的运行模式。
 - 对限定中文题式逐条解析条件，检查模型提取的对象和关系；未通过时转为待复核。
+- 新增只提取配置：模型输出对象、直接关系、查询及原文证据，通过检查后由Python求解。
 
 ## 当前实验记录
 
@@ -267,3 +268,37 @@ python -m unittest -v test_extraction_guard
 ```
 
 HTML可筛选待复核案例，展开题面条件证据与模型关系差异。矛盾条件是合法任务，检查通过后仍正常求解为“条件矛盾”；不会因存在环而错误地当作输入格式故障。额外的传递关系即使不改变解，也按“只提取直接条件”的约定标为待复核。完整支持范围、边界与结果见 [说明](experiments/extraction_guard_protocol_20261128.md) · [审计记录](experiments/extraction_guard_audit_20261128.json) · [可视报告](experiments/extraction_guard_audit_20261128.html)。
+
+
+## 只提取条件：新配置与离线演示
+
+`extraction-only-v1` 将模型任务改为提取对象、直接关系、查询与逐条原文，不再输出候选答案或最终答案。例：原文“乙比甲晚到”，在“从早到晚”的方向中提取 `before: 甲, after: 乙`，原文证据仍为“乙比甲晚到”。模型必须同时提取所问位置或比较对象；程序不会在模型提错查询时偷偷替换成题面查询。
+
+新增 `extraction_protocol.py`、`run_extraction.py` 和 `render_extraction_report.py`，复用既有模型适配、逐题保存和断点恢复。通过格式、对象、直接关系、证据对应和查询检查后才求解；未通过转为待复核，API失败独立记录。标准答案及 `verification` 只在本地核题与事后评分使用，不发送给模型、不参与运行时校验/求解。
+
+无需密钥的演示：
+
+```bash
+python run_extraction.py --demo --html-report
+```
+
+不带参数也默认模拟。6个固定人工fixture中：正常提取与全局矛盾两例可求解；关系遗漏、查询提错、证据不符三例待复核；另有一次模拟请求失败。这些数字是人为设计的功能演示，不能作为模型成绩。HTML可按处理状态筛选，逐项查看检查结果、原始输出和条件证据。
+
+新配置当前没有新增真实模型实验；不能声称相比旧提示词提升了准确率或降低了Token。原有实验报告与成绩保留。原12道fresh题现在用于开发；下一步独立验证需另建未参与修改的新题。
+
+```bash
+# 默认检查既有12道开发题；不调用模型
+python run_extraction.py --check-only
+# 运行所有离线测试
+python -m unittest discover -v
+```
+
+准备真实评测时，显式使用 `--api`（需要密钥，会产生费用）；默认使用既有12道开发题，`--dataset` 可选择其他符合受限题式的题库。每次API请求只发送固定提取提示词和题目文本，关闭SDK自动重试。
+
+```bash
+python run_extraction.py --api --thinking disabled --max-tokens 4096 --html-report
+```
+
+报告将自动回答覆盖率、答对/全部、自动回答中的错误、待复核、请求失败分开统计。环节统计中，格式/对象/关系/证据/查询的通过数以成功请求为分母，并另列实际可检查数量；不支持或未检查的项保持未知。客户端耗时包含本地检查和求解，模拟耗时不代表模型延迟。
+
+[新协议、支持边界与复现](experiments/extraction_only_protocol_20261128.md) · [固定模拟报告](experiments/extraction_only_demo_20261128.json) · [演示HTML](experiments/extraction_only_demo_20261128.html)
