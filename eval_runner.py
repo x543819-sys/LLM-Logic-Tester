@@ -103,6 +103,7 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
                 record.update(score_answer(record['model_answer'], question))
 
     def save_report():
+        nonlocal report_path
         report.update(summarize(questions, results))
         report['results'] = results
         report['completed'] = len(results) == len(questions)
@@ -111,15 +112,27 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
             json.dump(report, file, ensure_ascii=False, indent=2)
             file.flush()
             os.fsync(file.fileno())
+        replaced = False
         for attempt in range(6):
             try:
                 temporary_path.replace(report_path)
+                replaced = True
                 break
             except PermissionError:
                 if attempt == 5:
-                    raise
+                    break
                 # 只重试本地文件替换，不会重发任何模型请求。
                 time.sleep(0.05 * (2 ** attempt))
+        if not replaced:
+            # Windows有时持续占用旧文件。保留旧快照，写一个全新的可恢复快照。
+            report['snapshot_recovery_count'] = report.get('snapshot_recovery_count', 0) + 1
+            fallback = report_dir / f"results_{report['run_id']}_recovered_{uuid4().hex[:8]}.json"
+            with fallback.open('x', encoding='utf-8') as file:
+                json.dump(report, file, ensure_ascii=False, indent=2)
+                file.flush()
+                os.fsync(file.fileno())
+            report_path = fallback
+            print('旧汇总文件暂时不可替换，已另存新快照：', report_path)
 
     save_report()
     for question in questions[len(results):]:

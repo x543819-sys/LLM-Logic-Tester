@@ -127,6 +127,17 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(requested, ['0', '1', '2'])
         self.assertEqual(report['correct_count'], 3)
 
+    def test_persistent_replace_lock_uses_new_snapshot_without_repeating_requests(self):
+        requested = []
+        with patch('eval_runner.os.replace', side_effect=PermissionError('persistent lock')), \
+                patch('eval_runner.time.sleep'):
+            report, path = self.run_case(lambda question: requested.append(question['id']) or '甲')
+        self.assertEqual(requested, ['0', '1', '2'])
+        self.assertTrue(report['completed'])
+        self.assertEqual(report['snapshot_recovery_count'], 4)
+        saved = json.loads(path.read_text(encoding='utf-8'))
+        self.assertEqual(saved['correct_count'], 3)
+
     def test_cli_check_does_not_start_evaluation(self):
         import main
         with patch('sys.argv', ['main.py', '--check-only']), \
