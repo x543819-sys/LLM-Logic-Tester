@@ -39,6 +39,10 @@ def render(analysis, report, output):
 <div class="muted">LLM-LOGIC-TESTER / PROMPTING CONTROL</div><h1>结构化提示词能接近原生推理吗？</h1>
 <p class="muted">3道已知困难题 × 3种顺序 × 3次重复 × 3组作答方法，计划81次请求。</p>
 <div class="banner">三组统一4096输出额度，用同一解析器评分final_answer。卡片主分数使用三组请求均成功的匹配样本；连接失败单独统计，不解释为模型答错。</div>'''
+    if analysis.get('dataset_split') == 'fresh':
+        page = page.replace('结构化提示词能接近原生推理吗？', '在新合成题上，结构化提示词表现如何？')
+        page = page.replace('3道已知困难题 × 3种顺序 × 3次重复 × 3组作答方法，计划81次请求。',
+                            '12道新合成题 × 3组作答方法，每题每组一次，计划36次请求。')
     page += '<div class="cards">' + ''.join(cards) + '</div>'
     page += '<h3>逐次记录与原始输出</h3><select id="arm"><option value="">全部组别</option>' + options + '</select><p id="count" class="muted"></p><div class="scroll"><table><thead><tr><th>题目/版本/重复</th><th>组别</th><th>最终字段</th><th>标准答案</th><th>结果</th><th>原始JSON</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
     page += '<footer>' + safe(analysis['limitation']) + '<br>格式合规与最终答案分别计分。结构核验不会把程序计算的答案替换为模型答案。三组新协议的成绩不与旧纯文本整段评分直接混算。</footer></main>'

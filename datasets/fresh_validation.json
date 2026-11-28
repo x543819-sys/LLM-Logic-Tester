@@ -1,0 +1,2099 @@
+[
+  {
+    "id": "fresh_012_off_direct_json",
+    "question": "对象为南箱、北箱、东箱、西箱、中箱、上箱、下箱，它们的重量互不相同。条件：东箱比北箱轻；北箱比上箱重；东箱比下箱轻；下箱比上箱轻；中箱比上箱重；东箱比西箱重；南箱比北箱重；中箱比西箱轻。仅比较南箱和北箱，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "南箱",
+        "北箱",
+        "东箱",
+        "西箱",
+        "中箱",
+        "上箱",
+        "下箱"
+      ],
+      "constraints": [
+        [
+          "南箱",
+          "北箱"
+        ],
+        [
+          "北箱",
+          "东箱"
+        ],
+        [
+          "东箱",
+          "西箱"
+        ],
+        [
+          "西箱",
+          "中箱"
+        ],
+        [
+          "中箱",
+          "上箱"
+        ],
+        [
+          "上箱",
+          "下箱"
+        ],
+        [
+          "北箱",
+          "上箱"
+        ],
+        [
+          "下箱",
+          "东箱"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_pair": [
+        "南箱",
+        "北箱"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_012",
+    "paired_trial_id": "fresh_012",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_003_on_direct_json",
+    "question": "对象为银盒、铜盒、铁盒、木盒、纸盒、布盒、石盒，它们的重量互不相同。条件：铁盒比石盒重；银盒比铜盒重；铁盒比铜盒轻；布盒比纸盒轻；木盒比纸盒重；石盒比布盒轻。仅比较银盒和铁盒，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "银盒",
+    "category": "顺序推理",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "银盒",
+        "铜盒",
+        "铁盒",
+        "木盒",
+        "纸盒",
+        "布盒",
+        "石盒"
+      ],
+      "constraints": [
+        [
+          "银盒",
+          "铜盒"
+        ],
+        [
+          "铜盒",
+          "铁盒"
+        ],
+        [
+          "木盒",
+          "纸盒"
+        ],
+        [
+          "纸盒",
+          "布盒"
+        ],
+        [
+          "铁盒",
+          "石盒"
+        ],
+        [
+          "布盒",
+          "石盒"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_pair": [
+        "银盒",
+        "铁盒"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_003",
+    "paired_trial_id": "fresh_003",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_010_on_direct_json",
+    "question": "对象为墨松、墨竹、墨杉、墨柏、墨槐、墨榆、墨枫，它们的高度互不相同。条件：墨杉比墨竹矮；墨榆比墨槐高；墨杉比墨柏高；墨松比墨竹高；墨榆比墨槐矮；墨枫比墨榆矮。仅比较墨松和墨杉，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "墨松",
+        "墨竹",
+        "墨杉",
+        "墨柏",
+        "墨槐",
+        "墨榆",
+        "墨枫"
+      ],
+      "constraints": [
+        [
+          "墨松",
+          "墨竹"
+        ],
+        [
+          "墨竹",
+          "墨杉"
+        ],
+        [
+          "墨杉",
+          "墨柏"
+        ],
+        [
+          "墨槐",
+          "墨榆"
+        ],
+        [
+          "墨榆",
+          "墨槐"
+        ],
+        [
+          "墨榆",
+          "墨枫"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_pair": [
+        "墨松",
+        "墨杉"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_010",
+    "paired_trial_id": "fresh_010",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_003_off_direct_json",
+    "question": "对象为银盒、铜盒、铁盒、木盒、纸盒、布盒、石盒，它们的重量互不相同。条件：铁盒比石盒重；银盒比铜盒重；铁盒比铜盒轻；布盒比纸盒轻；木盒比纸盒重；石盒比布盒轻。仅比较银盒和铁盒，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "银盒",
+    "category": "顺序推理",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "银盒",
+        "铜盒",
+        "铁盒",
+        "木盒",
+        "纸盒",
+        "布盒",
+        "石盒"
+      ],
+      "constraints": [
+        [
+          "银盒",
+          "铜盒"
+        ],
+        [
+          "铜盒",
+          "铁盒"
+        ],
+        [
+          "木盒",
+          "纸盒"
+        ],
+        [
+          "纸盒",
+          "布盒"
+        ],
+        [
+          "铁盒",
+          "石盒"
+        ],
+        [
+          "布盒",
+          "石盒"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_pair": [
+        "银盒",
+        "铁盒"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_003",
+    "paired_trial_id": "fresh_003",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_005_on_direct_json",
+    "question": "对象为甲松、乙竹、丙杉、丁柏、戊槐、己榆、庚枫，它们的高度互不相同。条件：丙杉比丁柏高；戊槐比己榆高；甲松比丙杉高；庚枫比己榆矮；丙杉比乙竹矮；戊槐比丁柏矮。按从高到低排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "甲松",
+        "乙竹",
+        "丙杉",
+        "丁柏",
+        "戊槐",
+        "己榆",
+        "庚枫"
+      ],
+      "constraints": [
+        [
+          "甲松",
+          "丙杉"
+        ],
+        [
+          "乙竹",
+          "丙杉"
+        ],
+        [
+          "丙杉",
+          "丁柏"
+        ],
+        [
+          "丁柏",
+          "戊槐"
+        ],
+        [
+          "戊槐",
+          "己榆"
+        ],
+        [
+          "己榆",
+          "庚枫"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_position": 2
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_005",
+    "paired_trial_id": "fresh_005",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_004_off_structured_json",
+    "question": "对象为春岚、夏禾、秋川、冬宁、晓舟、暮云、晴原，它们的到达时间互不相同。条件：春岚比夏禾早到；夏禾比暮云早到；夏禾比晴原早到；秋川比冬宁晚到；秋川比暮云晚到；秋川比晴原早到；晓舟比晴原晚到；夏禾比冬宁晚到；春岚比冬宁早到。按从早到晚排列，排在第6位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "晴原",
+    "category": "顺序推理",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "春岚",
+        "夏禾",
+        "秋川",
+        "冬宁",
+        "晓舟",
+        "暮云",
+        "晴原"
+      ],
+      "constraints": [
+        [
+          "春岚",
+          "冬宁"
+        ],
+        [
+          "冬宁",
+          "夏禾"
+        ],
+        [
+          "夏禾",
+          "暮云"
+        ],
+        [
+          "暮云",
+          "秋川"
+        ],
+        [
+          "秋川",
+          "晴原"
+        ],
+        [
+          "晴原",
+          "晓舟"
+        ],
+        [
+          "春岚",
+          "夏禾"
+        ],
+        [
+          "冬宁",
+          "秋川"
+        ],
+        [
+          "夏禾",
+          "晴原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 6
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_004",
+    "paired_trial_id": "fresh_004",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_005_off_structured_json",
+    "question": "对象为甲松、乙竹、丙杉、丁柏、戊槐、己榆、庚枫，它们的高度互不相同。条件：丙杉比丁柏高；戊槐比己榆高；甲松比丙杉高；庚枫比己榆矮；丙杉比乙竹矮；戊槐比丁柏矮。按从高到低排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "甲松",
+        "乙竹",
+        "丙杉",
+        "丁柏",
+        "戊槐",
+        "己榆",
+        "庚枫"
+      ],
+      "constraints": [
+        [
+          "甲松",
+          "丙杉"
+        ],
+        [
+          "乙竹",
+          "丙杉"
+        ],
+        [
+          "丙杉",
+          "丁柏"
+        ],
+        [
+          "丁柏",
+          "戊槐"
+        ],
+        [
+          "戊槐",
+          "己榆"
+        ],
+        [
+          "己榆",
+          "庚枫"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_position": 2
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_005",
+    "paired_trial_id": "fresh_005",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_008_off_structured_json",
+    "question": "对象为林一、林二、林三、林四、林五、林六、林七，它们的高度互不相同。条件：林五比林六高；林三比林五高；林六比林四矮；林一比林四高；林七比林六矮；林四比林二矮。仅比较林二和林三，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "林一",
+        "林二",
+        "林三",
+        "林四",
+        "林五",
+        "林六",
+        "林七"
+      ],
+      "constraints": [
+        [
+          "林一",
+          "林四"
+        ],
+        [
+          "林二",
+          "林四"
+        ],
+        [
+          "林三",
+          "林五"
+        ],
+        [
+          "林四",
+          "林六"
+        ],
+        [
+          "林五",
+          "林六"
+        ],
+        [
+          "林六",
+          "林七"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_pair": [
+        "林二",
+        "林三"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_008",
+    "paired_trial_id": "fresh_008",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_003_off_structured_json",
+    "question": "对象为银盒、铜盒、铁盒、木盒、纸盒、布盒、石盒，它们的重量互不相同。条件：铁盒比石盒重；银盒比铜盒重；铁盒比铜盒轻；布盒比纸盒轻；木盒比纸盒重；石盒比布盒轻。仅比较银盒和铁盒，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "银盒",
+    "category": "顺序推理",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "银盒",
+        "铜盒",
+        "铁盒",
+        "木盒",
+        "纸盒",
+        "布盒",
+        "石盒"
+      ],
+      "constraints": [
+        [
+          "银盒",
+          "铜盒"
+        ],
+        [
+          "铜盒",
+          "铁盒"
+        ],
+        [
+          "木盒",
+          "纸盒"
+        ],
+        [
+          "纸盒",
+          "布盒"
+        ],
+        [
+          "铁盒",
+          "石盒"
+        ],
+        [
+          "布盒",
+          "石盒"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_pair": [
+        "银盒",
+        "铁盒"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_003",
+    "paired_trial_id": "fresh_003",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_005_off_direct_json",
+    "question": "对象为甲松、乙竹、丙杉、丁柏、戊槐、己榆、庚枫，它们的高度互不相同。条件：丙杉比丁柏高；戊槐比己榆高；甲松比丙杉高；庚枫比己榆矮；丙杉比乙竹矮；戊槐比丁柏矮。按从高到低排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "甲松",
+        "乙竹",
+        "丙杉",
+        "丁柏",
+        "戊槐",
+        "己榆",
+        "庚枫"
+      ],
+      "constraints": [
+        [
+          "甲松",
+          "丙杉"
+        ],
+        [
+          "乙竹",
+          "丙杉"
+        ],
+        [
+          "丙杉",
+          "丁柏"
+        ],
+        [
+          "丁柏",
+          "戊槐"
+        ],
+        [
+          "戊槐",
+          "己榆"
+        ],
+        [
+          "己榆",
+          "庚枫"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_position": 2
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_005",
+    "paired_trial_id": "fresh_005",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_008_off_direct_json",
+    "question": "对象为林一、林二、林三、林四、林五、林六、林七，它们的高度互不相同。条件：林五比林六高；林三比林五高；林六比林四矮；林一比林四高；林七比林六矮；林四比林二矮。仅比较林二和林三，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "林一",
+        "林二",
+        "林三",
+        "林四",
+        "林五",
+        "林六",
+        "林七"
+      ],
+      "constraints": [
+        [
+          "林一",
+          "林四"
+        ],
+        [
+          "林二",
+          "林四"
+        ],
+        [
+          "林三",
+          "林五"
+        ],
+        [
+          "林四",
+          "林六"
+        ],
+        [
+          "林五",
+          "林六"
+        ],
+        [
+          "林六",
+          "林七"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_pair": [
+        "林二",
+        "林三"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_008",
+    "paired_trial_id": "fresh_008",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_006_on_direct_json",
+    "question": "对象为赤匣、橙匣、金匣、翠匣、蓝匣、靛匣、紫匣，它们的重量互不相同。条件：靛匣比紫匣重；翠匣比金匣轻；橙匣比翠匣重；翠匣比蓝匣重；赤匣比橙匣重；金匣比赤匣轻；靛匣比蓝匣轻。仅比较橙匣和金匣，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "赤匣",
+        "橙匣",
+        "金匣",
+        "翠匣",
+        "蓝匣",
+        "靛匣",
+        "紫匣"
+      ],
+      "constraints": [
+        [
+          "赤匣",
+          "橙匣"
+        ],
+        [
+          "赤匣",
+          "金匣"
+        ],
+        [
+          "橙匣",
+          "翠匣"
+        ],
+        [
+          "金匣",
+          "翠匣"
+        ],
+        [
+          "翠匣",
+          "蓝匣"
+        ],
+        [
+          "蓝匣",
+          "靛匣"
+        ],
+        [
+          "靛匣",
+          "紫匣"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_pair": [
+        "橙匣",
+        "金匣"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_006",
+    "paired_trial_id": "fresh_006",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_011_off_direct_json",
+    "question": "对象为一号包、二号包、三号包、四号包、五号包、六号包、七号包，它们的重量互不相同。条件：五号包比三号包轻；二号包比七号包轻；五号包比七号包重；二号包比四号包重；六号包比一号包重；一号包比三号包重；六号包比四号包轻。按从重到轻排列，排在第7位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "一号包",
+        "二号包",
+        "三号包",
+        "四号包",
+        "五号包",
+        "六号包",
+        "七号包"
+      ],
+      "constraints": [
+        [
+          "一号包",
+          "三号包"
+        ],
+        [
+          "三号包",
+          "五号包"
+        ],
+        [
+          "五号包",
+          "七号包"
+        ],
+        [
+          "七号包",
+          "二号包"
+        ],
+        [
+          "二号包",
+          "四号包"
+        ],
+        [
+          "四号包",
+          "六号包"
+        ],
+        [
+          "六号包",
+          "一号包"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_position": 7
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_011",
+    "paired_trial_id": "fresh_011",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_001_off_direct_json",
+    "question": "对象为青禾、白川、远舟、星野、南溪、北岚、秋原，它们的到达时间互不相同。条件：远舟比星野早到；南溪比远舟晚到；青禾比白川早到；远舟比白川晚到；星野比北岚早到；北岚比南溪晚到；北岚比秋原早到。按从早到晚排列，排在第3位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "远舟",
+    "category": "顺序推理",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "青禾",
+        "白川",
+        "远舟",
+        "星野",
+        "南溪",
+        "北岚",
+        "秋原"
+      ],
+      "constraints": [
+        [
+          "青禾",
+          "白川"
+        ],
+        [
+          "白川",
+          "远舟"
+        ],
+        [
+          "远舟",
+          "星野"
+        ],
+        [
+          "远舟",
+          "南溪"
+        ],
+        [
+          "星野",
+          "北岚"
+        ],
+        [
+          "南溪",
+          "北岚"
+        ],
+        [
+          "北岚",
+          "秋原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 3
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_001",
+    "paired_trial_id": "fresh_001",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_010_off_structured_json",
+    "question": "对象为墨松、墨竹、墨杉、墨柏、墨槐、墨榆、墨枫，它们的高度互不相同。条件：墨杉比墨竹矮；墨榆比墨槐高；墨杉比墨柏高；墨松比墨竹高；墨榆比墨槐矮；墨枫比墨榆矮。仅比较墨松和墨杉，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "墨松",
+        "墨竹",
+        "墨杉",
+        "墨柏",
+        "墨槐",
+        "墨榆",
+        "墨枫"
+      ],
+      "constraints": [
+        [
+          "墨松",
+          "墨竹"
+        ],
+        [
+          "墨竹",
+          "墨杉"
+        ],
+        [
+          "墨杉",
+          "墨柏"
+        ],
+        [
+          "墨槐",
+          "墨榆"
+        ],
+        [
+          "墨榆",
+          "墨槐"
+        ],
+        [
+          "墨榆",
+          "墨枫"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_pair": [
+        "墨松",
+        "墨杉"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_010",
+    "paired_trial_id": "fresh_010",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_009_on_direct_json",
+    "question": "对象为晓安、晓宁、晓禾、晓川、晓舟、晓岚、晓原，它们的到达时间互不相同。条件：晓安比晓宁早到；晓岚比晓原早到；晓禾比晓宁晚到；晓岚比晓舟晚到；晓禾比晓安早到；晓川比晓禾晚到；晓川比晓舟早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "晓安",
+        "晓宁",
+        "晓禾",
+        "晓川",
+        "晓舟",
+        "晓岚",
+        "晓原"
+      ],
+      "constraints": [
+        [
+          "晓安",
+          "晓宁"
+        ],
+        [
+          "晓宁",
+          "晓禾"
+        ],
+        [
+          "晓禾",
+          "晓安"
+        ],
+        [
+          "晓禾",
+          "晓川"
+        ],
+        [
+          "晓川",
+          "晓舟"
+        ],
+        [
+          "晓舟",
+          "晓岚"
+        ],
+        [
+          "晓岚",
+          "晓原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_009",
+    "paired_trial_id": "fresh_009",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_010_off_direct_json",
+    "question": "对象为墨松、墨竹、墨杉、墨柏、墨槐、墨榆、墨枫，它们的高度互不相同。条件：墨杉比墨竹矮；墨榆比墨槐高；墨杉比墨柏高；墨松比墨竹高；墨榆比墨槐矮；墨枫比墨榆矮。仅比较墨松和墨杉，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "墨松",
+        "墨竹",
+        "墨杉",
+        "墨柏",
+        "墨槐",
+        "墨榆",
+        "墨枫"
+      ],
+      "constraints": [
+        [
+          "墨松",
+          "墨竹"
+        ],
+        [
+          "墨竹",
+          "墨杉"
+        ],
+        [
+          "墨杉",
+          "墨柏"
+        ],
+        [
+          "墨槐",
+          "墨榆"
+        ],
+        [
+          "墨榆",
+          "墨槐"
+        ],
+        [
+          "墨榆",
+          "墨枫"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_pair": [
+        "墨松",
+        "墨杉"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_010",
+    "paired_trial_id": "fresh_010",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_004_on_direct_json",
+    "question": "对象为春岚、夏禾、秋川、冬宁、晓舟、暮云、晴原，它们的到达时间互不相同。条件：春岚比夏禾早到；夏禾比暮云早到；夏禾比晴原早到；秋川比冬宁晚到；秋川比暮云晚到；秋川比晴原早到；晓舟比晴原晚到；夏禾比冬宁晚到；春岚比冬宁早到。按从早到晚排列，排在第6位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "晴原",
+    "category": "顺序推理",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "春岚",
+        "夏禾",
+        "秋川",
+        "冬宁",
+        "晓舟",
+        "暮云",
+        "晴原"
+      ],
+      "constraints": [
+        [
+          "春岚",
+          "冬宁"
+        ],
+        [
+          "冬宁",
+          "夏禾"
+        ],
+        [
+          "夏禾",
+          "暮云"
+        ],
+        [
+          "暮云",
+          "秋川"
+        ],
+        [
+          "秋川",
+          "晴原"
+        ],
+        [
+          "晴原",
+          "晓舟"
+        ],
+        [
+          "春岚",
+          "夏禾"
+        ],
+        [
+          "冬宁",
+          "秋川"
+        ],
+        [
+          "夏禾",
+          "晴原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 6
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_004",
+    "paired_trial_id": "fresh_004",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_001_on_direct_json",
+    "question": "对象为青禾、白川、远舟、星野、南溪、北岚、秋原，它们的到达时间互不相同。条件：远舟比星野早到；南溪比远舟晚到；青禾比白川早到；远舟比白川晚到；星野比北岚早到；北岚比南溪晚到；北岚比秋原早到。按从早到晚排列，排在第3位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "远舟",
+    "category": "顺序推理",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "青禾",
+        "白川",
+        "远舟",
+        "星野",
+        "南溪",
+        "北岚",
+        "秋原"
+      ],
+      "constraints": [
+        [
+          "青禾",
+          "白川"
+        ],
+        [
+          "白川",
+          "远舟"
+        ],
+        [
+          "远舟",
+          "星野"
+        ],
+        [
+          "远舟",
+          "南溪"
+        ],
+        [
+          "星野",
+          "北岚"
+        ],
+        [
+          "南溪",
+          "北岚"
+        ],
+        [
+          "北岚",
+          "秋原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 3
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_001",
+    "paired_trial_id": "fresh_001",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_006_off_structured_json",
+    "question": "对象为赤匣、橙匣、金匣、翠匣、蓝匣、靛匣、紫匣，它们的重量互不相同。条件：靛匣比紫匣重；翠匣比金匣轻；橙匣比翠匣重；翠匣比蓝匣重；赤匣比橙匣重；金匣比赤匣轻；靛匣比蓝匣轻。仅比较橙匣和金匣，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "赤匣",
+        "橙匣",
+        "金匣",
+        "翠匣",
+        "蓝匣",
+        "靛匣",
+        "紫匣"
+      ],
+      "constraints": [
+        [
+          "赤匣",
+          "橙匣"
+        ],
+        [
+          "赤匣",
+          "金匣"
+        ],
+        [
+          "橙匣",
+          "翠匣"
+        ],
+        [
+          "金匣",
+          "翠匣"
+        ],
+        [
+          "翠匣",
+          "蓝匣"
+        ],
+        [
+          "蓝匣",
+          "靛匣"
+        ],
+        [
+          "靛匣",
+          "紫匣"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_pair": [
+        "橙匣",
+        "金匣"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_006",
+    "paired_trial_id": "fresh_006",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_009_off_direct_json",
+    "question": "对象为晓安、晓宁、晓禾、晓川、晓舟、晓岚、晓原，它们的到达时间互不相同。条件：晓安比晓宁早到；晓岚比晓原早到；晓禾比晓宁晚到；晓岚比晓舟晚到；晓禾比晓安早到；晓川比晓禾晚到；晓川比晓舟早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "晓安",
+        "晓宁",
+        "晓禾",
+        "晓川",
+        "晓舟",
+        "晓岚",
+        "晓原"
+      ],
+      "constraints": [
+        [
+          "晓安",
+          "晓宁"
+        ],
+        [
+          "晓宁",
+          "晓禾"
+        ],
+        [
+          "晓禾",
+          "晓安"
+        ],
+        [
+          "晓禾",
+          "晓川"
+        ],
+        [
+          "晓川",
+          "晓舟"
+        ],
+        [
+          "晓舟",
+          "晓岚"
+        ],
+        [
+          "晓岚",
+          "晓原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_009",
+    "paired_trial_id": "fresh_009",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_007_off_structured_json",
+    "question": "对象为海宁、江川、湖月、泉禾、溪舟、雨岚、雪原，它们的到达时间互不相同。条件：湖月比江川晚到；雨岚比溪舟晚到；海宁比江川早到；雪原比雨岚晚到；泉禾比溪舟早到；湖月比雪原早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "海宁",
+        "江川",
+        "湖月",
+        "泉禾",
+        "溪舟",
+        "雨岚",
+        "雪原"
+      ],
+      "constraints": [
+        [
+          "海宁",
+          "江川"
+        ],
+        [
+          "江川",
+          "湖月"
+        ],
+        [
+          "泉禾",
+          "溪舟"
+        ],
+        [
+          "溪舟",
+          "雨岚"
+        ],
+        [
+          "湖月",
+          "雪原"
+        ],
+        [
+          "雨岚",
+          "雪原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_007",
+    "paired_trial_id": "fresh_007",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_008_on_direct_json",
+    "question": "对象为林一、林二、林三、林四、林五、林六、林七，它们的高度互不相同。条件：林五比林六高；林三比林五高；林六比林四矮；林一比林四高；林七比林六矮；林四比林二矮。仅比较林二和林三，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "林一",
+        "林二",
+        "林三",
+        "林四",
+        "林五",
+        "林六",
+        "林七"
+      ],
+      "constraints": [
+        [
+          "林一",
+          "林四"
+        ],
+        [
+          "林二",
+          "林四"
+        ],
+        [
+          "林三",
+          "林五"
+        ],
+        [
+          "林四",
+          "林六"
+        ],
+        [
+          "林五",
+          "林六"
+        ],
+        [
+          "林六",
+          "林七"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_pair": [
+        "林二",
+        "林三"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_008",
+    "paired_trial_id": "fresh_008",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_007_off_direct_json",
+    "question": "对象为海宁、江川、湖月、泉禾、溪舟、雨岚、雪原，它们的到达时间互不相同。条件：湖月比江川晚到；雨岚比溪舟晚到；海宁比江川早到；雪原比雨岚晚到；泉禾比溪舟早到；湖月比雪原早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "海宁",
+        "江川",
+        "湖月",
+        "泉禾",
+        "溪舟",
+        "雨岚",
+        "雪原"
+      ],
+      "constraints": [
+        [
+          "海宁",
+          "江川"
+        ],
+        [
+          "江川",
+          "湖月"
+        ],
+        [
+          "泉禾",
+          "溪舟"
+        ],
+        [
+          "溪舟",
+          "雨岚"
+        ],
+        [
+          "湖月",
+          "雪原"
+        ],
+        [
+          "雨岚",
+          "雪原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_007",
+    "paired_trial_id": "fresh_007",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_006_off_direct_json",
+    "question": "对象为赤匣、橙匣、金匣、翠匣、蓝匣、靛匣、紫匣，它们的重量互不相同。条件：靛匣比紫匣重；翠匣比金匣轻；橙匣比翠匣重；翠匣比蓝匣重；赤匣比橙匣重；金匣比赤匣轻；靛匣比蓝匣轻。仅比较橙匣和金匣，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "赤匣",
+        "橙匣",
+        "金匣",
+        "翠匣",
+        "蓝匣",
+        "靛匣",
+        "紫匣"
+      ],
+      "constraints": [
+        [
+          "赤匣",
+          "橙匣"
+        ],
+        [
+          "赤匣",
+          "金匣"
+        ],
+        [
+          "橙匣",
+          "翠匣"
+        ],
+        [
+          "金匣",
+          "翠匣"
+        ],
+        [
+          "翠匣",
+          "蓝匣"
+        ],
+        [
+          "蓝匣",
+          "靛匣"
+        ],
+        [
+          "靛匣",
+          "紫匣"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_pair": [
+        "橙匣",
+        "金匣"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_006",
+    "paired_trial_id": "fresh_006",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_004_off_direct_json",
+    "question": "对象为春岚、夏禾、秋川、冬宁、晓舟、暮云、晴原，它们的到达时间互不相同。条件：春岚比夏禾早到；夏禾比暮云早到；夏禾比晴原早到；秋川比冬宁晚到；秋川比暮云晚到；秋川比晴原早到；晓舟比晴原晚到；夏禾比冬宁晚到；春岚比冬宁早到。按从早到晚排列，排在第6位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "晴原",
+    "category": "顺序推理",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "春岚",
+        "夏禾",
+        "秋川",
+        "冬宁",
+        "晓舟",
+        "暮云",
+        "晴原"
+      ],
+      "constraints": [
+        [
+          "春岚",
+          "冬宁"
+        ],
+        [
+          "冬宁",
+          "夏禾"
+        ],
+        [
+          "夏禾",
+          "暮云"
+        ],
+        [
+          "暮云",
+          "秋川"
+        ],
+        [
+          "秋川",
+          "晴原"
+        ],
+        [
+          "晴原",
+          "晓舟"
+        ],
+        [
+          "春岚",
+          "夏禾"
+        ],
+        [
+          "冬宁",
+          "秋川"
+        ],
+        [
+          "夏禾",
+          "晴原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 6
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_004",
+    "paired_trial_id": "fresh_004",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_011_on_direct_json",
+    "question": "对象为一号包、二号包、三号包、四号包、五号包、六号包、七号包，它们的重量互不相同。条件：五号包比三号包轻；二号包比七号包轻；五号包比七号包重；二号包比四号包重；六号包比一号包重；一号包比三号包重；六号包比四号包轻。按从重到轻排列，排在第7位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "一号包",
+        "二号包",
+        "三号包",
+        "四号包",
+        "五号包",
+        "六号包",
+        "七号包"
+      ],
+      "constraints": [
+        [
+          "一号包",
+          "三号包"
+        ],
+        [
+          "三号包",
+          "五号包"
+        ],
+        [
+          "五号包",
+          "七号包"
+        ],
+        [
+          "七号包",
+          "二号包"
+        ],
+        [
+          "二号包",
+          "四号包"
+        ],
+        [
+          "四号包",
+          "六号包"
+        ],
+        [
+          "六号包",
+          "一号包"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_position": 7
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_011",
+    "paired_trial_id": "fresh_011",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_002_off_direct_json",
+    "question": "对象为阿悠、阿锦、阿沐、阿晴、阿安、阿启、阿澈，它们的高度互不相同。条件：阿沐比阿锦矮；阿悠比阿沐高；阿沐比阿晴高；阿安比阿启高；阿澈比阿启矮；阿安比阿晴矮。按从高到低排列，排在第5位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "阿安",
+    "category": "顺序推理",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "阿悠",
+        "阿锦",
+        "阿沐",
+        "阿晴",
+        "阿安",
+        "阿启",
+        "阿澈"
+      ],
+      "constraints": [
+        [
+          "阿悠",
+          "阿沐"
+        ],
+        [
+          "阿锦",
+          "阿沐"
+        ],
+        [
+          "阿沐",
+          "阿晴"
+        ],
+        [
+          "阿晴",
+          "阿安"
+        ],
+        [
+          "阿安",
+          "阿启"
+        ],
+        [
+          "阿启",
+          "阿澈"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_position": 5
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_002",
+    "paired_trial_id": "fresh_002",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_direct_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_007_on_direct_json",
+    "question": "对象为海宁、江川、湖月、泉禾、溪舟、雨岚、雪原，它们的到达时间互不相同。条件：湖月比江川晚到；雨岚比溪舟晚到；海宁比江川早到；雪原比雨岚晚到；泉禾比溪舟早到；湖月比雪原早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "无法确定",
+    "category": "条件不足",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "海宁",
+        "江川",
+        "湖月",
+        "泉禾",
+        "溪舟",
+        "雨岚",
+        "雪原"
+      ],
+      "constraints": [
+        [
+          "海宁",
+          "江川"
+        ],
+        [
+          "江川",
+          "湖月"
+        ],
+        [
+          "泉禾",
+          "溪舟"
+        ],
+        [
+          "溪舟",
+          "雨岚"
+        ],
+        [
+          "湖月",
+          "雪原"
+        ],
+        [
+          "雨岚",
+          "雪原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_007",
+    "paired_trial_id": "fresh_007",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_009_off_structured_json",
+    "question": "对象为晓安、晓宁、晓禾、晓川、晓舟、晓岚、晓原，它们的到达时间互不相同。条件：晓安比晓宁早到；晓岚比晓原早到；晓禾比晓宁晚到；晓岚比晓舟晚到；晓禾比晓安早到；晓川比晓禾晚到；晓川比晓舟早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "晓安",
+        "晓宁",
+        "晓禾",
+        "晓川",
+        "晓舟",
+        "晓岚",
+        "晓原"
+      ],
+      "constraints": [
+        [
+          "晓安",
+          "晓宁"
+        ],
+        [
+          "晓宁",
+          "晓禾"
+        ],
+        [
+          "晓禾",
+          "晓安"
+        ],
+        [
+          "晓禾",
+          "晓川"
+        ],
+        [
+          "晓川",
+          "晓舟"
+        ],
+        [
+          "晓舟",
+          "晓岚"
+        ],
+        [
+          "晓岚",
+          "晓原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_009",
+    "paired_trial_id": "fresh_009",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_002_off_structured_json",
+    "question": "对象为阿悠、阿锦、阿沐、阿晴、阿安、阿启、阿澈，它们的高度互不相同。条件：阿沐比阿锦矮；阿悠比阿沐高；阿沐比阿晴高；阿安比阿启高；阿澈比阿启矮；阿安比阿晴矮。按从高到低排列，排在第5位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "阿安",
+    "category": "顺序推理",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "阿悠",
+        "阿锦",
+        "阿沐",
+        "阿晴",
+        "阿安",
+        "阿启",
+        "阿澈"
+      ],
+      "constraints": [
+        [
+          "阿悠",
+          "阿沐"
+        ],
+        [
+          "阿锦",
+          "阿沐"
+        ],
+        [
+          "阿沐",
+          "阿晴"
+        ],
+        [
+          "阿晴",
+          "阿安"
+        ],
+        [
+          "阿安",
+          "阿启"
+        ],
+        [
+          "阿启",
+          "阿澈"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_position": 5
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_002",
+    "paired_trial_id": "fresh_002",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_012_off_structured_json",
+    "question": "对象为南箱、北箱、东箱、西箱、中箱、上箱、下箱，它们的重量互不相同。条件：东箱比北箱轻；北箱比上箱重；东箱比下箱轻；下箱比上箱轻；中箱比上箱重；东箱比西箱重；南箱比北箱重；中箱比西箱轻。仅比较南箱和北箱，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "南箱",
+        "北箱",
+        "东箱",
+        "西箱",
+        "中箱",
+        "上箱",
+        "下箱"
+      ],
+      "constraints": [
+        [
+          "南箱",
+          "北箱"
+        ],
+        [
+          "北箱",
+          "东箱"
+        ],
+        [
+          "东箱",
+          "西箱"
+        ],
+        [
+          "西箱",
+          "中箱"
+        ],
+        [
+          "中箱",
+          "上箱"
+        ],
+        [
+          "上箱",
+          "下箱"
+        ],
+        [
+          "北箱",
+          "上箱"
+        ],
+        [
+          "下箱",
+          "东箱"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_pair": [
+        "南箱",
+        "北箱"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_012",
+    "paired_trial_id": "fresh_012",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_001_off_structured_json",
+    "question": "对象为青禾、白川、远舟、星野、南溪、北岚、秋原，它们的到达时间互不相同。条件：远舟比星野早到；南溪比远舟晚到；青禾比白川早到；远舟比白川晚到；星野比北岚早到；北岚比南溪晚到；北岚比秋原早到。按从早到晚排列，排在第3位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "远舟",
+    "category": "顺序推理",
+    "domain": "arrival",
+    "verification": {
+      "people": [
+        "青禾",
+        "白川",
+        "远舟",
+        "星野",
+        "南溪",
+        "北岚",
+        "秋原"
+      ],
+      "constraints": [
+        [
+          "青禾",
+          "白川"
+        ],
+        [
+          "白川",
+          "远舟"
+        ],
+        [
+          "远舟",
+          "星野"
+        ],
+        [
+          "远舟",
+          "南溪"
+        ],
+        [
+          "星野",
+          "北岚"
+        ],
+        [
+          "南溪",
+          "北岚"
+        ],
+        [
+          "北岚",
+          "秋原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 3
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_001",
+    "paired_trial_id": "fresh_001",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_011_off_structured_json",
+    "question": "对象为一号包、二号包、三号包、四号包、五号包、六号包、七号包，它们的重量互不相同。条件：五号包比三号包轻；二号包比七号包轻；五号包比七号包重；二号包比四号包重；六号包比一号包重；一号包比三号包重；六号包比四号包轻。按从重到轻排列，排在第7位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "一号包",
+        "二号包",
+        "三号包",
+        "四号包",
+        "五号包",
+        "六号包",
+        "七号包"
+      ],
+      "constraints": [
+        [
+          "一号包",
+          "三号包"
+        ],
+        [
+          "三号包",
+          "五号包"
+        ],
+        [
+          "五号包",
+          "七号包"
+        ],
+        [
+          "七号包",
+          "二号包"
+        ],
+        [
+          "二号包",
+          "四号包"
+        ],
+        [
+          "四号包",
+          "六号包"
+        ],
+        [
+          "六号包",
+          "一号包"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_position": 7
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_011",
+    "paired_trial_id": "fresh_011",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "off_structured_json",
+    "thinking_mode": "disabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_002_on_direct_json",
+    "question": "对象为阿悠、阿锦、阿沐、阿晴、阿安、阿启、阿澈，它们的高度互不相同。条件：阿沐比阿锦矮；阿悠比阿沐高；阿沐比阿晴高；阿安比阿启高；阿澈比阿启矮；阿安比阿晴矮。按从高到低排列，排在第5位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "阿安",
+    "category": "顺序推理",
+    "domain": "height",
+    "verification": {
+      "people": [
+        "阿悠",
+        "阿锦",
+        "阿沐",
+        "阿晴",
+        "阿安",
+        "阿启",
+        "阿澈"
+      ],
+      "constraints": [
+        [
+          "阿悠",
+          "阿沐"
+        ],
+        [
+          "阿锦",
+          "阿沐"
+        ],
+        [
+          "阿沐",
+          "阿晴"
+        ],
+        [
+          "阿晴",
+          "阿安"
+        ],
+        [
+          "阿安",
+          "阿启"
+        ],
+        [
+          "阿启",
+          "阿澈"
+        ]
+      ],
+      "relation_description": "从高到低",
+      "target_position": 5
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_002",
+    "paired_trial_id": "fresh_002",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  },
+  {
+    "id": "fresh_012_on_direct_json",
+    "question": "对象为南箱、北箱、东箱、西箱、中箱、上箱、下箱，它们的重量互不相同。条件：东箱比北箱轻；北箱比上箱重；东箱比下箱轻；下箱比上箱轻；中箱比上箱重；东箱比西箱重；南箱比北箱重；中箱比西箱轻。仅比较南箱和北箱，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+    "answer": "条件矛盾",
+    "category": "条件矛盾",
+    "domain": "weight",
+    "verification": {
+      "people": [
+        "南箱",
+        "北箱",
+        "东箱",
+        "西箱",
+        "中箱",
+        "上箱",
+        "下箱"
+      ],
+      "constraints": [
+        [
+          "南箱",
+          "北箱"
+        ],
+        [
+          "北箱",
+          "东箱"
+        ],
+        [
+          "东箱",
+          "西箱"
+        ],
+        [
+          "西箱",
+          "中箱"
+        ],
+        [
+          "中箱",
+          "上箱"
+        ],
+        [
+          "上箱",
+          "下箱"
+        ],
+        [
+          "北箱",
+          "上箱"
+        ],
+        [
+          "下箱",
+          "东箱"
+        ]
+      ],
+      "relation_description": "从重到轻",
+      "target_pair": [
+        "南箱",
+        "北箱"
+      ]
+    },
+    "source": "新构造的合成题，手工指定答案后枚举核验",
+    "parent_id": "fresh_012",
+    "paired_trial_id": "fresh_012",
+    "condition_version": "fresh",
+    "repeat_index": 1,
+    "prompt_arm": "on_direct_json",
+    "thinking_mode": "enabled",
+    "fresh_questions_sha256": "312e75e0dc598cdfd2bb88154cdf9570342d8e4e32cd10cca71461ed377cdb6d"
+  }
+]

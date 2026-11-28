@@ -1,0 +1,6 @@
+{
+  "new_questions": 12,
+  "previous_questions": 20,
+  "constraint_graph_query_duplicates": 0,
+  "note": "按传递闭包和查询做重命名同构检查，不保证训练数据去污染或跨任务泛化。"
+}
