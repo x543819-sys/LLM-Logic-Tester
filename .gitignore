@@ -15,3 +15,8 @@ __pycache__/
 # 原始运行报告，后续单独整理展示样例
 reports/*.json
 results.json
+reports/*.jsonl
+
+reports/*.tmp
+
+reports/*.html

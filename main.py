@@ -2,8 +2,6 @@
 import json
 from pathlib import Path
 import os
-from openai import OpenAI
-from datetime import datetime
 import argparse
 from check_dataset import check_dataset
 PROMPTS = {
@@ -28,152 +26,100 @@ PROMPTS = {
 
 PROMPT_VERSION = "v2"
 SYSTEM_PROMPT = PROMPTS[PROMPT_VERSION]
-parser = argparse.ArgumentParser(description="逻辑推理自动化评测")
-parser.add_argument(
-    "--check-only",
-    action="store_true",
-    help="只检查题库，不调用模型"
-)
-args = parser.parse_args()
-# 找到 main.py 所在文件夹中的题库
-data_path = Path(__file__).parent / "questions.json"
+import hashlib
+from eval_runner import RequestFailure, run_evaluation
+from model_client import make_answerer
+from render_report import render_report
 
-with open(data_path, "r", encoding="utf-8") as file:
-    questions = json.load(file)
 
-print("成功读取题目数：", len(questions))
-dataset_check = check_dataset(questions)
-if args.check_only:
-    print("题库检查完成，未调用模型")
-    raise SystemExit(0)
-api_key = os.environ.get("DEEPSEEK_API_KEY")
+def main():
+    parser = argparse.ArgumentParser(description="逻辑推理自动化评测")
+    parser.add_argument("--check-only", action="store_true", help="只检查题库，不调用模型")
+    parser.add_argument("--demo", action="store_true", help="模拟第二题请求失败，不调用模型")
+    parser.add_argument("--prompt-version", choices=tuple(PROMPTS), default=PROMPT_VERSION)
+    parser.add_argument("--split", choices=("dev", "test", "order"), default="dev",
+                        help="dev为开发题，test为合成留出题，order为条件顺序变体")
+    parser.add_argument("--report-dir", type=Path, default=Path(__file__).parent / "reports")
+    parser.add_argument("--resume-report", type=Path, help="从已有报告的逐题记录继续，不重试已记录题目")
+    parser.add_argument("--html-report", action="store_true", help="同时生成本地HTML报告")
+    args = parser.parse_args()
+    data_path = Path(__file__).parent / {
+        "dev": "questions.json", "test": "datasets/test.json",
+        "order": "datasets/test_order_variants.json"
+    }[args.split]
+    raw_data = data_path.read_bytes()
+    questions = json.loads(raw_data.decode("utf-8-sig"))
+    if not isinstance(questions, list) or not questions:
+        raise ValueError("题库必须是非空列表")
+    for question in questions:
+        if not isinstance(question, dict):
+            raise ValueError("每道题必须是JSON对象")
+        for field in ("id", "question", "answer", "category"):
+            if not isinstance(question.get(field), str) or not question[field].strip():
+                raise ValueError(f"题目字段缺失或为空：{field}")
+    print("成功读取题目数：", len(questions))
+    print("题集：", args.split)
+    dataset_check = check_dataset(questions, require_verification=True)
+    if args.check_only:
+        print("题库检查完成，未调用模型")
+        return 0
 
-if not api_key:
-    raise ValueError("请先设置 DEEPSEEK_API_KEY")
+    prompt = PROMPTS[args.prompt_version]
+    if args.demo:
+        print("模拟演示：答案取自题库，第二题故意请求失败；不是模型评测成绩。")
+        def answer_fn(question):
+            if question["id"] == questions[1 if len(questions) > 1 else 0]["id"]:
+                raise RequestFailure("SimulatedTimeout")
+            return question["answer"]
+    else:
+        api_key = os.environ.get("DEEPSEEK_API_KEY")
+        if not api_key:
+            raise ValueError("请先设置 DEEPSEEK_API_KEY")
+        answer_fn = make_answerer(api_key, prompt)
 
-client = OpenAI(
-    api_key=api_key,
-    base_url="https://api.deepseek.com",
-    timeout=60.0,
-    max_retries=0
-)
-
-model_answers = []
-
-for question in questions:
-    print("正在请求：", question["id"])
-
-    response = client.chat.completions.create(
-        model="deepseek-flash",
-        messages=[
-            {
-                "role": "system",
-                "content": SYSTEM_PROMPT
-            },
-            {
-                "role": "user",
-                "content": question["question"]
-            }
-        ],
-        max_tokens=256,
-        extra_body={"thinking": {"type": "disabled"}}
-    )
-
-    answer = response.choices[0].message.content
-
-    if answer is None or not answer.strip():
-        raise ValueError(f"题目 {question['id']} 返回了空答案")
-
-    model_answers.append(answer.strip())
-if len(questions) != len(model_answers):
-    raise ValueError("题目数与回答数不一致，请检查是否有遗漏")
-correct_count = 0
-results = []  # 存放每道题的评测结果
-
-for question, model_answer in zip(questions, model_answers):
-    is_correct = model_answer == question["answer"]
-    results.append({
-        "id": question["id"],
-        "category": question["category"],
-        "question": question["question"],
-        "expected_answer": question["answer"],
-        "model_answer": model_answer,
-        "is_correct": is_correct
-    })
-
-    if is_correct:
-        correct_count += 1
-
-    print(question["id"], "模型答案：", model_answer, "是否正确：", is_correct)
-
-total = len(questions)
-accuracy = correct_count / total
-
-print("总题数：", total)
-print("正确题数：", correct_count)
-print(f"准确率：{accuracy:.2%}")
-category_stats = {}
-
-for result in results:
-    category = result["category"]
-
-    # 第一次遇到这个类别时，创建计数器
-    if category not in category_stats:
-        category_stats[category] = {
-            "total": 0,
-            "correct": 0
+    metadata = {
+        "run_type": "mock" if args.demo else "api",
+        "model": "mock" if args.demo else "deepseek-flash",
+        "prompt_version": args.prompt_version,
+        "prompt": prompt,
+        "dataset_split": args.split,
+        "dataset_file": data_path.name,
+        "dataset_sha256": hashlib.sha256(raw_data).hexdigest(),
+        "dataset_check": dataset_check,
+        "request_config": None if args.demo else {
+            "max_tokens": 256, "thinking": "disabled", "timeout": 60, "max_retries": 0
         }
+    }
+    report, output_path = run_evaluation(questions, answer_fn, args.report_dir, metadata,
+                                         resume_from=args.resume_report)
+    print("总题数：", report["total"])
+    print("请求成功：", report["success_count"], "请求失败：", report["failed_count"],
+          "尚未处理：", report["pending_count"])
+    print("正确题数：", report["correct_count"])
+    print(f"全题集准确率（正确/总题数）：{report['accuracy']:.2%}")
+    if report.get("normalized_accuracy") is not None:
+        print(f"规范化准确率（辅助指标）：{report['normalized_accuracy']:.2%}")
+    if report.get("format_valid_rate") is not None:
+        print(f"输出格式合规率：{report['format_valid_rate']:.2%}")
+    conditional = report["successful_accuracy"]
+    print("成功请求内准确率：", f"{conditional:.2%}" if conditional is not None else "无成功请求，不适用")
+    print("按类别统计：")
+    for category, stats in report["category_stats"].items():
+        print(f"{category}：{stats['correct_count']}/{stats['total']}，"
+              f"请求失败 {stats['failed_count']}，全题集准确率 {stats['accuracy']:.2%}")
+    print("错题明细（不含请求失败）：")
+    for result in report["results"]:
+        if result["status"] == "success" and result["is_correct"] is False:
+            print(result["id"], "模型答案：", result["model_answer"],
+                  "标准答案：", result["expected_answer"])
+    print("评测结果已保存到：", output_path)
+    print("逐题记录已保存到：", output_path.parent / report["progress_file"])
+    if args.html_report:
+        print("HTML报告：", render_report(report, output_path.with_suffix(".html")))
+    if args.demo:
+        print("以上为模拟结果，不代表真实模型能力。")
+    return 1 if not args.demo and report["failed_count"] else 0
 
-    category_stats[category]["total"] += 1
 
-    if result["is_correct"]:
-        category_stats[category]["correct"] += 1
-
-print("\n按类别统计：")
-
-for category, stats in category_stats.items():
-    stats["accuracy"] = stats["correct"] / stats["total"]
-
-    print(
-        f"{category}："
-        f"{stats['correct']}/{stats['total']}，"
-        f"准确率 {stats['accuracy']:.2%}"
-    )
-report = {
-    "run_type": "api",
-    "model": "deepseek-flash",
-    "total": total,
-    "correct_count": correct_count,
-    "accuracy": accuracy,
-    "results": results,
-    "category_stats": category_stats,
-    "prompt_version": PROMPT_VERSION,
-    "dataset_split": "dev",
-    "dataset_check": dataset_check,
-}
-
-# 创建专门存放评测报告的文件夹
-report_dir = Path(__file__).parent / "reports"
-report_dir.mkdir(exist_ok=True)
-
-# 例如：20261111_143025_123456，每次运行生成一个新文件
-run_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-
-report["run_id"] = run_id
-report["prompt"] = SYSTEM_PROMPT
-
-output_path = report_dir / f"results_{run_id}.json"
-
-with open(output_path, "w", encoding="utf-8") as file:
-    json.dump(report, file, ensure_ascii=False, indent=2)
-
-print("评测结果已保存到：", output_path)
-print("\n错题明细：")
-
-for result in results:
-    if not result["is_correct"]:
-        print("题目编号：", result["id"])
-        print("题目：", result["question"])
-        print("模型答案：", result["model_answer"])
-        print("标准答案：", result["expected_answer"])
-        print("---")
+if __name__ == "__main__":
+    raise SystemExit(main())

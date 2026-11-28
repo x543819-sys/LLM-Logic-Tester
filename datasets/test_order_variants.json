@@ -1,0 +1,909 @@
+[
+  {
+    "id": "test_001_order_1",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "海队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_001_order_2",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_002_order_1",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿岚",
+          "阿棠"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_002_order_2",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_003_order_1",
+    "category": "顺序推理",
+    "question": "参加者为秋岚、冬宁、春禾、夏舟，按到达时间排列，没有人同时到达。给定条件：春禾比夏舟早到；秋岚比冬宁早到；冬宁比春禾早到。春禾和秋岚谁更早到？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "秋岚",
+    "verification": {
+      "people": [
+        "秋岚",
+        "冬宁",
+        "春禾",
+        "夏舟"
+      ],
+      "constraints": [
+        [
+          "春禾",
+          "夏舟"
+        ],
+        [
+          "秋岚",
+          "冬宁"
+        ],
+        [
+          "冬宁",
+          "春禾"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_pair": [
+        "春禾",
+        "秋岚"
+      ]
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_003",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_003_order_2",
+    "category": "顺序推理",
+    "question": "参加者为秋岚、冬宁、春禾、夏舟，按到达时间排列，没有人同时到达。给定条件：冬宁比春禾早到；春禾比夏舟早到；秋岚比冬宁早到。春禾和秋岚谁更早到？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "秋岚",
+    "verification": {
+      "people": [
+        "秋岚",
+        "冬宁",
+        "春禾",
+        "夏舟"
+      ],
+      "constraints": [
+        [
+          "冬宁",
+          "春禾"
+        ],
+        [
+          "春禾",
+          "夏舟"
+        ],
+        [
+          "秋岚",
+          "冬宁"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_pair": [
+        "春禾",
+        "秋岚"
+      ]
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_003",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_004_order_1",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "竹影",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_004_order_2",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "青石",
+          "松风"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_005_order_1",
+    "category": "条件不足",
+    "question": "参加者为海鸥、雨燕、白鹭、云雀，按到达时间排列，没有人同时到达。给定条件：白鹭比云雀早到；海鸥比雨燕早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "无法确定",
+    "verification": {
+      "people": [
+        "海鸥",
+        "雨燕",
+        "白鹭",
+        "云雀"
+      ],
+      "constraints": [
+        [
+          "白鹭",
+          "云雀"
+        ],
+        [
+          "海鸥",
+          "雨燕"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_005",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_006_order_1",
+    "category": "条件不足",
+    "question": "参加者为小榆、小柏、小槐、小枫，按到达时间排列，没有人同时到达。给定条件：小枫比小柏早到；小槐比小柏早到；小榆比小柏早到。小榆和小槐谁更早到？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "无法确定",
+    "verification": {
+      "people": [
+        "小榆",
+        "小柏",
+        "小槐",
+        "小枫"
+      ],
+      "constraints": [
+        [
+          "小枫",
+          "小柏"
+        ],
+        [
+          "小槐",
+          "小柏"
+        ],
+        [
+          "小榆",
+          "小柏"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_pair": [
+        "小榆",
+        "小槐"
+      ]
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_006",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_006_order_2",
+    "category": "条件不足",
+    "question": "参加者为小榆、小柏、小槐、小枫，按到达时间排列，没有人同时到达。给定条件：小榆比小柏早到；小枫比小柏早到；小槐比小柏早到。小榆和小槐谁更早到？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "无法确定",
+    "verification": {
+      "people": [
+        "小榆",
+        "小柏",
+        "小槐",
+        "小枫"
+      ],
+      "constraints": [
+        [
+          "小榆",
+          "小柏"
+        ],
+        [
+          "小枫",
+          "小柏"
+        ],
+        [
+          "小槐",
+          "小柏"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_pair": [
+        "小榆",
+        "小槐"
+      ]
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_006",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_007_order_1",
+    "category": "条件不足",
+    "question": "参加者为晨星、暮云、晴川、晚风、晓月，按到达时间排列，没有人同时到达。给定条件：晚风比晓月早到；晴川比晓月早到；暮云比晴川早到；晨星比晴川早到。谁是第1个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "无法确定",
+    "verification": {
+      "people": [
+        "晨星",
+        "暮云",
+        "晴川",
+        "晚风",
+        "晓月"
+      ],
+      "constraints": [
+        [
+          "晚风",
+          "晓月"
+        ],
+        [
+          "晴川",
+          "晓月"
+        ],
+        [
+          "暮云",
+          "晴川"
+        ],
+        [
+          "晨星",
+          "晴川"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 1
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_007",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_007_order_2",
+    "category": "条件不足",
+    "question": "参加者为晨星、暮云、晴川、晚风、晓月，按到达时间排列，没有人同时到达。给定条件：晚风比晓月早到；晨星比晴川早到；晴川比晓月早到；暮云比晴川早到。谁是第1个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "无法确定",
+    "verification": {
+      "people": [
+        "晨星",
+        "暮云",
+        "晴川",
+        "晚风",
+        "晓月"
+      ],
+      "constraints": [
+        [
+          "晚风",
+          "晓月"
+        ],
+        [
+          "晨星",
+          "晴川"
+        ],
+        [
+          "晴川",
+          "晓月"
+        ],
+        [
+          "暮云",
+          "晴川"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 1
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_007",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_008_order_1",
+    "category": "条件不足",
+    "question": "参加者为杉杉、桐桐、楠楠、榕榕，按到达时间排列，没有人同时到达。给定条件：楠楠比榕榕早到；桐桐比榕榕早到；杉杉比楠楠早到；杉杉比桐桐早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "无法确定",
+    "verification": {
+      "people": [
+        "杉杉",
+        "桐桐",
+        "楠楠",
+        "榕榕"
+      ],
+      "constraints": [
+        [
+          "楠楠",
+          "榕榕"
+        ],
+        [
+          "桐桐",
+          "榕榕"
+        ],
+        [
+          "杉杉",
+          "楠楠"
+        ],
+        [
+          "杉杉",
+          "桐桐"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_008",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_008_order_2",
+    "category": "条件不足",
+    "question": "参加者为杉杉、桐桐、楠楠、榕榕，按到达时间排列，没有人同时到达。给定条件：杉杉比楠楠早到；桐桐比榕榕早到；杉杉比桐桐早到；楠楠比榕榕早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "无法确定",
+    "verification": {
+      "people": [
+        "杉杉",
+        "桐桐",
+        "楠楠",
+        "榕榕"
+      ],
+      "constraints": [
+        [
+          "杉杉",
+          "楠楠"
+        ],
+        [
+          "桐桐",
+          "榕榕"
+        ],
+        [
+          "杉杉",
+          "桐桐"
+        ],
+        [
+          "楠楠",
+          "榕榕"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_008",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_009_order_1",
+    "category": "条件矛盾",
+    "question": "参加者为甲辰、乙川、丙原，按到达时间排列，没有人同时到达。给定条件：丙原比甲辰早到；乙川比丙原早到；甲辰比乙川早到。谁是第1个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "条件矛盾",
+    "verification": {
+      "people": [
+        "甲辰",
+        "乙川",
+        "丙原"
+      ],
+      "constraints": [
+        [
+          "丙原",
+          "甲辰"
+        ],
+        [
+          "乙川",
+          "丙原"
+        ],
+        [
+          "甲辰",
+          "乙川"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 1
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_009",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_009_order_2",
+    "category": "条件矛盾",
+    "question": "参加者为甲辰、乙川、丙原，按到达时间排列，没有人同时到达。给定条件：丙原比甲辰早到；甲辰比乙川早到；乙川比丙原早到。谁是第1个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "条件矛盾",
+    "verification": {
+      "people": [
+        "甲辰",
+        "乙川",
+        "丙原"
+      ],
+      "constraints": [
+        [
+          "丙原",
+          "甲辰"
+        ],
+        [
+          "甲辰",
+          "乙川"
+        ],
+        [
+          "乙川",
+          "丙原"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 1
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_009",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_010_order_1",
+    "category": "条件矛盾",
+    "question": "参加者为北辰、南川、东宁、西禾，按到达时间排列，没有人同时到达。给定条件：东宁比西禾早到；南川比北辰早到；北辰比南川早到。东宁和西禾谁更早到？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "条件矛盾",
+    "verification": {
+      "people": [
+        "北辰",
+        "南川",
+        "东宁",
+        "西禾"
+      ],
+      "constraints": [
+        [
+          "东宁",
+          "西禾"
+        ],
+        [
+          "南川",
+          "北辰"
+        ],
+        [
+          "北辰",
+          "南川"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_pair": [
+        "东宁",
+        "西禾"
+      ]
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_010",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_010_order_2",
+    "category": "条件矛盾",
+    "question": "参加者为北辰、南川、东宁、西禾，按到达时间排列，没有人同时到达。给定条件：南川比北辰早到；东宁比西禾早到；北辰比南川早到。东宁和西禾谁更早到？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "条件矛盾",
+    "verification": {
+      "people": [
+        "北辰",
+        "南川",
+        "东宁",
+        "西禾"
+      ],
+      "constraints": [
+        [
+          "南川",
+          "北辰"
+        ],
+        [
+          "东宁",
+          "西禾"
+        ],
+        [
+          "北辰",
+          "南川"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_pair": [
+        "东宁",
+        "西禾"
+      ]
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_010",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_011_order_1",
+    "category": "条件矛盾",
+    "question": "参加者为小池、小溪、小河、小湖，按到达时间排列，没有人同时到达。给定条件：小溪比小池早到；小湖比小溪早到；小河比小湖早到；小池比小河早到。谁是第3个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "条件矛盾",
+    "verification": {
+      "people": [
+        "小池",
+        "小溪",
+        "小河",
+        "小湖"
+      ],
+      "constraints": [
+        [
+          "小溪",
+          "小池"
+        ],
+        [
+          "小湖",
+          "小溪"
+        ],
+        [
+          "小河",
+          "小湖"
+        ],
+        [
+          "小池",
+          "小河"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 3
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_011",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_011_order_2",
+    "category": "条件矛盾",
+    "question": "参加者为小池、小溪、小河、小湖，按到达时间排列，没有人同时到达。给定条件：小湖比小溪早到；小溪比小池早到；小河比小湖早到；小池比小河早到。谁是第3个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "条件矛盾",
+    "verification": {
+      "people": [
+        "小池",
+        "小溪",
+        "小河",
+        "小湖"
+      ],
+      "constraints": [
+        [
+          "小湖",
+          "小溪"
+        ],
+        [
+          "小溪",
+          "小池"
+        ],
+        [
+          "小河",
+          "小湖"
+        ],
+        [
+          "小池",
+          "小河"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 3
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_011",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_012_order_1",
+    "category": "条件矛盾",
+    "question": "参加者为望舒、清和、景明、知微、怀瑾，按到达时间排列，没有人同时到达。给定条件：怀瑾比望舒早到；知微比怀瑾早到；望舒比知微早到；清和比景明早到；望舒比清和早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "条件矛盾",
+    "verification": {
+      "people": [
+        "望舒",
+        "清和",
+        "景明",
+        "知微",
+        "怀瑾"
+      ],
+      "constraints": [
+        [
+          "怀瑾",
+          "望舒"
+        ],
+        [
+          "知微",
+          "怀瑾"
+        ],
+        [
+          "望舒",
+          "知微"
+        ],
+        [
+          "清和",
+          "景明"
+        ],
+        [
+          "望舒",
+          "清和"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_012",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  },
+  {
+    "id": "test_012_order_2",
+    "category": "条件矛盾",
+    "question": "参加者为望舒、清和、景明、知微、怀瑾，按到达时间排列，没有人同时到达。给定条件：清和比景明早到；望舒比清和早到；知微比怀瑾早到；望舒比知微早到；怀瑾比望舒早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "条件矛盾",
+    "verification": {
+      "people": [
+        "望舒",
+        "清和",
+        "景明",
+        "知微",
+        "怀瑾"
+      ],
+      "constraints": [
+        [
+          "清和",
+          "景明"
+        ],
+        [
+          "望舒",
+          "清和"
+        ],
+        [
+          "知微",
+          "怀瑾"
+        ],
+        [
+          "望舒",
+          "知微"
+        ],
+        [
+          "怀瑾",
+          "望舒"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_012",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367"
+  }
+]

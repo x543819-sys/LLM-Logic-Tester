@@ -1,0 +1,180 @@
+{
+  "run_type": "api",
+  "model": "deepseek-flash",
+  "prompt_version": "v2",
+  "prompt": "请仅根据题目给出的条件解答逻辑题。注意比较方向，整合全部条件及其传递关系。判断题目所问的答案是否唯一；即使完整顺序不唯一，所问位置的人或物品仍可能唯一。条件互相矛盾时输出：条件矛盾；存在多个可能答案时输出：无法确定；答案唯一时只输出对应的人名或物品名称。不要添加解释或标点。",
+  "dataset_split": "test",
+  "dataset_file": "test.json",
+  "dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+  "dataset_check": {
+    "checked": 12,
+    "skipped": 0
+  },
+  "request_config": {
+    "max_tokens": 256,
+    "thinking": "disabled",
+    "timeout": 60,
+    "max_retries": 0
+  },
+  "run_id": "20261128_131043_277438_6042fb8d",
+  "progress_file": "progress_20261128_131043_277438_6042fb8d.jsonl",
+  "total": 12,
+  "success_count": 12,
+  "failed_count": 0,
+  "pending_count": 0,
+  "correct_count": 9,
+  "accuracy": 0.75,
+  "successful_accuracy": 0.75,
+  "category_stats": {
+    "顺序推理": {
+      "total": 4,
+      "success_count": 4,
+      "failed_count": 0,
+      "pending_count": 0,
+      "correct_count": 1,
+      "accuracy": 0.25,
+      "successful_accuracy": 0.25
+    },
+    "条件不足": {
+      "total": 4,
+      "success_count": 4,
+      "failed_count": 0,
+      "pending_count": 0,
+      "correct_count": 4,
+      "accuracy": 1.0,
+      "successful_accuracy": 1.0
+    },
+    "条件矛盾": {
+      "total": 4,
+      "success_count": 4,
+      "failed_count": 0,
+      "pending_count": 0,
+      "correct_count": 4,
+      "accuracy": 1.0,
+      "successful_accuracy": 1.0
+    }
+  },
+  "results": [
+    {
+      "id": "test_001",
+      "category": "顺序推理",
+      "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "月队",
+      "model_answer": "无法确定",
+      "is_correct": false,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_002",
+      "category": "顺序推理",
+      "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "阿棠",
+      "model_answer": "条件矛盾",
+      "is_correct": false,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_003",
+      "category": "顺序推理",
+      "question": "参加者为秋岚、冬宁、春禾、夏舟，按到达时间排列，没有人同时到达。给定条件：冬宁比春禾早到；秋岚比冬宁早到；春禾比夏舟早到。春禾和秋岚谁更早到？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "秋岚",
+      "model_answer": "秋岚",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_004",
+      "category": "顺序推理",
+      "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "竹影",
+      "model_answer": "无法确定",
+      "is_correct": false,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_005",
+      "category": "条件不足",
+      "question": "参加者为海鸥、雨燕、白鹭、云雀，按到达时间排列，没有人同时到达。给定条件：海鸥比雨燕早到；白鹭比云雀早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "无法确定",
+      "model_answer": "无法确定",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_006",
+      "category": "条件不足",
+      "question": "参加者为小榆、小柏、小槐、小枫，按到达时间排列，没有人同时到达。给定条件：小榆比小柏早到；小槐比小柏早到；小枫比小柏早到。小榆和小槐谁更早到？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "无法确定",
+      "model_answer": "无法确定",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_007",
+      "category": "条件不足",
+      "question": "参加者为晨星、暮云、晴川、晚风、晓月，按到达时间排列，没有人同时到达。给定条件：晨星比晴川早到；暮云比晴川早到；晴川比晓月早到；晚风比晓月早到。谁是第1个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "无法确定",
+      "model_answer": "无法确定",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_008",
+      "category": "条件不足",
+      "question": "参加者为杉杉、桐桐、楠楠、榕榕，按到达时间排列，没有人同时到达。给定条件：杉杉比桐桐早到；杉杉比楠楠早到；桐桐比榕榕早到；楠楠比榕榕早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "无法确定",
+      "model_answer": "无法确定",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_009",
+      "category": "条件矛盾",
+      "question": "参加者为甲辰、乙川、丙原，按到达时间排列，没有人同时到达。给定条件：甲辰比乙川早到；乙川比丙原早到；丙原比甲辰早到。谁是第1个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "条件矛盾",
+      "model_answer": "条件矛盾",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_010",
+      "category": "条件矛盾",
+      "question": "参加者为北辰、南川、东宁、西禾，按到达时间排列，没有人同时到达。给定条件：北辰比南川早到；南川比北辰早到；东宁比西禾早到。东宁和西禾谁更早到？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "条件矛盾",
+      "model_answer": "条件矛盾",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_011",
+      "category": "条件矛盾",
+      "question": "参加者为小池、小溪、小河、小湖，按到达时间排列，没有人同时到达。给定条件：小池比小河早到；小河比小湖早到；小湖比小溪早到；小溪比小池早到。谁是第3个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "条件矛盾",
+      "model_answer": "条件矛盾",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null
+    },
+    {
+      "id": "test_012",
+      "category": "条件矛盾",
+      "question": "参加者为望舒、清和、景明、知微、怀瑾，按到达时间排列，没有人同时到达。给定条件：望舒比清和早到；清和比景明早到；望舒比知微早到；知微比怀瑾早到；怀瑾比望舒早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+      "expected_answer": "条件矛盾",
+      "model_answer": "条件矛盾",
+      "is_correct": true,
+      "status": "success",
+      "error_type": null
+    }
+  ],
+  "completed": true
+}
