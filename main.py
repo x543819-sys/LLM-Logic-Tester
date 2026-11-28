@@ -37,15 +37,15 @@ def main():
     parser.add_argument("--check-only", action="store_true", help="只检查题库，不调用模型")
     parser.add_argument("--demo", action="store_true", help="模拟第二题请求失败，不调用模型")
     parser.add_argument("--prompt-version", choices=tuple(PROMPTS), default=PROMPT_VERSION)
-    parser.add_argument("--split", choices=("dev", "test", "order"), default="dev",
-                        help="dev为开发题，test为合成留出题，order为条件顺序变体")
+    parser.add_argument("--split", choices=("dev", "test", "order", "repeat"), default="dev",
+                        help="dev开发题，test留出题，order顺序变体，repeat重复对照")
     parser.add_argument("--report-dir", type=Path, default=Path(__file__).parent / "reports")
     parser.add_argument("--resume-report", type=Path, help="从已有报告的逐题记录继续，不重试已记录题目")
     parser.add_argument("--html-report", action="store_true", help="同时生成本地HTML报告")
     args = parser.parse_args()
     data_path = Path(__file__).parent / {
         "dev": "questions.json", "test": "datasets/test.json",
-        "order": "datasets/test_order_variants.json"
+        "order": "datasets/test_order_variants.json", "repeat": "datasets/repeat_control.json"
     }[args.split]
     raw_data = data_path.read_bytes()
     questions = json.loads(raw_data.decode("utf-8-sig"))

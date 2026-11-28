@@ -2,7 +2,7 @@
 import json
 import os
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 from evaluation_types import ModelReply, RequestFailure
@@ -133,7 +133,11 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
             'is_correct': None,
             'status': 'failed',
             'error_type': None,
+            'request_started_at': datetime.now(timezone.utc).isoformat(),
         }
+        for field in ('parent_id', 'condition_version', 'repeat_index', 'source_id'):
+            if field in question:
+                record[field] = question[field]
         fatal = False
         started = time.perf_counter()
         try:
