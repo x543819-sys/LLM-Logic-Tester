@@ -12,13 +12,14 @@ def make_answerer(api_key, prompt, model='deepseek-flash', base_url='https://api
     client = OpenAI(api_key=api_key, base_url=base_url, timeout=60.0, max_retries=0)
 
     def answer_fn(question):
+        system_prompt = prompt(question) if callable(prompt) else prompt
         mode = question['thinking_mode'] if thinking == 'per-trial' else thinking
         if mode not in ('enabled', 'disabled'):
             raise ValueError('请求计划中的推理模式无效')
         try:
             response = client.chat.completions.create(
                 model=model,
-                messages=[{'role': 'system', 'content': prompt},
+                messages=[{'role': 'system', 'content': system_prompt},
                           {'role': 'user', 'content': question['question']}],
                 max_tokens=max_tokens,
                 extra_body={'thinking': {'type': mode}}

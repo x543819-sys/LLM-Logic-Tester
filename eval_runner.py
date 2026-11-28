@@ -59,7 +59,7 @@ def summarize(questions, results):
     return summary
 
 
-def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None):
+def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None, scorer=score_answer):
     if not questions:
         raise ValueError('题库不能为空')
     report_dir = Path(report_dir)
@@ -76,7 +76,7 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
             raise ValueError('续跑报告必须位于指定报告目录')
         previous = json.loads(report_path.read_text(encoding='utf-8'))
         for key in ('run_type', 'model', 'prompt', 'prompt_version', 'dataset_split',
-                    'dataset_sha256', 'request_config'):
+                    'dataset_sha256', 'request_config', 'scoring_protocol', 'prompt_templates'):
             if previous.get(key) != metadata.get(key):
                 raise ValueError(f'续跑配置与原实验不一致：{key}')
         name = previous['progress_file']
@@ -100,7 +100,7 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
         # 历史记录可以按同一公开规则补算辅助指标，严格成绩不变。
         for question, record in zip(questions, results):
             if record['status'] == 'success' and 'normalized_correct' not in record:
-                record.update(score_answer(record['model_answer'], question))
+                record.update(scorer(record.get('raw_answer') or record['model_answer'], question))
 
     def save_report():
         nonlocal report_path
@@ -149,7 +149,7 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
             'request_started_at': datetime.now(timezone.utc).isoformat(),
         }
         for field in ('parent_id', 'condition_version', 'repeat_index', 'source_id',
-                      'thinking_mode', 'paired_trial_id'):
+                      'thinking_mode', 'paired_trial_id', 'prompt_arm'):
             if field in question:
                 record[field] = question[field]
         fatal = False
@@ -165,7 +165,7 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
                 answer = answer.content
             if not isinstance(answer, str) or not answer.strip():
                 raise RequestFailure('EmptyOrInvalidAnswer')
-            record.update(score_answer(answer, question))
+            record.update(scorer(answer, question))
             record['status'] = 'success'
         except RequestFailure as error:
             # 不保存服务端原始错误正文，以免写入请求头或其他敏感信息。
