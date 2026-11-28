@@ -1,0 +1,238 @@
+{
+  "run_id": "20261128_151743_739763_e0905e88",
+  "request_config": {
+    "max_tokens": 4096,
+    "thinking": "per-trial",
+    "timeout": 60,
+    "max_retries": 0
+  },
+  "scoring_protocol": "json-comparison-v1",
+  "arms": {
+    "off_direct_json": {
+      "total": 27,
+      "success_count": 24,
+      "failed_count": 3,
+      "pending_count": 0,
+      "correct_count": 10,
+      "accuracy": 0.37037037037037035,
+      "successful_accuracy": 0.4166666666666667,
+      "normalized_checked_count": 24,
+      "normalized_correct_count": 10,
+      "normalized_accuracy": 0.37037037037037035,
+      "format_checked_count": 24,
+      "format_valid_count": 24,
+      "format_valid_rate": 1.0,
+      "category_stats": {
+        "顺序推理": {
+          "total": 27,
+          "success_count": 24,
+          "failed_count": 3,
+          "pending_count": 0,
+          "correct_count": 10,
+          "accuracy": 0.37037037037037035,
+          "successful_accuracy": 0.4166666666666667,
+          "normalized_checked_count": 24,
+          "normalized_correct_count": 10,
+          "normalized_accuracy": 0.37037037037037035,
+          "format_checked_count": 24,
+          "format_valid_count": 24,
+          "format_valid_rate": 1.0
+        }
+      },
+      "telemetry": {
+        "timed_requests": 27,
+        "mean_latency_ms": 1918.8453703703703,
+        "served_models": [
+          "deepseek-flash"
+        ],
+        "usage_observed_requests": 24,
+        "prompt_tokens": 4990,
+        "prompt_tokens_observed_requests": 24,
+        "completion_tokens": 168,
+        "completion_tokens_observed_requests": 24,
+        "total_tokens": 5158,
+        "total_tokens_observed_requests": 24,
+        "reasoning_tokens": null,
+        "reasoning_tokens_observed_requests": 0
+      },
+      "invalid_json_count": 0,
+      "intermediate_checked_count": 0,
+      "intermediate_valid_count": 0,
+      "truncated_count": 0,
+      "reasoning_observed_requests": 0,
+      "family_accuracy": {
+        "test_001": {
+          "correct": 3,
+          "total": 9
+        },
+        "test_002": {
+          "correct": 7,
+          "total": 9
+        },
+        "test_004": {
+          "correct": 0,
+          "total": 9
+        }
+      },
+      "complete_cells": 6,
+      "variable_cells": 4
+    },
+    "off_structured_json": {
+      "total": 27,
+      "success_count": 26,
+      "failed_count": 1,
+      "pending_count": 0,
+      "correct_count": 23,
+      "accuracy": 0.8518518518518519,
+      "successful_accuracy": 0.8846153846153846,
+      "normalized_checked_count": 26,
+      "normalized_correct_count": 23,
+      "normalized_accuracy": 0.8518518518518519,
+      "format_checked_count": 26,
+      "format_valid_count": 26,
+      "format_valid_rate": 1.0,
+      "category_stats": {
+        "顺序推理": {
+          "total": 27,
+          "success_count": 26,
+          "failed_count": 1,
+          "pending_count": 0,
+          "correct_count": 23,
+          "accuracy": 0.8518518518518519,
+          "successful_accuracy": 0.8846153846153846,
+          "normalized_checked_count": 26,
+          "normalized_correct_count": 23,
+          "normalized_accuracy": 0.8518518518518519,
+          "format_checked_count": 26,
+          "format_valid_count": 26,
+          "format_valid_rate": 1.0
+        }
+      },
+      "telemetry": {
+        "timed_requests": 27,
+        "mean_latency_ms": 2376.647185185185,
+        "served_models": [
+          "deepseek-flash"
+        ],
+        "usage_observed_requests": 26,
+        "prompt_tokens": 8359,
+        "prompt_tokens_observed_requests": 26,
+        "completion_tokens": 2198,
+        "completion_tokens_observed_requests": 26,
+        "total_tokens": 10557,
+        "total_tokens_observed_requests": 26,
+        "reasoning_tokens": null,
+        "reasoning_tokens_observed_requests": 0
+      },
+      "invalid_json_count": 0,
+      "intermediate_checked_count": 26,
+      "intermediate_valid_count": 23,
+      "truncated_count": 0,
+      "reasoning_observed_requests": 0,
+      "family_accuracy": {
+        "test_001": {
+          "correct": 9,
+          "total": 9
+        },
+        "test_002": {
+          "correct": 9,
+          "total": 9
+        },
+        "test_004": {
+          "correct": 5,
+          "total": 9
+        }
+      },
+      "complete_cells": 8,
+      "variable_cells": 2
+    },
+    "on_direct_json": {
+      "total": 27,
+      "success_count": 26,
+      "failed_count": 1,
+      "pending_count": 0,
+      "correct_count": 26,
+      "accuracy": 0.9629629629629629,
+      "successful_accuracy": 1.0,
+      "normalized_checked_count": 26,
+      "normalized_correct_count": 26,
+      "normalized_accuracy": 0.9629629629629629,
+      "format_checked_count": 26,
+      "format_valid_count": 26,
+      "format_valid_rate": 1.0,
+      "category_stats": {
+        "顺序推理": {
+          "total": 27,
+          "success_count": 26,
+          "failed_count": 1,
+          "pending_count": 0,
+          "correct_count": 26,
+          "accuracy": 0.9629629629629629,
+          "successful_accuracy": 1.0,
+          "normalized_checked_count": 26,
+          "normalized_correct_count": 26,
+          "normalized_accuracy": 0.9629629629629629,
+          "format_checked_count": 26,
+          "format_valid_count": 26,
+          "format_valid_rate": 1.0
+        }
+      },
+      "telemetry": {
+        "timed_requests": 27,
+        "mean_latency_ms": 2865.709777777778,
+        "served_models": [
+          "deepseek-flash"
+        ],
+        "usage_observed_requests": 26,
+        "prompt_tokens": 6020,
+        "prompt_tokens_observed_requests": 26,
+        "completion_tokens": 3747,
+        "completion_tokens_observed_requests": 26,
+        "total_tokens": 9767,
+        "total_tokens_observed_requests": 26,
+        "reasoning_tokens": 3539,
+        "reasoning_tokens_observed_requests": 26
+      },
+      "invalid_json_count": 0,
+      "intermediate_checked_count": 0,
+      "intermediate_valid_count": 0,
+      "truncated_count": 0,
+      "reasoning_observed_requests": 26,
+      "family_accuracy": {
+        "test_001": {
+          "correct": 9,
+          "total": 9
+        },
+        "test_002": {
+          "correct": 8,
+          "total": 9
+        },
+        "test_004": {
+          "correct": 9,
+          "total": 9
+        }
+      },
+      "complete_cells": 8,
+      "variable_cells": 0
+    }
+  },
+  "complete_matched_cases": 22,
+  "matched_scores": {
+    "off_direct_json": {
+      "correct": 9,
+      "total": 22,
+      "accuracy": 0.4090909090909091
+    },
+    "off_structured_json": {
+      "correct": 19,
+      "total": 22,
+      "accuracy": 0.8636363636363636
+    },
+    "on_direct_json": {
+      "correct": 22,
+      "total": 22,
+      "accuracy": 1.0
+    }
+  },
+  "limitation": "3道事后选出的困难题，各3种顺序、3次重复。三组统一使用最终字段评分；不是此前纯文本整段严格匹配的直接复现。中间结构仅作辅助核验，不覆盖最终答案评分。单次小样本探索不能推广为模型整体能力。"
+}

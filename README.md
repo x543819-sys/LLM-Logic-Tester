@@ -199,3 +199,22 @@ python main.py --split test --thinking enabled --max-tokens 4096 --html-report
 ```
 
 该命令会产生新的真实API请求。对照复现使用`--split thinking --thinking per-trial --max-tokens 4096`（54次请求）。新增`build_thinking_control.py`与`analyze_thinking_control.py`生成和分析对照；`render_thinking_comparison.py`生成分组报告。
+
+
+## 提示词与原生推理的三组对照
+
+固定三组：关闭推理直接JSON、关闭推理先输出约束结构、开启推理直接JSON。相同3道已知困难题及顺序变体，每组27次，共81次随机交错请求，统一4096输出额度。只对JSON的final_answer字段作同一套严格匹配，格式合规和中间结构单独核验。
+
+本轮出现5次连接错误，未重试，所有记录保留。在三组请求均成功的22个匹配重复单元中：
+
+| 配置 | 最终字段正确 |
+|---|---:|
+| 关闭推理直接JSON | 9/22（40.91%） |
+| 关闭推理结构化JSON | 19/22（86.36%） |
+| 开启推理直接JSON | 22/22（100%） |
+
+各组所有成功请求的正确率分别为10/24、23/26、26/26。结构化中间信息核验通过23/26；仍有候选答案算错的情况。结构化提示词在本轮有帮助，但不能据此宣称完全替代原生推理，也不保证更省Token。
+
+[完整协议、缺失处理和多种分母](experiments/prompting_control_protocol_20261128.md) · [原始报告](experiments/prompting_v1_20261128.json) · [分析](experiments/prompting_analysis_20261128.json)
+
+新增prompting_protocol.py固定提示词及最终字段评分，build_prompting_control.py生成计划，analyze_prompting_control.py执行分组与匹配分析，render_prompting_comparison.py生成可筛选页面。此前纯文本成绩不被新规则覆盖。

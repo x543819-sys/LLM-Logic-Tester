@@ -10,6 +10,10 @@ import unittest
 from build_prompting_control import build_plan
 from eval_runner import run_evaluation
 from prompting_protocol import ARMS, DIRECT, STRUCTURED, score_json_answer
+from prompting_protocol import VERSION
+from analyze_prompting_control import analyze
+from eval_runner import summarize
+from render_prompting_comparison import render
 
 
 class PromptingTests(unittest.TestCase):
@@ -71,6 +75,44 @@ class PromptingTests(unittest.TestCase):
         self.assertEqual(report['success_count'], 1)
         self.assertEqual(report['failed_count'], 0)
         self.assertEqual(report['results'][0]['scoring_error'], 'InvalidJSON')
+
+    def synthetic_report(self):
+        records = []
+        for trial in self.trials:
+            records.append(dict(id=trial['id'], question=trial['question'], category=trial['category'],
+                                expected_answer=trial['answer'], model_answer=trial['answer'],
+                                status='success', is_correct=True, prompt_arm=trial['prompt_arm'],
+                                thinking_mode=trial['thinking_mode'], parent_id=trial['parent_id'],
+                                condition_version=trial['condition_version']))
+        return dict(summarize(self.trials, records), results=records, run_type='api', run_id='test',
+                    scoring_protocol=VERSION, prompt_templates=ARMS,
+                    request_config={'max_tokens': 4096, 'thinking': 'per-trial'})
+
+    def test_matched_cases_exclude_transport_failure_from_all_three_arms(self):
+        report = self.synthetic_report()
+        report['results'][0].update(status='failed', is_correct=None, model_answer=None)
+        result = analyze(report, self.trials)
+        self.assertEqual(result['complete_matched_cases'], 26)
+        self.assertEqual({value['total'] for value in result['matched_scores'].values()}, {26})
+        self.assertTrue(all(value['correct'] == 26 for value in result['matched_scores'].values()))
+
+    def test_invalid_json_remains_an_observed_wrong_answer_in_matched_cases(self):
+        report = self.synthetic_report()
+        arm = report['results'][0]['prompt_arm']
+        report['results'][0].update(is_correct=False, model_answer=None, scoring_error='InvalidJSON')
+        result = analyze(report, self.trials)
+        self.assertEqual(result['complete_matched_cases'], 27)
+        self.assertEqual(result['matched_scores'][arm]['correct'], 26)
+
+    def test_modified_prompt_template_is_rejected(self):
+        report = self.synthetic_report()
+        report['prompt_templates'] = {}
+        with self.assertRaises(ValueError):
+            analyze(report, self.trials)
+
+    def test_renderer_rejects_mismatched_run_ids(self):
+        with self.assertRaises(ValueError):
+            render({'run_id': 'a'}, {'run_id': 'b'}, self.root / 'unexpected.html')
 
 
 if __name__ == '__main__':

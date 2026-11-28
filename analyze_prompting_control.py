@@ -12,6 +12,8 @@ def analyze(report, trials):
         raise ValueError('需要该JSON最终字段协议的真实报告')
     if report.get('prompt_templates') != ARMS:
         raise ValueError('提示词模板与已固定的协议不同')
+    if report.get('request_config', {}).get('max_tokens') != 4096 or report.get('request_config', {}).get('thinking') != 'per-trial':
+        raise ValueError('调用额度或模式配置不符合固定协议')
     schedule = {q['id']: q for q in trials}
     if len(schedule) != 81 or Counter(q['prompt_arm'] for q in trials) != {arm: 27 for arm in ARMS}:
         raise ValueError('需三组各27次的固定计划')
@@ -46,9 +48,20 @@ def analyze(report, trials):
         summary['complete_cells'] = sum(len(values) == 3 for values in cells.values())
         summary['variable_cells'] = sum(len(values) == 3 and len(set(values)) > 1 for values in cells.values())
         summaries[arm] = summary
+    matched = {}
+    for trial in trials:
+        matched.setdefault(trial['paired_trial_id'], {})[trial['prompt_arm']] = records.get(trial['id'])
+    complete = [pair for pair in matched.values() if all(
+        pair.get(arm) is not None and pair[arm]['status'] == 'success' for arm in ARMS)]
+    matched_scores = {}
+    for arm in ARMS:
+        correct = sum(pair[arm]['is_correct'] is True for pair in complete)
+        matched_scores[arm] = {'correct': correct, 'total': len(complete),
+                              'accuracy': correct / len(complete) if complete else None}
     return {
         'run_id': report['run_id'], 'request_config': report['request_config'],
         'scoring_protocol': VERSION, 'arms': summaries,
+        'complete_matched_cases': len(complete), 'matched_scores': matched_scores,
         'limitation': '3道事后选出的困难题，各3种顺序、3次重复。三组统一使用最终字段评分；不是此前纯文本整段严格匹配的直接复现。中间结构仅作辅助核验，不覆盖最终答案评分。单次小样本探索不能推广为模型整体能力。',
     }
 
@@ -62,6 +75,8 @@ def format_analysis(result):
                   f"结构核验通过{stats['intermediate_valid_count']}/{stats['intermediate_checked_count']}",
                   f"固定题面完整单元{stats['complete_cells']}，其中最终答案变化{stats['variable_cells']}",
                   f"分题成绩：{stats['family_accuracy']}", f"遥测：{stats['telemetry']}"]
+    lines.append('\n三组请求均成功的匹配样本：' + str(result['complete_matched_cases']))
+    lines.append(str(result['matched_scores']))
     lines.append(result['limitation'])
     return '\n'.join(lines) + '\n'
 
