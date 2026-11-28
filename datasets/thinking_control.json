@@ -1,0 +1,2900 @@
+[
+  {
+    "id": "test_001_order_1_repeat_1_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "海队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 1,
+    "source_id": "test_001_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_1_repeat_1",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_2_repeat_3_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 3,
+    "source_id": "test_002_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_2_repeat_3",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_1_repeat_1_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "竹影",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 1,
+    "source_id": "test_004_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_1_repeat_1",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_original_repeat_1_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "云队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "condition_version": "original",
+    "repeat_index": 1,
+    "source_id": "test_001",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_original_repeat_1",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_2_repeat_1_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "青石",
+          "松风"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 1,
+    "source_id": "test_004_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_2_repeat_1",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_1_repeat_1_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "竹影",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 1,
+    "source_id": "test_004_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_1_repeat_1",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_original_repeat_3_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "云队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "condition_version": "original",
+    "repeat_index": 3,
+    "source_id": "test_001",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_original_repeat_3",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_original_repeat_2_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "condition_version": "original",
+    "repeat_index": 2,
+    "source_id": "test_002",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_original_repeat_2",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_2_repeat_2_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 2,
+    "source_id": "test_002_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_2_repeat_2",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_1_repeat_3_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿岚",
+          "阿棠"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 3,
+    "source_id": "test_002_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_1_repeat_3",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_1_repeat_1_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿岚",
+          "阿棠"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 1,
+    "source_id": "test_002_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_1_repeat_1",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_2_repeat_1_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 1,
+    "source_id": "test_002_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_2_repeat_1",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_1_repeat_3_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿岚",
+          "阿棠"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 3,
+    "source_id": "test_002_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_1_repeat_3",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_2_repeat_2_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "青石",
+          "松风"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 2,
+    "source_id": "test_004_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_2_repeat_2",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_1_repeat_3_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "竹影",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 3,
+    "source_id": "test_004_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_1_repeat_3",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_2_repeat_2_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 2,
+    "source_id": "test_001_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_2_repeat_2",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_2_repeat_1_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 1,
+    "source_id": "test_001_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_2_repeat_1",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_2_repeat_2_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 2,
+    "source_id": "test_001_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_2_repeat_2",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_2_repeat_2_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 2,
+    "source_id": "test_002_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_2_repeat_2",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_2_repeat_3_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "青石",
+          "松风"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 3,
+    "source_id": "test_004_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_2_repeat_3",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_2_repeat_3_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 3,
+    "source_id": "test_001_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_2_repeat_3",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_original_repeat_3_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "condition_version": "original",
+    "repeat_index": 3,
+    "source_id": "test_002",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_original_repeat_3",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_original_repeat_3_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "白露",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "condition_version": "original",
+    "repeat_index": 3,
+    "source_id": "test_004",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_original_repeat_3",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_2_repeat_3_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 3,
+    "source_id": "test_002_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_2_repeat_3",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_2_repeat_3_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 3,
+    "source_id": "test_001_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_2_repeat_3",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_1_repeat_3_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "海队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 3,
+    "source_id": "test_001_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_1_repeat_3",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_1_repeat_2_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "海队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 2,
+    "source_id": "test_001_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_1_repeat_2",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_original_repeat_3_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "白露",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "condition_version": "original",
+    "repeat_index": 3,
+    "source_id": "test_004",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_original_repeat_3",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_2_repeat_3_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "青石",
+          "松风"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 3,
+    "source_id": "test_004_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_2_repeat_3",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_2_repeat_1_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 1,
+    "source_id": "test_002_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_2_repeat_1",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_original_repeat_1_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "白露",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "condition_version": "original",
+    "repeat_index": 1,
+    "source_id": "test_004",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_original_repeat_1",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_2_repeat_1_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "青石",
+          "松风"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 1,
+    "source_id": "test_004_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_2_repeat_1",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_1_repeat_3_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "海队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 3,
+    "source_id": "test_001_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_1_repeat_3",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_original_repeat_1_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "condition_version": "original",
+    "repeat_index": 1,
+    "source_id": "test_002",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_original_repeat_1",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_2_repeat_2_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比松风早到；流云比远山早到；松风比竹影早到；青石比白露早到；白露比流云早到；竹影比流云早到；青石比松风早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "青石",
+          "松风"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 2,
+    "source_id": "test_004_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_2_repeat_2",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_1_repeat_2_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "海队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 2,
+    "source_id": "test_001_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_1_repeat_2",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_original_repeat_2_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "白露",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "condition_version": "original",
+    "repeat_index": 2,
+    "source_id": "test_004",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_original_repeat_2",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_1_repeat_3_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "竹影",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 3,
+    "source_id": "test_004_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_1_repeat_3",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_1_repeat_2_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "竹影",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 2,
+    "source_id": "test_004_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_1_repeat_2",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_original_repeat_1_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "白露",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "condition_version": "original",
+    "repeat_index": 1,
+    "source_id": "test_004",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_original_repeat_1",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_order_1_repeat_2_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：白露比流云早到；松风比竹影早到；青石比白露早到；流云比远山早到；青石比松风早到；白露比松风早到；竹影比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "白露",
+          "流云"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "竹影",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 2,
+    "source_id": "test_004_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_order_1_repeat_2",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_original_repeat_2_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "云队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "condition_version": "original",
+    "repeat_index": 2,
+    "source_id": "test_001",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_original_repeat_2",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_original_repeat_1_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "云队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "condition_version": "original",
+    "repeat_index": 1,
+    "source_id": "test_001",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_original_repeat_1",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_1_repeat_2_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿岚",
+          "阿棠"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 2,
+    "source_id": "test_002_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_1_repeat_2",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_1_repeat_1_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；星队比月队早到；月队比海队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "海队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 1,
+    "source_id": "test_001_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_1_repeat_1",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_004_original_repeat_2_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为青石、白露、松风、竹影、流云、远山，按到达时间排列，没有人同时到达。给定条件：竹影比流云早到；白露比松风早到；青石比松风早到；流云比远山早到；青石比白露早到；松风比竹影早到；白露比流云早到。谁是第4个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "竹影",
+    "verification": {
+      "people": [
+        "青石",
+        "白露",
+        "松风",
+        "竹影",
+        "流云",
+        "远山"
+      ],
+      "constraints": [
+        [
+          "竹影",
+          "流云"
+        ],
+        [
+          "白露",
+          "松风"
+        ],
+        [
+          "青石",
+          "松风"
+        ],
+        [
+          "流云",
+          "远山"
+        ],
+        [
+          "青石",
+          "白露"
+        ],
+        [
+          "松风",
+          "竹影"
+        ],
+        [
+          "白露",
+          "流云"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 4
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_004",
+    "condition_version": "original",
+    "repeat_index": 2,
+    "source_id": "test_004",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_004_original_repeat_2",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_original_repeat_1_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "condition_version": "original",
+    "repeat_index": 1,
+    "source_id": "test_002",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_original_repeat_1",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_original_repeat_3_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "云队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "condition_version": "original",
+    "repeat_index": 3,
+    "source_id": "test_001",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_original_repeat_3",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_1_repeat_1_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿岚",
+          "阿棠"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 1,
+    "source_id": "test_002_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_1_repeat_1",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_original_repeat_2_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比海队早到；星队比月队早到；月队比云队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ],
+        [
+          "月队",
+          "云队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "condition_version": "original",
+    "repeat_index": 2,
+    "source_id": "test_001",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_original_repeat_2",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_original_repeat_2_thinking_disabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "condition_version": "original",
+    "repeat_index": 2,
+    "source_id": "test_002",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_original_repeat_2",
+    "thinking_mode": "disabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_original_repeat_3_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿岚比阿棠早到；阿禾比阿舟早到；阿宁比阿岚早到；阿舟比阿宁早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿岚",
+          "阿棠"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿舟",
+          "阿宁"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "condition_version": "original",
+    "repeat_index": 3,
+    "source_id": "test_002",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_original_repeat_3",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_002_order_1_repeat_2_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为阿宁、阿禾、阿岚、阿舟、阿棠，按到达时间排列，没有人同时到达。给定条件：阿舟比阿宁早到；阿宁比阿岚早到；阿禾比阿舟早到；阿岚比阿棠早到。谁是第5个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "阿棠",
+    "verification": {
+      "people": [
+        "阿宁",
+        "阿禾",
+        "阿岚",
+        "阿舟",
+        "阿棠"
+      ],
+      "constraints": [
+        [
+          "阿舟",
+          "阿宁"
+        ],
+        [
+          "阿宁",
+          "阿岚"
+        ],
+        [
+          "阿禾",
+          "阿舟"
+        ],
+        [
+          "阿岚",
+          "阿棠"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 5
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_002",
+    "variant": "order_1",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_1",
+    "repeat_index": 2,
+    "source_id": "test_002_order_1",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_002_order_1_repeat_2",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  },
+  {
+    "id": "test_001_order_2_repeat_1_thinking_enabled",
+    "category": "顺序推理",
+    "question": "参加者为星队、月队、云队、海队，按到达时间排列，没有人同时到达。给定条件：月队比云队早到；月队比海队早到；星队比月队早到。谁是第2个到达的人？仅根据给定条件回答；如果所问答案不唯一，回答无法确定；如果条件无法同时满足，回答条件矛盾。",
+    "answer": "月队",
+    "verification": {
+      "people": [
+        "星队",
+        "月队",
+        "云队",
+        "海队"
+      ],
+      "constraints": [
+        [
+          "月队",
+          "云队"
+        ],
+        [
+          "月队",
+          "海队"
+        ],
+        [
+          "星队",
+          "月队"
+        ]
+      ],
+      "relation_description": "从早到晚",
+      "target_position": 2
+    },
+    "source": "人工设计的合成题",
+    "parent_id": "test_001",
+    "variant": "order_2",
+    "perturbation_seed": 20261128,
+    "parent_dataset_sha256": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+    "condition_version": "order_2",
+    "repeat_index": 1,
+    "source_id": "test_001_order_2",
+    "control_randomization_seed": 2026112802,
+    "source_hashes": {
+      "original": "f0cf85f1e610ce73ca6705ac8ccc300e46d4781af6cfc05d21c21a5831f6d367",
+      "variants": "f58512b3542983dde846c7531032d443fd2d5a7e6145dfeedfd0ac460ca936b3"
+    },
+    "paired_trial_id": "test_001_order_2_repeat_1",
+    "thinking_mode": "enabled",
+    "thinking_randomization_seed": 2026112803,
+    "repeat_plan_sha256": "5e56af2e4f3beb908f3b94b82c9cada19259526f5a939e99d0ad9bd7a1b7a9bb"
+  }
+]

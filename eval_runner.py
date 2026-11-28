@@ -51,7 +51,7 @@ def summarize(questions, results):
         'served_models': sorted({r['served_model'] for r in results if r.get('served_model')}),
         'usage_observed_requests': sum(bool(r.get('usage')) for r in results),
     }
-    for field in ('prompt_tokens', 'completion_tokens', 'total_tokens'):
+    for field in ('prompt_tokens', 'completion_tokens', 'total_tokens', 'reasoning_tokens'):
         values = [(r.get('usage') or {}).get(field) for r in results]
         values = [value for value in values if type(value) is int and value >= 0]
         summary['telemetry'][field] = sum(values) if values else None
@@ -148,7 +148,8 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
             'error_type': None,
             'request_started_at': datetime.now(timezone.utc).isoformat(),
         }
-        for field in ('parent_id', 'condition_version', 'repeat_index', 'source_id'):
+        for field in ('parent_id', 'condition_version', 'repeat_index', 'source_id',
+                      'thinking_mode', 'paired_trial_id'):
             if field in question:
                 record[field] = question[field]
         fatal = False
@@ -158,6 +159,9 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
             if isinstance(answer, ModelReply):
                 record['served_model'] = answer.served_model
                 record['usage'] = answer.usage
+                record['finish_reason'] = answer.finish_reason
+                record['system_fingerprint'] = answer.system_fingerprint
+                record['reasoning_observed'] = answer.reasoning_observed
                 answer = answer.content
             if not isinstance(answer, str) or not answer.strip():
                 raise RequestFailure('EmptyOrInvalidAnswer')
@@ -167,6 +171,12 @@ def run_evaluation(questions, answer_fn, report_dir, metadata, resume_from=None)
             # 不保存服务端原始错误正文，以免写入请求头或其他敏感信息。
             record['error_type'] = error.error_type
             fatal = error.fatal
+            if isinstance(error.reply, ModelReply):
+                record.update(usage=error.reply.usage, served_model=error.reply.served_model,
+                              finish_reason=error.reply.finish_reason,
+                              system_fingerprint=error.reply.system_fingerprint,
+                              reasoning_observed=error.reply.reasoning_observed,
+                              partial_answer=error.reply.content)
 
         record['latency_ms'] = round((time.perf_counter() - started) * 1000, 3)
 

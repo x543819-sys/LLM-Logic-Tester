@@ -37,15 +37,18 @@ def main():
     parser.add_argument("--check-only", action="store_true", help="只检查题库，不调用模型")
     parser.add_argument("--demo", action="store_true", help="模拟第二题请求失败，不调用模型")
     parser.add_argument("--prompt-version", choices=tuple(PROMPTS), default=PROMPT_VERSION)
-    parser.add_argument("--split", choices=("dev", "test", "order", "repeat"), default="dev",
+    parser.add_argument("--split", choices=("dev", "test", "order", "repeat", "thinking"), default="dev",
                         help="dev开发题，test留出题，order顺序变体，repeat重复对照")
     parser.add_argument("--report-dir", type=Path, default=Path(__file__).parent / "reports")
     parser.add_argument("--resume-report", type=Path, help="从已有报告的逐题记录继续，不重试已记录题目")
     parser.add_argument("--html-report", action="store_true", help="同时生成本地HTML报告")
+    parser.add_argument("--thinking", choices=("disabled", "enabled", "per-trial"), default="disabled")
+    parser.add_argument("--max-tokens", type=int, default=256)
     args = parser.parse_args()
     data_path = Path(__file__).parent / {
         "dev": "questions.json", "test": "datasets/test.json",
-        "order": "datasets/test_order_variants.json", "repeat": "datasets/repeat_control.json"
+        "order": "datasets/test_order_variants.json", "repeat": "datasets/repeat_control.json",
+        "thinking": "datasets/thinking_control.json"
     }[args.split]
     raw_data = data_path.read_bytes()
     questions = json.loads(raw_data.decode("utf-8-sig"))
@@ -75,7 +78,7 @@ def main():
         api_key = os.environ.get("DEEPSEEK_API_KEY")
         if not api_key:
             raise ValueError("请先设置 DEEPSEEK_API_KEY")
-        answer_fn = make_answerer(api_key, prompt)
+        answer_fn = make_answerer(api_key, prompt, thinking=args.thinking, max_tokens=args.max_tokens)
 
     metadata = {
         "run_type": "mock" if args.demo else "api",
@@ -87,7 +90,7 @@ def main():
         "dataset_sha256": hashlib.sha256(raw_data).hexdigest(),
         "dataset_check": dataset_check,
         "request_config": None if args.demo else {
-            "max_tokens": 256, "thinking": "disabled", "timeout": 60, "max_retries": 0
+            "max_tokens": args.max_tokens, "thinking": args.thinking, "timeout": 60, "max_retries": 0
         }
     }
     report, output_path = run_evaluation(questions, answer_fn, args.report_dir, metadata,
