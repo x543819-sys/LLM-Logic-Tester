@@ -177,3 +177,25 @@ python render_report.py experiments/test_v2_20261128.json --output reports/histo
 [实验协议、恢复经过与结果](experiments/repeat_control_protocol_20261128.md) · [原始报告](experiments/repeat_v2_20261128.json) · [对齐分析](experiments/repeat_analysis_20261128.json)
 
 新增 `build_repeat_control.py` 固定27次交错计划，`analyze_repeat_control.py` 分开统计同题面内和跨顺序的差异。已保存48项自动化测试。文件替换持续失败时可另存新快照，保留原文件及逐题记录。
+
+
+## 统一额度的推理模式对照
+
+对既有3道困难题，按3种条件顺序、各3次重复，在关闭与开启推理模式下分别调用27次。两组统一max_tokens=4096、同一v2提示词和评分规则，54次请求随机交错。
+
+| 模式 | 严格正确 | 回答变化的固定题面单元 | 平均客户端耗时 |
+|---|---:|---:|---:|
+| 关闭推理 | 6/27（22.22%） | 7/9 | 0.74秒 |
+| 开启推理 | 27/27（100%） | 0/9 | 1.59秒 |
+
+本次54次请求成功、无截断。开启模式返回了可用的推理Token统计。这是3道事后选择的困难题，重复调用不等于独立新题，不能把本次100%推广到整体能力。两个模式均使用4096额度，旧256额度结果仅为历史记录。
+
+[完整协议及限制](experiments/thinking_control_protocol_20261128.md) · [原始报告](experiments/thinking_v2_20261128.json) · [对比分析](experiments/thinking_analysis_20261128.json)
+
+CLI保持原有默认参数，以便复现旧实验。要为逻辑题显式开启推理，可使用：
+
+```bash
+python main.py --split test --thinking enabled --max-tokens 4096 --html-report
+```
+
+该命令会产生新的真实API请求。对照复现使用`--split thinking --thinking per-trial --max-tokens 4096`（54次请求）。新增`build_thinking_control.py`与`analyze_thinking_control.py`生成和分析对照；`render_thinking_comparison.py`生成分组报告。

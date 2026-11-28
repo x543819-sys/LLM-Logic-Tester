@@ -13,6 +13,7 @@ from build_thinking_control import build_plan
 from check_dataset import check_dataset
 from eval_runner import run_evaluation, summarize
 from model_client import make_answerer
+from render_thinking_comparison import render
 
 
 class ThinkingControlTests(unittest.TestCase):
@@ -91,6 +92,10 @@ class ThinkingControlTests(unittest.TestCase):
         records[0].update(status='failed', is_correct=None, model_answer=None)
         result = analyze(report, self.trials)
         self.assertEqual(result['paired_outcomes']['unavailable'], 1)
+
+    def test_comparison_renderer_rejects_mismatched_runs(self):
+        with self.assertRaises(ValueError):
+            render({'run_id': 'a'}, {'run_id': 'b'}, self.root / 'unexpected.html')
 
 
 if __name__ == '__main__':
