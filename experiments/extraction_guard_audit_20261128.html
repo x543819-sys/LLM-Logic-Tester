@@ -1,0 +1,1510 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>关系提取与输入校验</title>
+<style>*{box-sizing:border-box}body{background:#f4f6fb;color:#1b2940;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;margin:0}main{max-width:1200px;margin:auto;padding:36px 24px}h1{font-size:30px}.cards{display:flex;gap:16px;flex-wrap:wrap;margin:24px 0}.card{flex:1;min-width:190px;padding:20px;border:1px solid #dbe2ee;border-radius:12px;background:white}.card strong{display:block;font-size:32px}.banner{padding:16px;background:#e9edff;border-left:4px solid #5066c9}.scroll{overflow:auto;border-radius:10px;border:1px solid #dbe2ee}table{background:white;width:100%;border-collapse:collapse}td,th{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid #e1e7f0}th{background:#edf1f8}pre{white-space:pre-wrap;overflow-wrap:anywhere}select{padding:9px;border:1px solid #cad3e2;border-radius:8px;margin:16px 0}footer{margin-top:24px;color:#63718b}summary{cursor:pointer;color:#3654b8}</style>
+<main><div>LLM-LOGIC-TESTER / INPUT AUDIT</div><h1>先检查关系，再交给程序求解</h1><div class="banner">复用已保存的模型输出，未调用模型。只有对象和全部直接条件通过固定题式检查时才求解；其他情况明确进入待复核。</div><div class="cards"><section class="card">返回答案 / 全部题目<strong>7 / 12</strong></section>
+<section class="card">待复核<strong>5</strong></section>
+<section class="card">答对 / 全部题目<strong>7 / 12</strong></section></div><p>原模型最终字段答对 4 / 12。上方结果为固定题式校验后交给程序求解的离线回放。</p><p>不要把已回答子集的正确率当作整体准确率；待复核题未计为答对。标准答案只在求解结束后用于评测。</p><select id="status"><option value="">全部记录</option><option value="needs_review">待复核</option><option value="answered">已回答</option></select><div class="scroll"><table><thead><tr><th>题目</th><th>处理状态</th><th>返回答案</th><th>评测答案</th><th>诊断</th></tr></thead><tbody><tr data-status="needs_review"><td>fresh_004</td>
+<td>待人工复核</td><td>—</td>
+<td>晴原</td><td>直接关系有遗漏、增加或方向错误<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [
+    {
+      &quot;code&quot;: &quot;DirectRelationMismatch&quot;
+    }
+  ],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [
+    [
+      &quot;晴原&quot;,
+      &quot;晓舟&quot;
+    ]
+  ],
+  &quot;extra_relations&quot;: [
+    [
+      &quot;晓舟&quot;,
+      &quot;晴原&quot;
+    ]
+  ]
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从早到晚&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: 6,
+    &quot;target_pair&quot;: null
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;春岚比夏禾早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;春岚&quot;,
+        &quot;夏禾&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;夏禾比暮云早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;夏禾&quot;,
+        &quot;暮云&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;夏禾比晴原早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;夏禾&quot;,
+        &quot;晴原&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;秋川比冬宁晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;冬宁&quot;,
+        &quot;秋川&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;秋川比暮云晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;暮云&quot;,
+        &quot;秋川&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;秋川比晴原早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;秋川&quot;,
+        &quot;晴原&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 7,
+      &quot;text&quot;: &quot;晓舟比晴原晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;晴原&quot;,
+        &quot;晓舟&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 8,
+      &quot;text&quot;: &quot;夏禾比冬宁晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;冬宁&quot;,
+        &quot;夏禾&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 9,
+      &quot;text&quot;: &quot;春岚比冬宁早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;春岚&quot;,
+        &quot;冬宁&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;春岚&quot;,
+      &quot;夏禾&quot;,
+      &quot;秋川&quot;,
+      &quot;冬宁&quot;,
+      &quot;晓舟&quot;,
+      &quot;暮云&quot;,
+      &quot;晴原&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;春岚&quot;,
+        &quot;夏禾&quot;
+      ],
+      [
+        &quot;夏禾&quot;,
+        &quot;暮云&quot;
+      ],
+      [
+        &quot;夏禾&quot;,
+        &quot;晴原&quot;
+      ],
+      [
+        &quot;冬宁&quot;,
+        &quot;秋川&quot;
+      ],
+      [
+        &quot;暮云&quot;,
+        &quot;秋川&quot;
+      ],
+      [
+        &quot;秋川&quot;,
+        &quot;晴原&quot;
+      ],
+      [
+        &quot;晓舟&quot;,
+        &quot;晴原&quot;
+      ],
+      [
+        &quot;冬宁&quot;,
+        &quot;夏禾&quot;
+      ],
+      [
+        &quot;春岚&quot;,
+        &quot;冬宁&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从早到晚&quot;,
+    &quot;original_order_basis&quot;: &quot;从早到晚&quot;,
+    &quot;direction_flipped&quot;: false
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为春岚、夏禾、秋川、冬宁、晓舟、暮云、晴原，它们的到达时间互不相同。条件：春岚比夏禾早到；夏禾比暮云早到；夏禾比晴原早到；秋川比冬宁晚到；秋川比暮云晚到；秋川比晴原早到；晓舟比晴原晚到；夏禾比冬宁晚到；春岚比冬宁早到。按从早到晚排列，排在第6位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="answered"><td>fresh_005</td>
+<td>已返回答案</td><td>无法确定</td>
+<td>无法确定</td><td>全部直接条件通过检查<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [],
+  &quot;extra_relations&quot;: []
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从高到低&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: 2,
+    &quot;target_pair&quot;: null
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;丙杉比丁柏高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;丙杉&quot;,
+        &quot;丁柏&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;戊槐比己榆高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;戊槐&quot;,
+        &quot;己榆&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;甲松比丙杉高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;甲松&quot;,
+        &quot;丙杉&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;庚枫比己榆矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;己榆&quot;,
+        &quot;庚枫&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;丙杉比乙竹矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;乙竹&quot;,
+        &quot;丙杉&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;戊槐比丁柏矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;丁柏&quot;,
+        &quot;戊槐&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;甲松&quot;,
+      &quot;乙竹&quot;,
+      &quot;丙杉&quot;,
+      &quot;丁柏&quot;,
+      &quot;戊槐&quot;,
+      &quot;己榆&quot;,
+      &quot;庚枫&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;丙杉&quot;,
+        &quot;丁柏&quot;
+      ],
+      [
+        &quot;戊槐&quot;,
+        &quot;己榆&quot;
+      ],
+      [
+        &quot;甲松&quot;,
+        &quot;丙杉&quot;
+      ],
+      [
+        &quot;己榆&quot;,
+        &quot;庚枫&quot;
+      ],
+      [
+        &quot;乙竹&quot;,
+        &quot;丙杉&quot;
+      ],
+      [
+        &quot;丁柏&quot;,
+        &quot;戊槐&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从高到低&quot;,
+    &quot;original_order_basis&quot;: &quot;从高到低&quot;,
+    &quot;direction_flipped&quot;: false
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为甲松、乙竹、丙杉、丁柏、戊槐、己榆、庚枫，它们的高度互不相同。条件：丙杉比丁柏高；戊槐比己榆高；甲松比丙杉高；庚枫比己榆矮；丙杉比乙竹矮；戊槐比丁柏矮。按从高到低排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="answered"><td>fresh_008</td>
+<td>已返回答案</td><td>无法确定</td>
+<td>无法确定</td><td>全部直接条件通过检查<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [],
+  &quot;extra_relations&quot;: []
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从高到低&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: null,
+    &quot;target_pair&quot;: [
+      &quot;林二&quot;,
+      &quot;林三&quot;
+    ]
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;林五比林六高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;林五&quot;,
+        &quot;林六&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;林三比林五高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;林三&quot;,
+        &quot;林五&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;林六比林四矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;林四&quot;,
+        &quot;林六&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;林一比林四高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;林一&quot;,
+        &quot;林四&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;林七比林六矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;林六&quot;,
+        &quot;林七&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;林四比林二矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;林二&quot;,
+        &quot;林四&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;林一&quot;,
+      &quot;林二&quot;,
+      &quot;林三&quot;,
+      &quot;林四&quot;,
+      &quot;林五&quot;,
+      &quot;林六&quot;,
+      &quot;林七&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;林五&quot;,
+        &quot;林六&quot;
+      ],
+      [
+        &quot;林三&quot;,
+        &quot;林五&quot;
+      ],
+      [
+        &quot;林四&quot;,
+        &quot;林六&quot;
+      ],
+      [
+        &quot;林一&quot;,
+        &quot;林四&quot;
+      ],
+      [
+        &quot;林六&quot;,
+        &quot;林七&quot;
+      ],
+      [
+        &quot;林二&quot;,
+        &quot;林四&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从高到低&quot;,
+    &quot;original_order_basis&quot;: &quot;从矮到高&quot;,
+    &quot;direction_flipped&quot;: true
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为林一、林二、林三、林四、林五、林六、林七，它们的高度互不相同。条件：林五比林六高；林三比林五高；林六比林四矮；林一比林四高；林七比林六矮；林四比林二矮。仅比较林二和林三，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="answered"><td>fresh_003</td>
+<td>已返回答案</td><td>银盒</td>
+<td>银盒</td><td>全部直接条件通过检查<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [],
+  &quot;extra_relations&quot;: []
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从重到轻&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: null,
+    &quot;target_pair&quot;: [
+      &quot;银盒&quot;,
+      &quot;铁盒&quot;
+    ]
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;铁盒比石盒重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;铁盒&quot;,
+        &quot;石盒&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;银盒比铜盒重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;银盒&quot;,
+        &quot;铜盒&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;铁盒比铜盒轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;铜盒&quot;,
+        &quot;铁盒&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;布盒比纸盒轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;纸盒&quot;,
+        &quot;布盒&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;木盒比纸盒重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;木盒&quot;,
+        &quot;纸盒&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;石盒比布盒轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;布盒&quot;,
+        &quot;石盒&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;银盒&quot;,
+      &quot;铜盒&quot;,
+      &quot;铁盒&quot;,
+      &quot;木盒&quot;,
+      &quot;纸盒&quot;,
+      &quot;布盒&quot;,
+      &quot;石盒&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;铁盒&quot;,
+        &quot;石盒&quot;
+      ],
+      [
+        &quot;银盒&quot;,
+        &quot;铜盒&quot;
+      ],
+      [
+        &quot;铜盒&quot;,
+        &quot;铁盒&quot;
+      ],
+      [
+        &quot;纸盒&quot;,
+        &quot;布盒&quot;
+      ],
+      [
+        &quot;木盒&quot;,
+        &quot;纸盒&quot;
+      ],
+      [
+        &quot;布盒&quot;,
+        &quot;石盒&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从重到轻&quot;,
+    &quot;original_order_basis&quot;: &quot;从重到轻&quot;,
+    &quot;direction_flipped&quot;: false
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为银盒、铜盒、铁盒、木盒、纸盒、布盒、石盒，它们的重量互不相同。条件：铁盒比石盒重；银盒比铜盒重；铁盒比铜盒轻；布盒比纸盒轻；木盒比纸盒重；石盒比布盒轻。仅比较银盒和铁盒，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="needs_review"><td>fresh_010</td>
+<td>待人工复核</td><td>—</td>
+<td>条件矛盾</td><td>直接关系有遗漏、增加或方向错误<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [
+    {
+      &quot;code&quot;: &quot;DirectRelationMismatch&quot;
+    }
+  ],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [
+    [
+      &quot;墨松&quot;,
+      &quot;墨竹&quot;
+    ],
+    [
+      &quot;墨槐&quot;,
+      &quot;墨榆&quot;
+    ],
+    [
+      &quot;墨竹&quot;,
+      &quot;墨杉&quot;
+    ]
+  ],
+  &quot;extra_relations&quot;: [
+    [
+      &quot;墨杉&quot;,
+      &quot;墨竹&quot;
+    ],
+    [
+      &quot;墨榆&quot;,
+      &quot;墨槐&quot;
+    ],
+    [
+      &quot;墨竹&quot;,
+      &quot;墨松&quot;
+    ]
+  ]
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从高到低&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: null,
+    &quot;target_pair&quot;: [
+      &quot;墨松&quot;,
+      &quot;墨杉&quot;
+    ]
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;墨杉比墨竹矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;墨竹&quot;,
+        &quot;墨杉&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;墨榆比墨槐高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;墨榆&quot;,
+        &quot;墨槐&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;墨杉比墨柏高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;墨杉&quot;,
+        &quot;墨柏&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;墨松比墨竹高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;墨松&quot;,
+        &quot;墨竹&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;墨榆比墨槐矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;墨槐&quot;,
+        &quot;墨榆&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;墨枫比墨榆矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;墨榆&quot;,
+        &quot;墨枫&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;墨松&quot;,
+      &quot;墨竹&quot;,
+      &quot;墨杉&quot;,
+      &quot;墨柏&quot;,
+      &quot;墨槐&quot;,
+      &quot;墨榆&quot;,
+      &quot;墨枫&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;墨杉&quot;,
+        &quot;墨竹&quot;
+      ],
+      [
+        &quot;墨榆&quot;,
+        &quot;墨槐&quot;
+      ],
+      [
+        &quot;墨杉&quot;,
+        &quot;墨柏&quot;
+      ],
+      [
+        &quot;墨竹&quot;,
+        &quot;墨松&quot;
+      ],
+      [
+        &quot;墨榆&quot;,
+        &quot;墨槐&quot;
+      ],
+      [
+        &quot;墨榆&quot;,
+        &quot;墨枫&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从高到低&quot;,
+    &quot;original_order_basis&quot;: &quot;从矮到高&quot;,
+    &quot;direction_flipped&quot;: true
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为墨松、墨竹、墨杉、墨柏、墨槐、墨榆、墨枫，它们的高度互不相同。条件：墨杉比墨竹矮；墨榆比墨槐高；墨杉比墨柏高；墨松比墨竹高；墨榆比墨槐矮；墨枫比墨榆矮。仅比较墨松和墨杉，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="answered"><td>fresh_006</td>
+<td>已返回答案</td><td>无法确定</td>
+<td>无法确定</td><td>全部直接条件通过检查<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [],
+  &quot;extra_relations&quot;: []
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从重到轻&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: null,
+    &quot;target_pair&quot;: [
+      &quot;橙匣&quot;,
+      &quot;金匣&quot;
+    ]
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;靛匣比紫匣重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;靛匣&quot;,
+        &quot;紫匣&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;翠匣比金匣轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;金匣&quot;,
+        &quot;翠匣&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;橙匣比翠匣重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;橙匣&quot;,
+        &quot;翠匣&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;翠匣比蓝匣重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;翠匣&quot;,
+        &quot;蓝匣&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;赤匣比橙匣重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;赤匣&quot;,
+        &quot;橙匣&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;金匣比赤匣轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;赤匣&quot;,
+        &quot;金匣&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 7,
+      &quot;text&quot;: &quot;靛匣比蓝匣轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;蓝匣&quot;,
+        &quot;靛匣&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;赤匣&quot;,
+      &quot;橙匣&quot;,
+      &quot;金匣&quot;,
+      &quot;翠匣&quot;,
+      &quot;蓝匣&quot;,
+      &quot;靛匣&quot;,
+      &quot;紫匣&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;靛匣&quot;,
+        &quot;紫匣&quot;
+      ],
+      [
+        &quot;金匣&quot;,
+        &quot;翠匣&quot;
+      ],
+      [
+        &quot;橙匣&quot;,
+        &quot;翠匣&quot;
+      ],
+      [
+        &quot;翠匣&quot;,
+        &quot;蓝匣&quot;
+      ],
+      [
+        &quot;赤匣&quot;,
+        &quot;橙匣&quot;
+      ],
+      [
+        &quot;赤匣&quot;,
+        &quot;金匣&quot;
+      ],
+      [
+        &quot;蓝匣&quot;,
+        &quot;靛匣&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从重到轻&quot;,
+    &quot;original_order_basis&quot;: &quot;从重到轻&quot;,
+    &quot;direction_flipped&quot;: false
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为赤匣、橙匣、金匣、翠匣、蓝匣、靛匣、紫匣，它们的重量互不相同。条件：靛匣比紫匣重；翠匣比金匣轻；橙匣比翠匣重；翠匣比蓝匣重；赤匣比橙匣重；金匣比赤匣轻；靛匣比蓝匣轻。仅比较橙匣和金匣，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="answered"><td>fresh_007</td>
+<td>已返回答案</td><td>无法确定</td>
+<td>无法确定</td><td>全部直接条件通过检查<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [],
+  &quot;extra_relations&quot;: []
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从早到晚&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: 4,
+    &quot;target_pair&quot;: null
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;湖月比江川晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;江川&quot;,
+        &quot;湖月&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;雨岚比溪舟晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;溪舟&quot;,
+        &quot;雨岚&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;海宁比江川早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;海宁&quot;,
+        &quot;江川&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;雪原比雨岚晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;雨岚&quot;,
+        &quot;雪原&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;泉禾比溪舟早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;泉禾&quot;,
+        &quot;溪舟&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;湖月比雪原早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;湖月&quot;,
+        &quot;雪原&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;海宁&quot;,
+      &quot;江川&quot;,
+      &quot;湖月&quot;,
+      &quot;泉禾&quot;,
+      &quot;溪舟&quot;,
+      &quot;雨岚&quot;,
+      &quot;雪原&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;江川&quot;,
+        &quot;湖月&quot;
+      ],
+      [
+        &quot;溪舟&quot;,
+        &quot;雨岚&quot;
+      ],
+      [
+        &quot;海宁&quot;,
+        &quot;江川&quot;
+      ],
+      [
+        &quot;雨岚&quot;,
+        &quot;雪原&quot;
+      ],
+      [
+        &quot;泉禾&quot;,
+        &quot;溪舟&quot;
+      ],
+      [
+        &quot;湖月&quot;,
+        &quot;雪原&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从早到晚&quot;,
+    &quot;original_order_basis&quot;: &quot;从早到晚&quot;,
+    &quot;direction_flipped&quot;: false
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为海宁、江川、湖月、泉禾、溪舟、雨岚、雪原，它们的到达时间互不相同。条件：湖月比江川晚到；雨岚比溪舟晚到；海宁比江川早到；雪原比雨岚晚到；泉禾比溪舟早到；湖月比雪原早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="answered"><td>fresh_009</td>
+<td>已返回答案</td><td>条件矛盾</td>
+<td>条件矛盾</td><td>全部直接条件通过检查<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [],
+  &quot;extra_relations&quot;: []
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从早到晚&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: 4,
+    &quot;target_pair&quot;: null
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;晓安比晓宁早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;晓安&quot;,
+        &quot;晓宁&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;晓岚比晓原早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;晓岚&quot;,
+        &quot;晓原&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;晓禾比晓宁晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;晓宁&quot;,
+        &quot;晓禾&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;晓岚比晓舟晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;晓舟&quot;,
+        &quot;晓岚&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;晓禾比晓安早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;晓禾&quot;,
+        &quot;晓安&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;晓川比晓禾晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;晓禾&quot;,
+        &quot;晓川&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 7,
+      &quot;text&quot;: &quot;晓川比晓舟早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;晓川&quot;,
+        &quot;晓舟&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;晓安&quot;,
+      &quot;晓宁&quot;,
+      &quot;晓禾&quot;,
+      &quot;晓川&quot;,
+      &quot;晓舟&quot;,
+      &quot;晓岚&quot;,
+      &quot;晓原&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;晓安&quot;,
+        &quot;晓宁&quot;
+      ],
+      [
+        &quot;晓岚&quot;,
+        &quot;晓原&quot;
+      ],
+      [
+        &quot;晓宁&quot;,
+        &quot;晓禾&quot;
+      ],
+      [
+        &quot;晓舟&quot;,
+        &quot;晓岚&quot;
+      ],
+      [
+        &quot;晓禾&quot;,
+        &quot;晓安&quot;
+      ],
+      [
+        &quot;晓禾&quot;,
+        &quot;晓川&quot;
+      ],
+      [
+        &quot;晓川&quot;,
+        &quot;晓舟&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从早到晚&quot;,
+    &quot;original_order_basis&quot;: &quot;从早到晚&quot;,
+    &quot;direction_flipped&quot;: false
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为晓安、晓宁、晓禾、晓川、晓舟、晓岚、晓原，它们的到达时间互不相同。条件：晓安比晓宁早到；晓岚比晓原早到；晓禾比晓宁晚到；晓岚比晓舟晚到；晓禾比晓安早到；晓川比晓禾晚到；晓川比晓舟早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="needs_review"><td>fresh_002</td>
+<td>待人工复核</td><td>—</td>
+<td>阿安</td><td>直接关系有遗漏、增加或方向错误<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [
+    {
+      &quot;code&quot;: &quot;DirectRelationMismatch&quot;
+    }
+  ],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [
+    [
+      &quot;阿晴&quot;,
+      &quot;阿安&quot;
+    ]
+  ],
+  &quot;extra_relations&quot;: [
+    [
+      &quot;阿安&quot;,
+      &quot;阿晴&quot;
+    ]
+  ]
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从高到低&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: 5,
+    &quot;target_pair&quot;: null
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;阿沐比阿锦矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;阿锦&quot;,
+        &quot;阿沐&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;阿悠比阿沐高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;阿悠&quot;,
+        &quot;阿沐&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;阿沐比阿晴高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;阿沐&quot;,
+        &quot;阿晴&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;阿安比阿启高&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;阿安&quot;,
+        &quot;阿启&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;阿澈比阿启矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;阿启&quot;,
+        &quot;阿澈&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;阿安比阿晴矮&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;阿晴&quot;,
+        &quot;阿安&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;阿悠&quot;,
+      &quot;阿锦&quot;,
+      &quot;阿沐&quot;,
+      &quot;阿晴&quot;,
+      &quot;阿安&quot;,
+      &quot;阿启&quot;,
+      &quot;阿澈&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;阿锦&quot;,
+        &quot;阿沐&quot;
+      ],
+      [
+        &quot;阿悠&quot;,
+        &quot;阿沐&quot;
+      ],
+      [
+        &quot;阿沐&quot;,
+        &quot;阿晴&quot;
+      ],
+      [
+        &quot;阿安&quot;,
+        &quot;阿启&quot;
+      ],
+      [
+        &quot;阿启&quot;,
+        &quot;阿澈&quot;
+      ],
+      [
+        &quot;阿安&quot;,
+        &quot;阿晴&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从高到低&quot;,
+    &quot;original_order_basis&quot;: &quot;从高到低&quot;,
+    &quot;direction_flipped&quot;: false
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为阿悠、阿锦、阿沐、阿晴、阿安、阿启、阿澈，它们的高度互不相同。条件：阿沐比阿锦矮；阿悠比阿沐高；阿沐比阿晴高；阿安比阿启高；阿澈比阿启矮；阿安比阿晴矮。按从高到低排列，排在第5位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="answered"><td>fresh_012</td>
+<td>已返回答案</td><td>条件矛盾</td>
+<td>条件矛盾</td><td>全部直接条件通过检查<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [],
+  &quot;extra_relations&quot;: []
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从重到轻&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: null,
+    &quot;target_pair&quot;: [
+      &quot;南箱&quot;,
+      &quot;北箱&quot;
+    ]
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;东箱比北箱轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;北箱&quot;,
+        &quot;东箱&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;北箱比上箱重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;北箱&quot;,
+        &quot;上箱&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;东箱比下箱轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;下箱&quot;,
+        &quot;东箱&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;下箱比上箱轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;上箱&quot;,
+        &quot;下箱&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;中箱比上箱重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;中箱&quot;,
+        &quot;上箱&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;东箱比西箱重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;东箱&quot;,
+        &quot;西箱&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 7,
+      &quot;text&quot;: &quot;南箱比北箱重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;南箱&quot;,
+        &quot;北箱&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 8,
+      &quot;text&quot;: &quot;中箱比西箱轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;西箱&quot;,
+        &quot;中箱&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;南箱&quot;,
+      &quot;北箱&quot;,
+      &quot;东箱&quot;,
+      &quot;西箱&quot;,
+      &quot;中箱&quot;,
+      &quot;上箱&quot;,
+      &quot;下箱&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;北箱&quot;,
+        &quot;东箱&quot;
+      ],
+      [
+        &quot;北箱&quot;,
+        &quot;上箱&quot;
+      ],
+      [
+        &quot;下箱&quot;,
+        &quot;东箱&quot;
+      ],
+      [
+        &quot;上箱&quot;,
+        &quot;下箱&quot;
+      ],
+      [
+        &quot;中箱&quot;,
+        &quot;上箱&quot;
+      ],
+      [
+        &quot;东箱&quot;,
+        &quot;西箱&quot;
+      ],
+      [
+        &quot;南箱&quot;,
+        &quot;北箱&quot;
+      ],
+      [
+        &quot;西箱&quot;,
+        &quot;中箱&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从重到轻&quot;,
+    &quot;original_order_basis&quot;: &quot;从轻到重&quot;,
+    &quot;direction_flipped&quot;: true
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为南箱、北箱、东箱、西箱、中箱、上箱、下箱，它们的重量互不相同。条件：东箱比北箱轻；北箱比上箱重；东箱比下箱轻；下箱比上箱轻；中箱比上箱重；东箱比西箱重；南箱比北箱重；中箱比西箱轻。仅比较南箱和北箱，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="needs_review"><td>fresh_001</td>
+<td>待人工复核</td><td>—</td>
+<td>远舟</td><td>直接关系有遗漏、增加或方向错误<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [
+    {
+      &quot;code&quot;: &quot;DirectRelationMismatch&quot;
+    }
+  ],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [
+    [
+      &quot;南溪&quot;,
+      &quot;北岚&quot;
+    ],
+    [
+      &quot;白川&quot;,
+      &quot;远舟&quot;
+    ]
+  ],
+  &quot;extra_relations&quot;: [
+    [
+      &quot;北岚&quot;,
+      &quot;南溪&quot;
+    ],
+    [
+      &quot;远舟&quot;,
+      &quot;白川&quot;
+    ]
+  ]
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从早到晚&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: 3,
+    &quot;target_pair&quot;: null
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;远舟比星野早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;远舟&quot;,
+        &quot;星野&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;南溪比远舟晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;远舟&quot;,
+        &quot;南溪&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;青禾比白川早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;青禾&quot;,
+        &quot;白川&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;远舟比白川晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;白川&quot;,
+        &quot;远舟&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;星野比北岚早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;星野&quot;,
+        &quot;北岚&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;北岚比南溪晚到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;南溪&quot;,
+        &quot;北岚&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 7,
+      &quot;text&quot;: &quot;北岚比秋原早到&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;北岚&quot;,
+        &quot;秋原&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;青禾&quot;,
+      &quot;白川&quot;,
+      &quot;远舟&quot;,
+      &quot;星野&quot;,
+      &quot;南溪&quot;,
+      &quot;北岚&quot;,
+      &quot;秋原&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;远舟&quot;,
+        &quot;星野&quot;
+      ],
+      [
+        &quot;远舟&quot;,
+        &quot;南溪&quot;
+      ],
+      [
+        &quot;青禾&quot;,
+        &quot;白川&quot;
+      ],
+      [
+        &quot;远舟&quot;,
+        &quot;白川&quot;
+      ],
+      [
+        &quot;星野&quot;,
+        &quot;北岚&quot;
+      ],
+      [
+        &quot;北岚&quot;,
+        &quot;南溪&quot;
+      ],
+      [
+        &quot;北岚&quot;,
+        &quot;秋原&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从早到晚&quot;,
+    &quot;original_order_basis&quot;: &quot;从早到晚&quot;,
+    &quot;direction_flipped&quot;: false
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为青禾、白川、远舟、星野、南溪、北岚、秋原，它们的到达时间互不相同。条件：远舟比星野早到；南溪比远舟晚到；青禾比白川早到；远舟比白川晚到；星野比北岚早到；北岚比南溪晚到；北岚比秋原早到。按从早到晚排列，排在第3位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr><tr data-status="needs_review"><td>fresh_011</td>
+<td>待人工复核</td><td>—</td>
+<td>条件矛盾</td><td>直接关系有遗漏、增加或方向错误<details><summary>查看缺失或多出的关系</summary><pre>{
+  &quot;issues&quot;: [
+    {
+      &quot;code&quot;: &quot;DirectRelationMismatch&quot;
+    }
+  ],
+  &quot;missing_objects&quot;: [],
+  &quot;extra_objects&quot;: [],
+  &quot;missing_relations&quot;: [
+    [
+      &quot;七号包&quot;,
+      &quot;二号包&quot;
+    ],
+    [
+      &quot;三号包&quot;,
+      &quot;五号包&quot;
+    ],
+    [
+      &quot;四号包&quot;,
+      &quot;六号包&quot;
+    ]
+  ],
+  &quot;extra_relations&quot;: [
+    [
+      &quot;二号包&quot;,
+      &quot;七号包&quot;
+    ],
+    [
+      &quot;五号包&quot;,
+      &quot;三号包&quot;
+    ],
+    [
+      &quot;六号包&quot;,
+      &quot;四号包&quot;
+    ]
+  ]
+}</pre></details>
+<details><summary>逐条条件与模型提取结果</summary><pre>{
+  &quot;order_basis&quot;: &quot;从重到轻&quot;,
+  &quot;query&quot;: {
+    &quot;target_position&quot;: 7,
+    &quot;target_pair&quot;: null
+  },
+  &quot;source_conditions&quot;: [
+    {
+      &quot;condition_index&quot;: 1,
+      &quot;text&quot;: &quot;五号包比三号包轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;三号包&quot;,
+        &quot;五号包&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 2,
+      &quot;text&quot;: &quot;二号包比七号包轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;七号包&quot;,
+        &quot;二号包&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 3,
+      &quot;text&quot;: &quot;五号包比七号包重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;五号包&quot;,
+        &quot;七号包&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 4,
+      &quot;text&quot;: &quot;二号包比四号包重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;二号包&quot;,
+        &quot;四号包&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 5,
+      &quot;text&quot;: &quot;六号包比一号包重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;六号包&quot;,
+        &quot;一号包&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 6,
+      &quot;text&quot;: &quot;一号包比三号包重&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;一号包&quot;,
+        &quot;三号包&quot;
+      ]
+    },
+    {
+      &quot;condition_index&quot;: 7,
+      &quot;text&quot;: &quot;六号包比四号包轻&quot;,
+      &quot;normalized_relation&quot;: [
+        &quot;四号包&quot;,
+        &quot;六号包&quot;
+      ]
+    }
+  ],
+  &quot;normalized_model&quot;: {
+    &quot;objects&quot;: [
+      &quot;一号包&quot;,
+      &quot;二号包&quot;,
+      &quot;三号包&quot;,
+      &quot;四号包&quot;,
+      &quot;五号包&quot;,
+      &quot;六号包&quot;,
+      &quot;七号包&quot;
+    ],
+    &quot;relations&quot;: [
+      [
+        &quot;五号包&quot;,
+        &quot;三号包&quot;
+      ],
+      [
+        &quot;二号包&quot;,
+        &quot;七号包&quot;
+      ],
+      [
+        &quot;五号包&quot;,
+        &quot;七号包&quot;
+      ],
+      [
+        &quot;二号包&quot;,
+        &quot;四号包&quot;
+      ],
+      [
+        &quot;六号包&quot;,
+        &quot;一号包&quot;
+      ],
+      [
+        &quot;一号包&quot;,
+        &quot;三号包&quot;
+      ],
+      [
+        &quot;六号包&quot;,
+        &quot;四号包&quot;
+      ]
+    ],
+    &quot;order_basis&quot;: &quot;从重到轻&quot;,
+    &quot;original_order_basis&quot;: &quot;从重到轻&quot;,
+    &quot;direction_flipped&quot;: false
+  }
+}</pre></details>
+<details><summary>查看题面</summary>对象为一号包、二号包、三号包、四号包、五号包、六号包、七号包，它们的重量互不相同。条件：五号包比三号包轻；二号包比七号包轻；五号包比七号包重；二号包比四号包重；六号包比一号包重；一号包比三号包重；六号包比四号包轻。按从重到轻排列，排在第7位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。</details></td></tr></tbody></table></div><footer>仅固定题式的离线开发回放；解析所有题面条件后检查模型关系覆盖。人工复核题不计答对。只覆盖本项目声明、比较句与查询语法，不是通用文本理解或模型提取准确率提升。</footer></main><script>document.getElementById("status").addEventListener("change",function(){for(const row of document.querySelectorAll("tbody tr")){row.hidden=!!this.value&&row.dataset.status!==this.value;}});</script></html>

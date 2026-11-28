@@ -1,0 +1,2153 @@
+{
+  "guard_version": "fixed-template-extraction-guard-v1",
+  "source_run_id": "20261128_154121_684695_a105767a",
+  "run_type": "offline_guarded_replay",
+  "total": 12,
+  "original_model_correct": 4,
+  "answered": 7,
+  "needs_review": 5,
+  "correct": 7,
+  "coverage": 0.5833333333333334,
+  "correct_over_all": 0.5833333333333334,
+  "accuracy_on_answered": 1.0,
+  "cases": [
+    {
+      "status": "needs_review",
+      "answer": null,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "needs_review",
+        "issues": [
+          {
+            "code": "DirectRelationMismatch"
+          }
+        ],
+        "source": {
+          "objects": [
+            "春岚",
+            "夏禾",
+            "秋川",
+            "冬宁",
+            "晓舟",
+            "暮云",
+            "晴原"
+          ],
+          "relations": [
+            [
+              "春岚",
+              "夏禾"
+            ],
+            [
+              "夏禾",
+              "暮云"
+            ],
+            [
+              "夏禾",
+              "晴原"
+            ],
+            [
+              "冬宁",
+              "秋川"
+            ],
+            [
+              "暮云",
+              "秋川"
+            ],
+            [
+              "秋川",
+              "晴原"
+            ],
+            [
+              "晴原",
+              "晓舟"
+            ],
+            [
+              "冬宁",
+              "夏禾"
+            ],
+            [
+              "春岚",
+              "冬宁"
+            ]
+          ],
+          "order_basis": "从早到晚",
+          "dimension": "arrival",
+          "query": {
+            "target_position": 6,
+            "target_pair": null
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "春岚比夏禾早到",
+              "normalized_relation": [
+                "春岚",
+                "夏禾"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "夏禾比暮云早到",
+              "normalized_relation": [
+                "夏禾",
+                "暮云"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "夏禾比晴原早到",
+              "normalized_relation": [
+                "夏禾",
+                "晴原"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "秋川比冬宁晚到",
+              "normalized_relation": [
+                "冬宁",
+                "秋川"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "秋川比暮云晚到",
+              "normalized_relation": [
+                "暮云",
+                "秋川"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "秋川比晴原早到",
+              "normalized_relation": [
+                "秋川",
+                "晴原"
+              ]
+            },
+            {
+              "condition_index": 7,
+              "text": "晓舟比晴原晚到",
+              "normalized_relation": [
+                "晴原",
+                "晓舟"
+              ]
+            },
+            {
+              "condition_index": 8,
+              "text": "夏禾比冬宁晚到",
+              "normalized_relation": [
+                "冬宁",
+                "夏禾"
+              ]
+            },
+            {
+              "condition_index": 9,
+              "text": "春岚比冬宁早到",
+              "normalized_relation": [
+                "春岚",
+                "冬宁"
+              ]
+            }
+          ],
+          "parsed_condition_count": 9
+        },
+        "model": {
+          "objects": [
+            "春岚",
+            "夏禾",
+            "秋川",
+            "冬宁",
+            "晓舟",
+            "暮云",
+            "晴原"
+          ],
+          "relations": [
+            [
+              "春岚",
+              "夏禾"
+            ],
+            [
+              "夏禾",
+              "暮云"
+            ],
+            [
+              "夏禾",
+              "晴原"
+            ],
+            [
+              "冬宁",
+              "秋川"
+            ],
+            [
+              "暮云",
+              "秋川"
+            ],
+            [
+              "秋川",
+              "晴原"
+            ],
+            [
+              "晓舟",
+              "晴原"
+            ],
+            [
+              "冬宁",
+              "夏禾"
+            ],
+            [
+              "春岚",
+              "冬宁"
+            ]
+          ],
+          "order_basis": "从早到晚",
+          "original_order_basis": "从早到晚",
+          "direction_flipped": false
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [
+          [
+            "晴原",
+            "晓舟"
+          ]
+        ],
+        "extra_relations": [
+          [
+            "晓舟",
+            "晴原"
+          ]
+        ]
+      },
+      "id": "fresh_004",
+      "question": "对象为春岚、夏禾、秋川、冬宁、晓舟、暮云、晴原，它们的到达时间互不相同。条件：春岚比夏禾早到；夏禾比暮云早到；夏禾比晴原早到；秋川比冬宁晚到；秋川比暮云晚到；秋川比晴原早到；晓舟比晴原晚到；夏禾比冬宁晚到；春岚比冬宁早到。按从早到晚排列，排在第6位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "晓舟",
+      "expected_answer": "晴原",
+      "original_is_correct": false,
+      "is_correct": false
+    },
+    {
+      "status": "answered",
+      "answer": "无法确定",
+      "possible_answers": [
+        "乙竹",
+        "甲松"
+      ],
+      "valid_order_count": 2,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "validated",
+        "issues": [],
+        "source": {
+          "objects": [
+            "甲松",
+            "乙竹",
+            "丙杉",
+            "丁柏",
+            "戊槐",
+            "己榆",
+            "庚枫"
+          ],
+          "relations": [
+            [
+              "丙杉",
+              "丁柏"
+            ],
+            [
+              "戊槐",
+              "己榆"
+            ],
+            [
+              "甲松",
+              "丙杉"
+            ],
+            [
+              "己榆",
+              "庚枫"
+            ],
+            [
+              "乙竹",
+              "丙杉"
+            ],
+            [
+              "丁柏",
+              "戊槐"
+            ]
+          ],
+          "order_basis": "从高到低",
+          "dimension": "height",
+          "query": {
+            "target_position": 2,
+            "target_pair": null
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "丙杉比丁柏高",
+              "normalized_relation": [
+                "丙杉",
+                "丁柏"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "戊槐比己榆高",
+              "normalized_relation": [
+                "戊槐",
+                "己榆"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "甲松比丙杉高",
+              "normalized_relation": [
+                "甲松",
+                "丙杉"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "庚枫比己榆矮",
+              "normalized_relation": [
+                "己榆",
+                "庚枫"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "丙杉比乙竹矮",
+              "normalized_relation": [
+                "乙竹",
+                "丙杉"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "戊槐比丁柏矮",
+              "normalized_relation": [
+                "丁柏",
+                "戊槐"
+              ]
+            }
+          ],
+          "parsed_condition_count": 6
+        },
+        "model": {
+          "objects": [
+            "甲松",
+            "乙竹",
+            "丙杉",
+            "丁柏",
+            "戊槐",
+            "己榆",
+            "庚枫"
+          ],
+          "relations": [
+            [
+              "丙杉",
+              "丁柏"
+            ],
+            [
+              "戊槐",
+              "己榆"
+            ],
+            [
+              "甲松",
+              "丙杉"
+            ],
+            [
+              "己榆",
+              "庚枫"
+            ],
+            [
+              "乙竹",
+              "丙杉"
+            ],
+            [
+              "丁柏",
+              "戊槐"
+            ]
+          ],
+          "order_basis": "从高到低",
+          "original_order_basis": "从高到低",
+          "direction_flipped": false
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [],
+        "extra_relations": []
+      },
+      "id": "fresh_005",
+      "question": "对象为甲松、乙竹、丙杉、丁柏、戊槐、己榆、庚枫，它们的高度互不相同。条件：丙杉比丁柏高；戊槐比己榆高；甲松比丙杉高；庚枫比己榆矮；丙杉比乙竹矮；戊槐比丁柏矮。按从高到低排列，排在第2位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "无法确定",
+      "expected_answer": "无法确定",
+      "original_is_correct": true,
+      "is_correct": true
+    },
+    {
+      "status": "answered",
+      "answer": "无法确定",
+      "possible_answers": [
+        "林三",
+        "林二"
+      ],
+      "valid_order_count": 20,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "validated",
+        "issues": [],
+        "source": {
+          "objects": [
+            "林一",
+            "林二",
+            "林三",
+            "林四",
+            "林五",
+            "林六",
+            "林七"
+          ],
+          "relations": [
+            [
+              "林五",
+              "林六"
+            ],
+            [
+              "林三",
+              "林五"
+            ],
+            [
+              "林四",
+              "林六"
+            ],
+            [
+              "林一",
+              "林四"
+            ],
+            [
+              "林六",
+              "林七"
+            ],
+            [
+              "林二",
+              "林四"
+            ]
+          ],
+          "order_basis": "从高到低",
+          "dimension": "height",
+          "query": {
+            "target_position": null,
+            "target_pair": [
+              "林二",
+              "林三"
+            ]
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "林五比林六高",
+              "normalized_relation": [
+                "林五",
+                "林六"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "林三比林五高",
+              "normalized_relation": [
+                "林三",
+                "林五"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "林六比林四矮",
+              "normalized_relation": [
+                "林四",
+                "林六"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "林一比林四高",
+              "normalized_relation": [
+                "林一",
+                "林四"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "林七比林六矮",
+              "normalized_relation": [
+                "林六",
+                "林七"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "林四比林二矮",
+              "normalized_relation": [
+                "林二",
+                "林四"
+              ]
+            }
+          ],
+          "parsed_condition_count": 6
+        },
+        "model": {
+          "objects": [
+            "林一",
+            "林二",
+            "林三",
+            "林四",
+            "林五",
+            "林六",
+            "林七"
+          ],
+          "relations": [
+            [
+              "林五",
+              "林六"
+            ],
+            [
+              "林三",
+              "林五"
+            ],
+            [
+              "林四",
+              "林六"
+            ],
+            [
+              "林一",
+              "林四"
+            ],
+            [
+              "林六",
+              "林七"
+            ],
+            [
+              "林二",
+              "林四"
+            ]
+          ],
+          "order_basis": "从高到低",
+          "original_order_basis": "从矮到高",
+          "direction_flipped": true
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [],
+        "extra_relations": []
+      },
+      "id": "fresh_008",
+      "question": "对象为林一、林二、林三、林四、林五、林六、林七，它们的高度互不相同。条件：林五比林六高；林三比林五高；林六比林四矮；林一比林四高；林七比林六矮；林四比林二矮。仅比较林二和林三，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "林三",
+      "expected_answer": "无法确定",
+      "original_is_correct": false,
+      "is_correct": true
+    },
+    {
+      "status": "answered",
+      "answer": "银盒",
+      "possible_answers": [
+        "银盒"
+      ],
+      "valid_order_count": 20,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "validated",
+        "issues": [],
+        "source": {
+          "objects": [
+            "银盒",
+            "铜盒",
+            "铁盒",
+            "木盒",
+            "纸盒",
+            "布盒",
+            "石盒"
+          ],
+          "relations": [
+            [
+              "铁盒",
+              "石盒"
+            ],
+            [
+              "银盒",
+              "铜盒"
+            ],
+            [
+              "铜盒",
+              "铁盒"
+            ],
+            [
+              "纸盒",
+              "布盒"
+            ],
+            [
+              "木盒",
+              "纸盒"
+            ],
+            [
+              "布盒",
+              "石盒"
+            ]
+          ],
+          "order_basis": "从重到轻",
+          "dimension": "weight",
+          "query": {
+            "target_position": null,
+            "target_pair": [
+              "银盒",
+              "铁盒"
+            ]
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "铁盒比石盒重",
+              "normalized_relation": [
+                "铁盒",
+                "石盒"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "银盒比铜盒重",
+              "normalized_relation": [
+                "银盒",
+                "铜盒"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "铁盒比铜盒轻",
+              "normalized_relation": [
+                "铜盒",
+                "铁盒"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "布盒比纸盒轻",
+              "normalized_relation": [
+                "纸盒",
+                "布盒"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "木盒比纸盒重",
+              "normalized_relation": [
+                "木盒",
+                "纸盒"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "石盒比布盒轻",
+              "normalized_relation": [
+                "布盒",
+                "石盒"
+              ]
+            }
+          ],
+          "parsed_condition_count": 6
+        },
+        "model": {
+          "objects": [
+            "银盒",
+            "铜盒",
+            "铁盒",
+            "木盒",
+            "纸盒",
+            "布盒",
+            "石盒"
+          ],
+          "relations": [
+            [
+              "铁盒",
+              "石盒"
+            ],
+            [
+              "银盒",
+              "铜盒"
+            ],
+            [
+              "铜盒",
+              "铁盒"
+            ],
+            [
+              "纸盒",
+              "布盒"
+            ],
+            [
+              "木盒",
+              "纸盒"
+            ],
+            [
+              "布盒",
+              "石盒"
+            ]
+          ],
+          "order_basis": "从重到轻",
+          "original_order_basis": "从重到轻",
+          "direction_flipped": false
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [],
+        "extra_relations": []
+      },
+      "id": "fresh_003",
+      "question": "对象为银盒、铜盒、铁盒、木盒、纸盒、布盒、石盒，它们的重量互不相同。条件：铁盒比石盒重；银盒比铜盒重；铁盒比铜盒轻；布盒比纸盒轻；木盒比纸盒重；石盒比布盒轻。仅比较银盒和铁盒，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "银盒",
+      "expected_answer": "银盒",
+      "original_is_correct": true,
+      "is_correct": true
+    },
+    {
+      "status": "needs_review",
+      "answer": null,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "needs_review",
+        "issues": [
+          {
+            "code": "DirectRelationMismatch"
+          }
+        ],
+        "source": {
+          "objects": [
+            "墨松",
+            "墨竹",
+            "墨杉",
+            "墨柏",
+            "墨槐",
+            "墨榆",
+            "墨枫"
+          ],
+          "relations": [
+            [
+              "墨竹",
+              "墨杉"
+            ],
+            [
+              "墨榆",
+              "墨槐"
+            ],
+            [
+              "墨杉",
+              "墨柏"
+            ],
+            [
+              "墨松",
+              "墨竹"
+            ],
+            [
+              "墨槐",
+              "墨榆"
+            ],
+            [
+              "墨榆",
+              "墨枫"
+            ]
+          ],
+          "order_basis": "从高到低",
+          "dimension": "height",
+          "query": {
+            "target_position": null,
+            "target_pair": [
+              "墨松",
+              "墨杉"
+            ]
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "墨杉比墨竹矮",
+              "normalized_relation": [
+                "墨竹",
+                "墨杉"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "墨榆比墨槐高",
+              "normalized_relation": [
+                "墨榆",
+                "墨槐"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "墨杉比墨柏高",
+              "normalized_relation": [
+                "墨杉",
+                "墨柏"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "墨松比墨竹高",
+              "normalized_relation": [
+                "墨松",
+                "墨竹"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "墨榆比墨槐矮",
+              "normalized_relation": [
+                "墨槐",
+                "墨榆"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "墨枫比墨榆矮",
+              "normalized_relation": [
+                "墨榆",
+                "墨枫"
+              ]
+            }
+          ],
+          "parsed_condition_count": 6
+        },
+        "model": {
+          "objects": [
+            "墨松",
+            "墨竹",
+            "墨杉",
+            "墨柏",
+            "墨槐",
+            "墨榆",
+            "墨枫"
+          ],
+          "relations": [
+            [
+              "墨杉",
+              "墨竹"
+            ],
+            [
+              "墨榆",
+              "墨槐"
+            ],
+            [
+              "墨杉",
+              "墨柏"
+            ],
+            [
+              "墨竹",
+              "墨松"
+            ],
+            [
+              "墨榆",
+              "墨槐"
+            ],
+            [
+              "墨榆",
+              "墨枫"
+            ]
+          ],
+          "order_basis": "从高到低",
+          "original_order_basis": "从矮到高",
+          "direction_flipped": true
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [
+          [
+            "墨松",
+            "墨竹"
+          ],
+          [
+            "墨槐",
+            "墨榆"
+          ],
+          [
+            "墨竹",
+            "墨杉"
+          ]
+        ],
+        "extra_relations": [
+          [
+            "墨杉",
+            "墨竹"
+          ],
+          [
+            "墨榆",
+            "墨槐"
+          ],
+          [
+            "墨竹",
+            "墨松"
+          ]
+        ]
+      },
+      "id": "fresh_010",
+      "question": "对象为墨松、墨竹、墨杉、墨柏、墨槐、墨榆、墨枫，它们的高度互不相同。条件：墨杉比墨竹矮；墨榆比墨槐高；墨杉比墨柏高；墨松比墨竹高；墨榆比墨槐矮；墨枫比墨榆矮。仅比较墨松和墨杉，哪个更高？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "墨松",
+      "expected_answer": "条件矛盾",
+      "original_is_correct": false,
+      "is_correct": false
+    },
+    {
+      "status": "answered",
+      "answer": "无法确定",
+      "possible_answers": [
+        "橙匣",
+        "金匣"
+      ],
+      "valid_order_count": 2,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "validated",
+        "issues": [],
+        "source": {
+          "objects": [
+            "赤匣",
+            "橙匣",
+            "金匣",
+            "翠匣",
+            "蓝匣",
+            "靛匣",
+            "紫匣"
+          ],
+          "relations": [
+            [
+              "靛匣",
+              "紫匣"
+            ],
+            [
+              "金匣",
+              "翠匣"
+            ],
+            [
+              "橙匣",
+              "翠匣"
+            ],
+            [
+              "翠匣",
+              "蓝匣"
+            ],
+            [
+              "赤匣",
+              "橙匣"
+            ],
+            [
+              "赤匣",
+              "金匣"
+            ],
+            [
+              "蓝匣",
+              "靛匣"
+            ]
+          ],
+          "order_basis": "从重到轻",
+          "dimension": "weight",
+          "query": {
+            "target_position": null,
+            "target_pair": [
+              "橙匣",
+              "金匣"
+            ]
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "靛匣比紫匣重",
+              "normalized_relation": [
+                "靛匣",
+                "紫匣"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "翠匣比金匣轻",
+              "normalized_relation": [
+                "金匣",
+                "翠匣"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "橙匣比翠匣重",
+              "normalized_relation": [
+                "橙匣",
+                "翠匣"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "翠匣比蓝匣重",
+              "normalized_relation": [
+                "翠匣",
+                "蓝匣"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "赤匣比橙匣重",
+              "normalized_relation": [
+                "赤匣",
+                "橙匣"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "金匣比赤匣轻",
+              "normalized_relation": [
+                "赤匣",
+                "金匣"
+              ]
+            },
+            {
+              "condition_index": 7,
+              "text": "靛匣比蓝匣轻",
+              "normalized_relation": [
+                "蓝匣",
+                "靛匣"
+              ]
+            }
+          ],
+          "parsed_condition_count": 7
+        },
+        "model": {
+          "objects": [
+            "赤匣",
+            "橙匣",
+            "金匣",
+            "翠匣",
+            "蓝匣",
+            "靛匣",
+            "紫匣"
+          ],
+          "relations": [
+            [
+              "靛匣",
+              "紫匣"
+            ],
+            [
+              "金匣",
+              "翠匣"
+            ],
+            [
+              "橙匣",
+              "翠匣"
+            ],
+            [
+              "翠匣",
+              "蓝匣"
+            ],
+            [
+              "赤匣",
+              "橙匣"
+            ],
+            [
+              "赤匣",
+              "金匣"
+            ],
+            [
+              "蓝匣",
+              "靛匣"
+            ]
+          ],
+          "order_basis": "从重到轻",
+          "original_order_basis": "从重到轻",
+          "direction_flipped": false
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [],
+        "extra_relations": []
+      },
+      "id": "fresh_006",
+      "question": "对象为赤匣、橙匣、金匣、翠匣、蓝匣、靛匣、紫匣，它们的重量互不相同。条件：靛匣比紫匣重；翠匣比金匣轻；橙匣比翠匣重；翠匣比蓝匣重；赤匣比橙匣重；金匣比赤匣轻；靛匣比蓝匣轻。仅比较橙匣和金匣，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "橙匣",
+      "expected_answer": "无法确定",
+      "original_is_correct": false,
+      "is_correct": true
+    },
+    {
+      "status": "answered",
+      "answer": "无法确定",
+      "possible_answers": [
+        "江川",
+        "泉禾",
+        "海宁",
+        "湖月",
+        "溪舟",
+        "雨岚"
+      ],
+      "valid_order_count": 20,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "validated",
+        "issues": [],
+        "source": {
+          "objects": [
+            "海宁",
+            "江川",
+            "湖月",
+            "泉禾",
+            "溪舟",
+            "雨岚",
+            "雪原"
+          ],
+          "relations": [
+            [
+              "江川",
+              "湖月"
+            ],
+            [
+              "溪舟",
+              "雨岚"
+            ],
+            [
+              "海宁",
+              "江川"
+            ],
+            [
+              "雨岚",
+              "雪原"
+            ],
+            [
+              "泉禾",
+              "溪舟"
+            ],
+            [
+              "湖月",
+              "雪原"
+            ]
+          ],
+          "order_basis": "从早到晚",
+          "dimension": "arrival",
+          "query": {
+            "target_position": 4,
+            "target_pair": null
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "湖月比江川晚到",
+              "normalized_relation": [
+                "江川",
+                "湖月"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "雨岚比溪舟晚到",
+              "normalized_relation": [
+                "溪舟",
+                "雨岚"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "海宁比江川早到",
+              "normalized_relation": [
+                "海宁",
+                "江川"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "雪原比雨岚晚到",
+              "normalized_relation": [
+                "雨岚",
+                "雪原"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "泉禾比溪舟早到",
+              "normalized_relation": [
+                "泉禾",
+                "溪舟"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "湖月比雪原早到",
+              "normalized_relation": [
+                "湖月",
+                "雪原"
+              ]
+            }
+          ],
+          "parsed_condition_count": 6
+        },
+        "model": {
+          "objects": [
+            "海宁",
+            "江川",
+            "湖月",
+            "泉禾",
+            "溪舟",
+            "雨岚",
+            "雪原"
+          ],
+          "relations": [
+            [
+              "江川",
+              "湖月"
+            ],
+            [
+              "溪舟",
+              "雨岚"
+            ],
+            [
+              "海宁",
+              "江川"
+            ],
+            [
+              "雨岚",
+              "雪原"
+            ],
+            [
+              "泉禾",
+              "溪舟"
+            ],
+            [
+              "湖月",
+              "雪原"
+            ]
+          ],
+          "order_basis": "从早到晚",
+          "original_order_basis": "从早到晚",
+          "direction_flipped": false
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [],
+        "extra_relations": []
+      },
+      "id": "fresh_007",
+      "question": "对象为海宁、江川、湖月、泉禾、溪舟、雨岚、雪原，它们的到达时间互不相同。条件：湖月比江川晚到；雨岚比溪舟晚到；海宁比江川早到；雪原比雨岚晚到；泉禾比溪舟早到；湖月比雪原早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "无法确定",
+      "expected_answer": "无法确定",
+      "original_is_correct": true,
+      "is_correct": true
+    },
+    {
+      "status": "answered",
+      "answer": "条件矛盾",
+      "possible_answers": [],
+      "valid_order_count": 0,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "validated",
+        "issues": [],
+        "source": {
+          "objects": [
+            "晓安",
+            "晓宁",
+            "晓禾",
+            "晓川",
+            "晓舟",
+            "晓岚",
+            "晓原"
+          ],
+          "relations": [
+            [
+              "晓安",
+              "晓宁"
+            ],
+            [
+              "晓岚",
+              "晓原"
+            ],
+            [
+              "晓宁",
+              "晓禾"
+            ],
+            [
+              "晓舟",
+              "晓岚"
+            ],
+            [
+              "晓禾",
+              "晓安"
+            ],
+            [
+              "晓禾",
+              "晓川"
+            ],
+            [
+              "晓川",
+              "晓舟"
+            ]
+          ],
+          "order_basis": "从早到晚",
+          "dimension": "arrival",
+          "query": {
+            "target_position": 4,
+            "target_pair": null
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "晓安比晓宁早到",
+              "normalized_relation": [
+                "晓安",
+                "晓宁"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "晓岚比晓原早到",
+              "normalized_relation": [
+                "晓岚",
+                "晓原"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "晓禾比晓宁晚到",
+              "normalized_relation": [
+                "晓宁",
+                "晓禾"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "晓岚比晓舟晚到",
+              "normalized_relation": [
+                "晓舟",
+                "晓岚"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "晓禾比晓安早到",
+              "normalized_relation": [
+                "晓禾",
+                "晓安"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "晓川比晓禾晚到",
+              "normalized_relation": [
+                "晓禾",
+                "晓川"
+              ]
+            },
+            {
+              "condition_index": 7,
+              "text": "晓川比晓舟早到",
+              "normalized_relation": [
+                "晓川",
+                "晓舟"
+              ]
+            }
+          ],
+          "parsed_condition_count": 7
+        },
+        "model": {
+          "objects": [
+            "晓安",
+            "晓宁",
+            "晓禾",
+            "晓川",
+            "晓舟",
+            "晓岚",
+            "晓原"
+          ],
+          "relations": [
+            [
+              "晓安",
+              "晓宁"
+            ],
+            [
+              "晓岚",
+              "晓原"
+            ],
+            [
+              "晓宁",
+              "晓禾"
+            ],
+            [
+              "晓舟",
+              "晓岚"
+            ],
+            [
+              "晓禾",
+              "晓安"
+            ],
+            [
+              "晓禾",
+              "晓川"
+            ],
+            [
+              "晓川",
+              "晓舟"
+            ]
+          ],
+          "order_basis": "从早到晚",
+          "original_order_basis": "从早到晚",
+          "direction_flipped": false
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [],
+        "extra_relations": []
+      },
+      "id": "fresh_009",
+      "question": "对象为晓安、晓宁、晓禾、晓川、晓舟、晓岚、晓原，它们的到达时间互不相同。条件：晓安比晓宁早到；晓岚比晓原早到；晓禾比晓宁晚到；晓岚比晓舟晚到；晓禾比晓安早到；晓川比晓禾晚到；晓川比晓舟早到。按从早到晚排列，排在第4位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "晓舟",
+      "expected_answer": "条件矛盾",
+      "original_is_correct": false,
+      "is_correct": true
+    },
+    {
+      "status": "needs_review",
+      "answer": null,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "needs_review",
+        "issues": [
+          {
+            "code": "DirectRelationMismatch"
+          }
+        ],
+        "source": {
+          "objects": [
+            "阿悠",
+            "阿锦",
+            "阿沐",
+            "阿晴",
+            "阿安",
+            "阿启",
+            "阿澈"
+          ],
+          "relations": [
+            [
+              "阿锦",
+              "阿沐"
+            ],
+            [
+              "阿悠",
+              "阿沐"
+            ],
+            [
+              "阿沐",
+              "阿晴"
+            ],
+            [
+              "阿安",
+              "阿启"
+            ],
+            [
+              "阿启",
+              "阿澈"
+            ],
+            [
+              "阿晴",
+              "阿安"
+            ]
+          ],
+          "order_basis": "从高到低",
+          "dimension": "height",
+          "query": {
+            "target_position": 5,
+            "target_pair": null
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "阿沐比阿锦矮",
+              "normalized_relation": [
+                "阿锦",
+                "阿沐"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "阿悠比阿沐高",
+              "normalized_relation": [
+                "阿悠",
+                "阿沐"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "阿沐比阿晴高",
+              "normalized_relation": [
+                "阿沐",
+                "阿晴"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "阿安比阿启高",
+              "normalized_relation": [
+                "阿安",
+                "阿启"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "阿澈比阿启矮",
+              "normalized_relation": [
+                "阿启",
+                "阿澈"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "阿安比阿晴矮",
+              "normalized_relation": [
+                "阿晴",
+                "阿安"
+              ]
+            }
+          ],
+          "parsed_condition_count": 6
+        },
+        "model": {
+          "objects": [
+            "阿悠",
+            "阿锦",
+            "阿沐",
+            "阿晴",
+            "阿安",
+            "阿启",
+            "阿澈"
+          ],
+          "relations": [
+            [
+              "阿锦",
+              "阿沐"
+            ],
+            [
+              "阿悠",
+              "阿沐"
+            ],
+            [
+              "阿沐",
+              "阿晴"
+            ],
+            [
+              "阿安",
+              "阿启"
+            ],
+            [
+              "阿启",
+              "阿澈"
+            ],
+            [
+              "阿安",
+              "阿晴"
+            ]
+          ],
+          "order_basis": "从高到低",
+          "original_order_basis": "从高到低",
+          "direction_flipped": false
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [
+          [
+            "阿晴",
+            "阿安"
+          ]
+        ],
+        "extra_relations": [
+          [
+            "阿安",
+            "阿晴"
+          ]
+        ]
+      },
+      "id": "fresh_002",
+      "question": "对象为阿悠、阿锦、阿沐、阿晴、阿安、阿启、阿澈，它们的高度互不相同。条件：阿沐比阿锦矮；阿悠比阿沐高；阿沐比阿晴高；阿安比阿启高；阿澈比阿启矮；阿安比阿晴矮。按从高到低排列，排在第5位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "无法确定",
+      "expected_answer": "阿安",
+      "original_is_correct": false,
+      "is_correct": false
+    },
+    {
+      "status": "answered",
+      "answer": "条件矛盾",
+      "possible_answers": [],
+      "valid_order_count": 0,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "validated",
+        "issues": [],
+        "source": {
+          "objects": [
+            "南箱",
+            "北箱",
+            "东箱",
+            "西箱",
+            "中箱",
+            "上箱",
+            "下箱"
+          ],
+          "relations": [
+            [
+              "北箱",
+              "东箱"
+            ],
+            [
+              "北箱",
+              "上箱"
+            ],
+            [
+              "下箱",
+              "东箱"
+            ],
+            [
+              "上箱",
+              "下箱"
+            ],
+            [
+              "中箱",
+              "上箱"
+            ],
+            [
+              "东箱",
+              "西箱"
+            ],
+            [
+              "南箱",
+              "北箱"
+            ],
+            [
+              "西箱",
+              "中箱"
+            ]
+          ],
+          "order_basis": "从重到轻",
+          "dimension": "weight",
+          "query": {
+            "target_position": null,
+            "target_pair": [
+              "南箱",
+              "北箱"
+            ]
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "东箱比北箱轻",
+              "normalized_relation": [
+                "北箱",
+                "东箱"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "北箱比上箱重",
+              "normalized_relation": [
+                "北箱",
+                "上箱"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "东箱比下箱轻",
+              "normalized_relation": [
+                "下箱",
+                "东箱"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "下箱比上箱轻",
+              "normalized_relation": [
+                "上箱",
+                "下箱"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "中箱比上箱重",
+              "normalized_relation": [
+                "中箱",
+                "上箱"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "东箱比西箱重",
+              "normalized_relation": [
+                "东箱",
+                "西箱"
+              ]
+            },
+            {
+              "condition_index": 7,
+              "text": "南箱比北箱重",
+              "normalized_relation": [
+                "南箱",
+                "北箱"
+              ]
+            },
+            {
+              "condition_index": 8,
+              "text": "中箱比西箱轻",
+              "normalized_relation": [
+                "西箱",
+                "中箱"
+              ]
+            }
+          ],
+          "parsed_condition_count": 8
+        },
+        "model": {
+          "objects": [
+            "南箱",
+            "北箱",
+            "东箱",
+            "西箱",
+            "中箱",
+            "上箱",
+            "下箱"
+          ],
+          "relations": [
+            [
+              "北箱",
+              "东箱"
+            ],
+            [
+              "北箱",
+              "上箱"
+            ],
+            [
+              "下箱",
+              "东箱"
+            ],
+            [
+              "上箱",
+              "下箱"
+            ],
+            [
+              "中箱",
+              "上箱"
+            ],
+            [
+              "东箱",
+              "西箱"
+            ],
+            [
+              "南箱",
+              "北箱"
+            ],
+            [
+              "西箱",
+              "中箱"
+            ]
+          ],
+          "order_basis": "从重到轻",
+          "original_order_basis": "从轻到重",
+          "direction_flipped": true
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [],
+        "extra_relations": []
+      },
+      "id": "fresh_012",
+      "question": "对象为南箱、北箱、东箱、西箱、中箱、上箱、下箱，它们的重量互不相同。条件：东箱比北箱轻；北箱比上箱重；东箱比下箱轻；下箱比上箱轻；中箱比上箱重；东箱比西箱重；南箱比北箱重；中箱比西箱轻。仅比较南箱和北箱，哪个更重？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "南箱",
+      "expected_answer": "条件矛盾",
+      "original_is_correct": false,
+      "is_correct": true
+    },
+    {
+      "status": "needs_review",
+      "answer": null,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "needs_review",
+        "issues": [
+          {
+            "code": "DirectRelationMismatch"
+          }
+        ],
+        "source": {
+          "objects": [
+            "青禾",
+            "白川",
+            "远舟",
+            "星野",
+            "南溪",
+            "北岚",
+            "秋原"
+          ],
+          "relations": [
+            [
+              "远舟",
+              "星野"
+            ],
+            [
+              "远舟",
+              "南溪"
+            ],
+            [
+              "青禾",
+              "白川"
+            ],
+            [
+              "白川",
+              "远舟"
+            ],
+            [
+              "星野",
+              "北岚"
+            ],
+            [
+              "南溪",
+              "北岚"
+            ],
+            [
+              "北岚",
+              "秋原"
+            ]
+          ],
+          "order_basis": "从早到晚",
+          "dimension": "arrival",
+          "query": {
+            "target_position": 3,
+            "target_pair": null
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "远舟比星野早到",
+              "normalized_relation": [
+                "远舟",
+                "星野"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "南溪比远舟晚到",
+              "normalized_relation": [
+                "远舟",
+                "南溪"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "青禾比白川早到",
+              "normalized_relation": [
+                "青禾",
+                "白川"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "远舟比白川晚到",
+              "normalized_relation": [
+                "白川",
+                "远舟"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "星野比北岚早到",
+              "normalized_relation": [
+                "星野",
+                "北岚"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "北岚比南溪晚到",
+              "normalized_relation": [
+                "南溪",
+                "北岚"
+              ]
+            },
+            {
+              "condition_index": 7,
+              "text": "北岚比秋原早到",
+              "normalized_relation": [
+                "北岚",
+                "秋原"
+              ]
+            }
+          ],
+          "parsed_condition_count": 7
+        },
+        "model": {
+          "objects": [
+            "青禾",
+            "白川",
+            "远舟",
+            "星野",
+            "南溪",
+            "北岚",
+            "秋原"
+          ],
+          "relations": [
+            [
+              "远舟",
+              "星野"
+            ],
+            [
+              "远舟",
+              "南溪"
+            ],
+            [
+              "青禾",
+              "白川"
+            ],
+            [
+              "远舟",
+              "白川"
+            ],
+            [
+              "星野",
+              "北岚"
+            ],
+            [
+              "北岚",
+              "南溪"
+            ],
+            [
+              "北岚",
+              "秋原"
+            ]
+          ],
+          "order_basis": "从早到晚",
+          "original_order_basis": "从早到晚",
+          "direction_flipped": false
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [
+          [
+            "南溪",
+            "北岚"
+          ],
+          [
+            "白川",
+            "远舟"
+          ]
+        ],
+        "extra_relations": [
+          [
+            "北岚",
+            "南溪"
+          ],
+          [
+            "远舟",
+            "白川"
+          ]
+        ]
+      },
+      "id": "fresh_001",
+      "question": "对象为青禾、白川、远舟、星野、南溪、北岚、秋原，它们的到达时间互不相同。条件：远舟比星野早到；南溪比远舟晚到；青禾比白川早到；远舟比白川晚到；星野比北岚早到；北岚比南溪晚到；北岚比秋原早到。按从早到晚排列，排在第3位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "远舟",
+      "expected_answer": "远舟",
+      "original_is_correct": true,
+      "is_correct": false
+    },
+    {
+      "status": "needs_review",
+      "answer": null,
+      "audit": {
+        "guard_version": "fixed-template-extraction-guard-v1",
+        "status": "needs_review",
+        "issues": [
+          {
+            "code": "DirectRelationMismatch"
+          }
+        ],
+        "source": {
+          "objects": [
+            "一号包",
+            "二号包",
+            "三号包",
+            "四号包",
+            "五号包",
+            "六号包",
+            "七号包"
+          ],
+          "relations": [
+            [
+              "三号包",
+              "五号包"
+            ],
+            [
+              "七号包",
+              "二号包"
+            ],
+            [
+              "五号包",
+              "七号包"
+            ],
+            [
+              "二号包",
+              "四号包"
+            ],
+            [
+              "六号包",
+              "一号包"
+            ],
+            [
+              "一号包",
+              "三号包"
+            ],
+            [
+              "四号包",
+              "六号包"
+            ]
+          ],
+          "order_basis": "从重到轻",
+          "dimension": "weight",
+          "query": {
+            "target_position": 7,
+            "target_pair": null
+          },
+          "evidence": [
+            {
+              "condition_index": 1,
+              "text": "五号包比三号包轻",
+              "normalized_relation": [
+                "三号包",
+                "五号包"
+              ]
+            },
+            {
+              "condition_index": 2,
+              "text": "二号包比七号包轻",
+              "normalized_relation": [
+                "七号包",
+                "二号包"
+              ]
+            },
+            {
+              "condition_index": 3,
+              "text": "五号包比七号包重",
+              "normalized_relation": [
+                "五号包",
+                "七号包"
+              ]
+            },
+            {
+              "condition_index": 4,
+              "text": "二号包比四号包重",
+              "normalized_relation": [
+                "二号包",
+                "四号包"
+              ]
+            },
+            {
+              "condition_index": 5,
+              "text": "六号包比一号包重",
+              "normalized_relation": [
+                "六号包",
+                "一号包"
+              ]
+            },
+            {
+              "condition_index": 6,
+              "text": "一号包比三号包重",
+              "normalized_relation": [
+                "一号包",
+                "三号包"
+              ]
+            },
+            {
+              "condition_index": 7,
+              "text": "六号包比四号包轻",
+              "normalized_relation": [
+                "四号包",
+                "六号包"
+              ]
+            }
+          ],
+          "parsed_condition_count": 7
+        },
+        "model": {
+          "objects": [
+            "一号包",
+            "二号包",
+            "三号包",
+            "四号包",
+            "五号包",
+            "六号包",
+            "七号包"
+          ],
+          "relations": [
+            [
+              "五号包",
+              "三号包"
+            ],
+            [
+              "二号包",
+              "七号包"
+            ],
+            [
+              "五号包",
+              "七号包"
+            ],
+            [
+              "二号包",
+              "四号包"
+            ],
+            [
+              "六号包",
+              "一号包"
+            ],
+            [
+              "一号包",
+              "三号包"
+            ],
+            [
+              "六号包",
+              "四号包"
+            ]
+          ],
+          "order_basis": "从重到轻",
+          "original_order_basis": "从重到轻",
+          "direction_flipped": false
+        },
+        "missing_objects": [],
+        "extra_objects": [],
+        "missing_relations": [
+          [
+            "七号包",
+            "二号包"
+          ],
+          [
+            "三号包",
+            "五号包"
+          ],
+          [
+            "四号包",
+            "六号包"
+          ]
+        ],
+        "extra_relations": [
+          [
+            "二号包",
+            "七号包"
+          ],
+          [
+            "五号包",
+            "三号包"
+          ],
+          [
+            "六号包",
+            "四号包"
+          ]
+        ]
+      },
+      "id": "fresh_011",
+      "question": "对象为一号包、二号包、三号包、四号包、五号包、六号包、七号包，它们的重量互不相同。条件：五号包比三号包轻；二号包比七号包轻；五号包比七号包重；二号包比四号包重；六号包比一号包重；一号包比三号包重；六号包比四号包轻。按从重到轻排列，排在第7位的对象是哪个？仅依据全部给定条件作答；所问答案不能唯一确定时回答无法确定，全部条件不能同时成立时回答条件矛盾。",
+      "original_model_answer": "无法确定",
+      "expected_answer": "条件矛盾",
+      "original_is_correct": false,
+      "is_correct": false
+    }
+  ],
+  "limitation": "仅固定题式的离线开发回放；解析所有题面条件后检查模型关系覆盖。人工复核题不计答对。只覆盖本项目声明、比较句与查询语法，不是通用文本理解或模型提取准确率提升。"
+}
